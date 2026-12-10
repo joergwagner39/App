@@ -18,6 +18,7 @@ import ComparisonWidget from '@/components/ComparisonWidget'
 import FitUpload from '@/components/FitUpload'
 import OuraSetup from '@/components/OuraSetup'
 import GarminSetup from '@/components/GarminSetup'
+import WhoopSetup from '@/components/WhoopSetup'
 import SleepDebt from '@/components/SleepDebt'
 import HomeScores from '@/components/HomeScores'
 import SleepRecommendation from '@/components/SleepRecommendation'
@@ -682,6 +683,8 @@ export default function Dashboard() {
             </div>
 
             <OuraSetup onConnected={(connected) => { if (connected) loadData() }} />
+
+            <WhoopSetup onConnected={(connected) => { if (connected) loadData() }} />
 
             <GarminSetup
               onCredentialsSaved={handleGarminSaved}
