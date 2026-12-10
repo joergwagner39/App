@@ -1,16 +1,24 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Bar as VolumeBar, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { SIGNAL_LABELS, type ScreenerStock } from '@/lib/screener'
 import { C, Panel, fmtNum, fmtPct, signColor } from './ui'
 
 interface Bar {
   t: number
   c: number
+  v: number
 }
 
-const RANGES = { '6M': 126, '1J': 252, '2J': 504 } as const
+/** Anzeige-Zeitraum → API-Zeitraum und Anzahl Kerzen (null = alle). */
+const RANGES = {
+  '1T': { api: '1d', bars: null },
+  '5T': { api: '5d', bars: null },
+  '6M': { api: '2y', bars: 126 },
+  '1J': { api: '2y', bars: 252 },
+  '2J': { api: '2y', bars: 504 },
+} as const
 type Range = keyof typeof RANGES
 
 function movingAverage(bars: Bar[], n: number) {
@@ -24,40 +32,55 @@ function movingAverage(bars: Bar[], n: number) {
   return out
 }
 
-export default function DetailPanel({ ticker, stock }: { ticker: string; stock: ScreenerStock | null }) {
+export default function DetailPanel({
+  ticker,
+  stock,
+  compact = false,
+}: {
+  ticker: string
+  stock: ScreenerStock | null
+  /** ohne Niveau-Tabelle, für das Monitor-Layout */
+  compact?: boolean
+}) {
   const [bars, setBars] = useState<Bar[] | null>(null)
   const [currency, setCurrency] = useState<string | null>(null)
   const [error, setError] = useState(false)
   const [range, setRange] = useState<Range>('1J')
+  const [previousClose, setPreviousClose] = useState<number | null>(null)
+  const api = RANGES[range].api
+  const intraday = api !== '2y'
 
   useEffect(() => {
     let alive = true
     setBars(null)
     setError(false)
-    fetch(`/api/terminal/chart?symbol=${encodeURIComponent(ticker)}`)
+    fetch(`/api/terminal/chart?symbol=${encodeURIComponent(ticker)}&range=${api}`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((b: { bars: Bar[]; currency: string | null }) => {
+      .then((b: { bars: Bar[]; currency: string | null; previousClose: number | null }) => {
         if (!alive) return
         setBars(b.bars)
         setCurrency(b.currency)
+        setPreviousClose(b.previousClose)
       })
       .catch(() => alive && setError(true))
     return () => {
       alive = false
     }
-  }, [ticker])
+  }, [ticker, api])
 
   const series = useMemo(() => {
     if (!bars?.length) return []
-    const sma50 = movingAverage(bars, 50)
-    const sma200 = movingAverage(bars, 200)
+    const sma50 = intraday ? [] : movingAverage(bars, 50)
+    const sma200 = intraday ? [] : movingAverage(bars, 200)
+    const n = RANGES[range].bars
     return bars
-      .map((b, i) => ({ t: b.t * 1000, c: b.c, sma50: sma50[i], sma200: sma200[i] }))
-      .slice(-RANGES[range])
-  }, [bars, range])
+      .map((b, i) => ({ t: b.t * 1000, c: b.c, v: b.v, sma50: sma50[i] ?? null, sma200: sma200[i] ?? null }))
+      .slice(n ? -n : 0)
+  }, [bars, range, intraday])
+  const maxVolume = Math.max(1, ...series.map((p) => p.v))
 
   const last = bars?.length ? bars[bars.length - 1].c : stock?.price ?? null
-  const prev = bars && bars.length > 1 ? bars[bars.length - 2].c : null
+  const prev = range === '1T' ? previousClose : range === '5T' ? null : bars && bars.length > 1 ? bars[bars.length - 2].c : null
   const chg = last !== null && prev ? (last / prev - 1) * 100 : stock?.change1d ?? null
   const cur = currency ?? stock?.currency ?? ''
 
@@ -110,13 +133,17 @@ export default function DetailPanel({ ticker, stock }: { ticker: string; stock: 
       <div className="h-56 shrink-0 px-1 pt-2 lg:h-auto lg:min-h-[180px] lg:flex-1">
         {series.length ? (
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={series} margin={{ top: 4, right: 4, bottom: 0, left: 0 }}>
+            <ComposedChart data={series} margin={{ top: 4, right: 4, bottom: 0, left: 0 }}>
               <CartesianGrid stroke="#1a1a1a" />
               <XAxis
                 dataKey="t"
                 type="number"
                 domain={['dataMin', 'dataMax']}
-                tickFormatter={(t) => new Date(t).toLocaleDateString('de-DE', { month: 'short', year: '2-digit' })}
+                tickFormatter={(t) =>
+                  range === '1T'
+                    ? new Date(t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })
+                    : new Date(t).toLocaleDateString('de-DE', intraday ? { day: '2-digit', month: '2-digit' } : { month: 'short', year: '2-digit' })
+                }
                 stroke="#555"
                 tick={{ fontSize: 10, fill: '#8a8a8a' }}
                 minTickGap={40}
@@ -129,22 +156,27 @@ export default function DetailPanel({ ticker, stock }: { ticker: string; stock: 
                 width={48}
                 tickFormatter={(v) => fmtNum(v, 0)}
               />
+              <YAxis yAxisId="vol" hide domain={[0, maxVolume * 4]} />
+              <VolumeBar yAxisId="vol" dataKey="v" name="Volumen" fill="#3a5a8a" isAnimationActive={false} />
               <Tooltip
                 contentStyle={{ background: '#000', border: '1px solid #ffa028', fontSize: 11, fontFamily: 'inherit' }}
                 labelStyle={{ color: '#ffa028' }}
-                labelFormatter={(t) => new Date(t as number).toLocaleDateString('de-DE')}
-                formatter={(v: number, name: string) => [fmtNum(v), name]}
+                labelFormatter={(t) => new Date(t as number).toLocaleString('de-DE', intraday ? { dateStyle: 'short', timeStyle: 'short' } : { dateStyle: 'medium' })}
+                formatter={(v: number, name: string) => [name === 'Volumen' ? v.toLocaleString('de-DE') : fmtNum(v), name]}
               />
-              {stock?.fib && (
+              {intraday && previousClose && (
+                <ReferenceLine y={previousClose} stroke="#8a8a8a" strokeDasharray="2 2" label={{ value: 'Vortag', fill: '#8a8a8a', fontSize: 10, position: 'insideLeft' }} />
+              )}
+              {!intraday && stock?.fib && (
                 <ReferenceLine y={stock.fib.fib618} stroke={C.green} strokeDasharray="4 3" label={{ value: '61,8%', fill: C.green, fontSize: 10, position: 'insideLeft' }} />
               )}
-              {stock?.sma200w && (
+              {!intraday && stock?.sma200w && (
                 <ReferenceLine y={stock.sma200w} stroke={C.blue} strokeDasharray="2 3" label={{ value: 'SMA200W', fill: C.blue, fontSize: 10, position: 'insideLeft' }} />
               )}
               <Line type="monotone" dataKey="c" name="Kurs" stroke={C.amber} dot={false} strokeWidth={1.5} isAnimationActive={false} />
-              <Line type="monotone" dataKey="sma50" name="SMA 50" stroke={C.cyan} dot={false} strokeWidth={1} isAnimationActive={false} />
-              <Line type="monotone" dataKey="sma200" name="SMA 200" stroke={C.magenta} dot={false} strokeWidth={1} isAnimationActive={false} />
-            </LineChart>
+              {!intraday && <Line type="monotone" dataKey="sma50" name="SMA 50" stroke={C.cyan} dot={false} strokeWidth={1} isAnimationActive={false} />}
+              {!intraday && <Line type="monotone" dataKey="sma200" name="SMA 200" stroke={C.magenta} dot={false} strokeWidth={1} isAnimationActive={false} />}
+            </ComposedChart>
           </ResponsiveContainer>
         ) : (
           <div className="flex h-full items-center justify-center text-xs text-[#8a8a8a]">
@@ -155,7 +187,7 @@ export default function DetailPanel({ ticker, stock }: { ticker: string; stock: 
 
       {stock ? (
         <div className="shrink-0 border-t border-[#2a2a2a] px-2 py-1.5 text-[11px] tabular-nums">
-          <div className="grid grid-cols-2 gap-x-4">
+          <div className={compact ? 'hidden' : 'grid grid-cols-2 gap-x-4'}>
             {levels.map((l) => (
               <div key={l.label} className="flex justify-between gap-2 border-b border-[#141414] py-[2px]">
                 <span style={{ color: l.color }}>{l.label}</span>
@@ -165,7 +197,7 @@ export default function DetailPanel({ ticker, stock }: { ticker: string; stock: 
               </div>
             ))}
           </div>
-          <div className="mt-1.5 flex flex-wrap gap-1">
+          <div className={`flex flex-wrap gap-1 ${compact ? '' : 'mt-1.5'}`}>
             {stock.signals.length ? (
               stock.signals.map((k) => (
                 <span key={k} className="bg-[#4af626]/15 px-1.5 text-[#4af626]">

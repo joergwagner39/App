@@ -19,7 +19,7 @@ async function yahoo<T>(url: string, revalidate = 300): Promise<T> {
 interface ChartResult {
   meta: { symbol: string; currency?: string; regularMarketPrice?: number; chartPreviousClose?: number; shortName?: string }
   timestamp?: number[]
-  indicators: { quote: { close: (number | null)[] }[] }
+  indicators: { quote: { close: (number | null)[]; volume?: (number | null)[] }[] }
 }
 
 async function chart(symbol: string, range: string, interval: string) {
@@ -37,10 +37,13 @@ export interface Quote {
   change: number
   changePct: number
   currency: string | null
+  /** Intraday-Verlauf (15-Minuten-Schlusskurse) für Sparklines */
+  spark: number[]
 }
 
 export async function getQuote(symbol: string): Promise<Quote> {
-  const { meta } = await chart(symbol, '1d', '1d')
+  const r = await chart(symbol, '1d', '15m')
+  const { meta } = r
   const price = meta.regularMarketPrice ?? 0
   const prev = meta.chartPreviousClose ?? price
   return {
@@ -49,6 +52,7 @@ export async function getQuote(symbol: string): Promise<Quote> {
     change: price - prev,
     changePct: prev ? (price / prev - 1) * 100 : 0,
     currency: meta.currency ?? null,
+    spark: r.indicators.quote[0].close.filter((c): c is number => c !== null),
   }
 }
 
@@ -56,15 +60,23 @@ export interface Bar {
   /** Unix-Sekunden */
   t: number
   c: number
+  v: number
 }
 
-export async function getDailyBars(symbol: string): Promise<{ bars: Bar[]; currency: string | null }> {
-  const r = await chart(symbol, '2y', '1d')
-  const closes = r.indicators.quote[0].close
-  const bars = (r.timestamp ?? [])
-    .map((t, i) => ({ t, c: closes[i] }))
-    .filter((b): b is Bar => b.c !== null)
-  return { bars, currency: r.meta.currency ?? null }
+/** Kerzen-Intervall je Zeitraum: intraday fein, sonst Tageskerzen. */
+const INTERVALS = { '1d': '5m', '5d': '30m', '2y': '1d' } as const
+export type BarRange = keyof typeof INTERVALS
+
+export async function getBars(
+  symbol: string,
+  range: BarRange = '2y',
+): Promise<{ bars: Bar[]; currency: string | null; previousClose: number | null }> {
+  const r = await chart(symbol, range, INTERVALS[range])
+  const { close, volume } = r.indicators.quote[0]
+  const bars = (r.timestamp ?? []).flatMap((t, i) =>
+    close[i] === null ? [] : [{ t, c: close[i] as number, v: volume?.[i] ?? 0 }],
+  )
+  return { bars, currency: r.meta.currency ?? null, previousClose: r.meta.chartPreviousClose ?? null }
 }
 
 export interface NewsItem {
