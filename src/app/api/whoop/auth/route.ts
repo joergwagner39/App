@@ -4,7 +4,7 @@ export async function GET() {
   const clientId = process.env.WHOOP_CLIENT_ID
   if (!clientId) return NextResponse.json({ error: 'WHOOP_CLIENT_ID not set' }, { status: 500 })
 
-  const redirectUri = `${process.env.NEXT_PUBLIC_APP_URL}/api/whoop/callback`
+  const redirectUri = `https://app-hr82.vercel.app/api/whoop/callback`
   const scopes = [
     'read:recovery',
     'read:cycles',

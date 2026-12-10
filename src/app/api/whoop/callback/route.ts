@@ -8,7 +8,7 @@ export async function GET(request: NextRequest) {
 
   const clientId = process.env.WHOOP_CLIENT_ID!
   const clientSecret = process.env.WHOOP_CLIENT_SECRET!
-  const redirectUri = `${process.env.NEXT_PUBLIC_APP_URL}/api/whoop/callback`
+  const redirectUri = `https://app-hr82.vercel.app/api/whoop/callback`
 
   try {
     const res = await fetch('https://api.prod.whoop.com/oauth/oauth2/token', {

@@ -4,7 +4,7 @@ export async function GET() {
   const clientId = process.env.OURA_CLIENT_ID
   if (!clientId) return NextResponse.json({ error: 'OURA_CLIENT_ID not set' }, { status: 500 })
 
-  const redirectUri = `${process.env.NEXT_PUBLIC_APP_URL}/api/oura/callback`
+  const redirectUri = `https://app-hr82.vercel.app/api/oura/callback`
   const scopes = [
     'email', 'personal', 'daily', 'heartrate', 'workout',
     'session', 'spo2', 'ring_configuration',

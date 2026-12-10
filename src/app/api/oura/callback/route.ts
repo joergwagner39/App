@@ -8,7 +8,7 @@ export async function GET(request: NextRequest) {
 
   const clientId = process.env.OURA_CLIENT_ID!
   const clientSecret = process.env.OURA_CLIENT_SECRET!
-  const redirectUri = `${process.env.NEXT_PUBLIC_APP_URL}/api/oura/callback`
+  const redirectUri = `https://app-hr82.vercel.app/api/oura/callback`
 
   try {
     const body = new URLSearchParams({
