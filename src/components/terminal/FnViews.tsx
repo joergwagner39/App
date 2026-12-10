@@ -28,6 +28,7 @@ export type FnCode =
   | 'KI'
   | 'FED'
   | 'TOP'
+  | 'HEAT'
 
 export const FUNCTIONS: { code: FnCode; label: string; market?: boolean }[] = [
   { code: 'DES', label: 'Kurzporträt' },
@@ -46,6 +47,7 @@ export const FUNCTIONS: { code: FnCode; label: string; market?: boolean }[] = [
   { code: 'KI', label: 'KI-Steckbrief' },
   { code: 'FED', label: 'Zinserwartungen', market: true },
   { code: 'TOP', label: 'Top-Schlagzeilen', market: true },
+  { code: 'HEAT', label: 'Heatmap', market: true },
 ]
 
 export const fnLabel = (code: FnCode) => FUNCTIONS.find((f) => f.code === code)?.label ?? code

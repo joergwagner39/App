@@ -24,11 +24,11 @@ const TABS: { key: string; view: View; label: string; words: string[] }[] = [
   { key: 'F3', view: 'MON', label: 'ÜBERSICHT', words: ['ÜBERSICHT', 'MON', 'MONITOR'] },
   { key: 'F4', view: 'SCRN', label: 'SCREENER', words: ['SCREENER', 'SCRN'] },
   { key: 'F6', view: 'NEWS', label: 'NACHRICHTEN', words: ['NACHRICHTEN', 'N'] },
-  { key: 'F8', view: 'HEAT', label: 'HEATMAP', words: ['HEATMAP', 'HEAT'] },
+  { key: 'F8', view: 'HEAT', label: 'HEATMAP', words: ['HEATMAP'] },
   { key: 'F1', view: 'HELP', label: 'HILFE', words: ['HILFE', 'HELP'] },
 ]
 
-const WORKSPACE_KEY = 'scrn-workspace-v1'
+const WORKSPACE_KEY = 'scrn-workspace-v2'
 
 const MARKET_SYMBOLS = [...INDICES, ...MACRO, ...RATES].map((m) => m.symbol)
 
@@ -112,7 +112,7 @@ export default function Terminal({ data, ai }: { data: ScreenerData; ai: AiStock
   const [windows, setWindows] = useState<Win[]>(() => [
     { fn: 'CHART', symbol: selected },
     { fn: 'FA', symbol: selected },
-    { fn: 'TOP', symbol: selected },
+    { fn: 'HEAT', symbol: selected },
     { fn: 'FED', symbol: selected },
   ])
   useEffect(() => {
@@ -358,6 +358,7 @@ export default function Terminal({ data, ai }: { data: ScreenerData; ai: AiStock
           onChange={patchWin}
           bySymbol={bySymbol}
           hits={hitSymbols}
+          quotes={stockQuotes}
         />
       )}
 

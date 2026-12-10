@@ -142,7 +142,21 @@ function heatColor(pct: number) {
   return pct >= 0 ? `rgba(38, 166, 65, ${0.15 + a * 0.7})` : `rgba(220, 45, 40, ${0.15 + a * 0.7})`
 }
 
-export function SectorHeatmap({
+export function SectorHeatmap(props: {
+  stocks: ScreenerStock[]
+  quotes: Quotes
+  selected: string
+  onSelect: (t: string) => void
+}) {
+  return (
+    <Panel title="HEAT · Sektor-Heatmap" right={<span>{props.stocks.length} Aktien · %1T</span>} className="h-full" bodyClassName="overflow-auto p-px">
+      <HeatmapGrid {...props} />
+    </Panel>
+  )
+}
+
+/** Kacheln je Sektor, eingefärbt nach Tagesänderung (auch als Terminal-Fenster). */
+export function HeatmapGrid({
   stocks,
   quotes,
   selected,
@@ -164,8 +178,7 @@ export function SectorHeatmap({
     .sort((a, b) => b.list.length - a.list.length)
 
   return (
-    <Panel title="HEAT · Sektor-Heatmap" right={<span>{stocks.length} Aktien · %1T</span>} className="h-full" bodyClassName="overflow-auto p-px">
-      <div className="flex min-h-full flex-wrap content-stretch gap-px">
+    <div className="flex min-h-full flex-wrap content-stretch gap-px">
         {groups.map((g) => (
           <div key={g.name} className="flex min-w-[110px] flex-col bg-[#0e131c]" style={{ flexGrow: g.list.length, flexBasis: `${g.list.length * 46}px` }}>
             <div className="flex justify-between gap-1 px-1 text-[10px]" style={{ background: heatColor(g.avg) }}>
@@ -193,8 +206,7 @@ export function SectorHeatmap({
             </div>
           </div>
         ))}
-      </div>
-    </Panel>
+    </div>
   )
 }
 

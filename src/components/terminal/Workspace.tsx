@@ -22,6 +22,8 @@ import {
   type FnCode,
 } from './FnViews'
 import { Panel } from './ui'
+import { HeatmapGrid } from './MarketPanels'
+import type { LiveQuote } from './useQuotes'
 
 export interface Win {
   fn: FnCode
@@ -39,11 +41,17 @@ function Body({
   stock,
   hits,
   onSelect,
+  stocks,
+  quotes,
+  onPick,
 }: {
   win: Win
   stock: ScreenerStock | null
   hits: string[]
   onSelect: (t: string) => void
+  stocks: ScreenerStock[]
+  quotes: Record<string, LiveQuote>
+  onPick: (t: string) => void
 }) {
   const s = win.symbol
   switch (win.fn) {
@@ -79,6 +87,12 @@ function Body({
       return <KiView symbol={s} onSelect={onSelect} />
     case 'FED':
       return <FedView />
+    case 'HEAT':
+      return (
+        <div className="h-full p-px">
+          <HeatmapGrid stocks={stocks} quotes={quotes} selected={s} onSelect={onPick} />
+        </div>
+      )
   }
 }
 
@@ -91,6 +105,7 @@ export default function Workspace({
   onChange,
   bySymbol,
   hits,
+  quotes,
 }: {
   windows: Win[]
   layout: Layout
@@ -99,7 +114,9 @@ export default function Workspace({
   onChange: (i: number, patch: Partial<Win>) => void
   bySymbol: Map<string, ScreenerStock>
   hits: string[]
+  quotes: Record<string, LiveQuote>
 }) {
+  const stocks = Array.from(bySymbol.values())
   const shown = windows.slice(0, layout)
   const grid =
     layout === 1
@@ -115,6 +132,12 @@ export default function Workspace({
         const stock = bySymbol.get(w.symbol) ?? null
         const name = market ? 'Markt' : stock?.name ?? w.symbol
         const select = (t: string) => onChange(i, { symbol: t, ...(isMarketFn(w.fn) ? { fn: 'NEWS' as FnCode } : {}) })
+        // Klick in der Heatmap lädt den Titel ins erste andere Titel-Fenster
+        const pick = (t: string) => {
+          const target = shown.findIndex((x, k) => k !== i && !isMarketFn(x.fn))
+          if (target >= 0) onChange(target, { symbol: t })
+          else onChange(i, { symbol: t, fn: 'CHART' })
+        }
         return (
           <div key={i} className="h-[70vh] lg:h-auto lg:min-h-0">
             <Panel
@@ -134,7 +157,7 @@ export default function Workspace({
               bodyClassName="flex flex-col"
             >
               <div className="min-h-0 flex-1 overflow-auto">
-                <Body win={w} stock={stock} hits={hits} onSelect={select} />
+                <Body win={w} stock={stock} hits={hits} onSelect={select} stocks={stocks} quotes={quotes} onPick={pick} />
               </div>
               <div className="flex shrink-0 flex-wrap gap-1 border-t border-[#1f2836] bg-[#0e131c] px-1.5 py-1 text-[10px]">
                 {FUNCTIONS.map((f) => (
