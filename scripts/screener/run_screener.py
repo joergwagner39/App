@@ -19,6 +19,7 @@ import json
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -26,6 +27,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 UNIVERSE = ROOT / "data" / "screener" / "universe.json"
 OUT = ROOT / "data" / "screener" / "latest.json"
+NEWS_OUT = ROOT / "data" / "screener" / "news.json"
+NEWS_PER_TICKER = 6
 
 # Abstand zum Niveau (in %), ab dem ein Kurs als "am Niveau" gilt.
 # Positiv = Kurs liegt darüber, negativ = darunter.
@@ -61,6 +64,29 @@ def fetch_chart(ticker: str, rng: str, interval: str) -> dict:
                 raise RuntimeError(f"{ticker} {interval}: {exc}") from exc
             time.sleep(2**attempt)
     raise AssertionError("unreachable")
+
+
+def fetch_news(ticker: str) -> list[dict]:
+    """Aktuelle Schlagzeilen zu einem Ticker (Yahoo-Finance-Suche)."""
+    url = (
+        "https://query1.finance.yahoo.com/v1/finance/search"
+        f"?q={urllib.parse.quote(ticker)}&quotesCount=0&newsCount={NEWS_PER_TICKER}"
+    )
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.load(resp)
+    return [
+        {
+            "id": n["uuid"],
+            "title": n["title"],
+            "publisher": n.get("publisher"),
+            "link": n["link"],
+            "time": n.get("providerPublishTime"),
+            "tickers": n.get("relatedTickers") or [ticker],
+        }
+        for n in data.get("news", [])
+        if n.get("title") and n.get("link")
+    ]
 
 
 def series(result: dict) -> list[dict]:
@@ -231,6 +257,24 @@ def main() -> int:
         + "\n"
     )
     print(f"{len(rows)} Aktien geschrieben, {len(errors)} Fehler -> {OUT.relative_to(ROOT)}")
+
+    # News: Fallback für das Terminal, falls Yahoo vom Server aus nicht erreichbar ist
+    news: dict[str, list[dict]] = {}
+    for stock in universe:
+        try:
+            news[stock["ticker"]] = fetch_news(stock["ticker"])
+        except Exception as exc:
+            print(f"News {stock['ticker']}: FEHLER {exc}", file=sys.stderr)
+        time.sleep(0.2)
+    NEWS_OUT.write_text(
+        json.dumps(
+            {"generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "news": news},
+            ensure_ascii=False,
+            indent=1,
+        )
+        + "\n"
+    )
+    print(f"News für {len(news)} Ticker -> {NEWS_OUT.relative_to(ROOT)}")
     return 0 if rows else 1
 
 

@@ -27,3 +27,37 @@ body {
   background: #374151;
   border-radius: 3px;
 }
+
+/* SCRN-Terminal (/screener) */
+.terminal {
+  font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+.terminal ::-webkit-scrollbar-track {
+  background: #000;
+}
+.terminal ::-webkit-scrollbar-thumb {
+  background: #3a2a10;
+  border-radius: 0;
+}
+.terminal-caret {
+  caret-color: #ffa028;
+}
+.terminal-tape {
+  animation: terminal-tape 60s linear infinite;
+}
+.terminal-tape:hover {
+  animation-play-state: paused;
+}
+@keyframes terminal-tape {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .terminal-tape {
+    animation: none;
+  }
+}

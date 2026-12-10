@@ -26,7 +26,7 @@ jobs:
         run: |
           git config user.name "stock-screener-bot"
           git config user.email "actions@github.com"
-          git add data/screener/latest.json
+          git add data/screener/latest.json data/screener/news.json
           if ! git diff --cached --quiet; then
             git commit -m "Update stock screener data"
             git pull --rebase
