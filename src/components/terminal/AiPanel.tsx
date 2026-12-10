@@ -25,7 +25,7 @@ export default function AiPanel({
       className="h-full"
       bodyClassName="flex flex-col"
     >
-      <div className="flex shrink-0 flex-wrap items-baseline gap-x-2 border-b border-[#2a2a2a] px-2 py-1.5">
+      <div className="flex shrink-0 flex-wrap items-baseline gap-x-2 border-b border-[#1f2836] px-2 py-1.5">
         <button onClick={() => onSelect(stock.ticker)} className="text-base font-bold text-[#ffa028] hover:underline" title="Im Terminal laden">
           {stock.ticker} &lt;GO&gt;
         </button>

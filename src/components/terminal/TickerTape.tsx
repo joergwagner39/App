@@ -25,7 +25,7 @@ export default function TickerTape({ items }: { items: TapeItem[] }) {
   ))
 
   return (
-    <div className="relative shrink-0 overflow-hidden border-y border-[#2a2a2a] bg-[#0a0a0a] py-1 text-xs">
+    <div className="relative shrink-0 overflow-hidden border-y border-[#1f2836] bg-[#0e131c] py-1 text-xs">
       <div className="terminal-tape inline-flex" style={{ animationDuration: `${Math.max(30, items.length * 3)}s` }}>
         <div className="inline-flex">{row}</div>
         <div className="inline-flex" aria-hidden>

@@ -13,17 +13,22 @@ import { MacroTiles, MarketMonitor, Movers, SectorHeatmap, YieldCurve } from './
 import { INDICES, MACRO, RATES } from './markets'
 import { useQuotes } from './useQuotes'
 import { Panel } from './ui'
+import Workspace, { isMarketFn, type Layout, type Win } from './Workspace'
+import { FUNCTIONS, type FnCode } from './FnViews'
 
-type View = 'HELP' | 'MON' | 'SCRN' | 'NEWS' | 'HEAT'
+type View = 'TERM' | 'MON' | 'SCRN' | 'NEWS' | 'HEAT' | 'HELP'
 
-/** Funktionstasten wie im Terminal (F5 bleibt „Neu laden“). */
-const FKEYS: { key: string; view: View; label: string }[] = [
-  { key: 'F1', view: 'HELP', label: 'HILFE' },
-  { key: 'F2', view: 'MON', label: 'MONITOR' },
-  { key: 'F3', view: 'SCRN', label: 'SCREENER' },
-  { key: 'F4', view: 'NEWS', label: 'NEWS' },
-  { key: 'F8', view: 'HEAT', label: 'HEATMAP' },
+/** Reiter wie im Terminal; F-Tasten springen direkt (F5 bleibt „Neu laden“). */
+const TABS: { key: string; view: View; label: string; words: string[] }[] = [
+  { key: 'F2', view: 'TERM', label: 'TERMINAL', words: ['TERMINAL', 'TERM'] },
+  { key: 'F3', view: 'MON', label: 'ÜBERSICHT', words: ['ÜBERSICHT', 'MON', 'MONITOR'] },
+  { key: 'F4', view: 'SCRN', label: 'SCREENER', words: ['SCREENER', 'SCRN'] },
+  { key: 'F6', view: 'NEWS', label: 'NACHRICHTEN', words: ['NACHRICHTEN', 'N'] },
+  { key: 'F8', view: 'HEAT', label: 'HEATMAP', words: ['HEATMAP', 'HEAT'] },
+  { key: 'F1', view: 'HELP', label: 'HILFE', words: ['HILFE', 'HELP'] },
 ]
+
+const WORKSPACE_KEY = 'scrn-workspace-v1'
 
 const MARKET_SYMBOLS = [...INDICES, ...MACRO, ...RATES].map((m) => m.symbol)
 
@@ -51,7 +56,7 @@ function Cell({ className, h = 'h-[55vh]', children }: { className: string; h?: 
 
 function Help() {
   const row = (k: string, text: ReactNode) => (
-    <div className="flex gap-3 border-b border-[#141414] py-1">
+    <div className="flex gap-3 border-b border-[#151b26] py-1">
       <span className="w-24 shrink-0 font-bold text-[#ffa028]">{k}</span>
       <span>{text}</span>
     </div>
@@ -61,7 +66,9 @@ function Help() {
       <div className="grid gap-6 lg:grid-cols-2">
         <div>
           <h3 className="mb-1 text-[#ffa028]">TASTEN</h3>
-          {FKEYS.map((f) => row(f.key, `${f.label}-Ansicht`))}
+          {TABS.map((f) => row(f.key, `${f.label}`))}
+          {row('NVDA CHART', 'Titel und Funktion ins aktive Fenster laden. Nur „FA“ wechselt die Funktion, nur „SAP“ den Titel.')}
+          {row('Funktionen', FUNCTIONS.map((f) => `${f.code} ${f.label}`).join(' · '))}
           {row('A–Z', 'Ticker oder Firmenname in die Kommandozeile, Enter = <GO>. Geht auch für Aktien außerhalb des Screeners.')}
           {row('↑ ↓', 'Nächste / vorherige Aktie in der Screener-Liste')}
           {row('1 – 6', 'Signal-Filter an/aus (mehrere = alle müssen zutreffen)')}
@@ -84,7 +91,7 @@ function Help() {
 }
 
 export default function Terminal({ data, ai }: { data: ScreenerData; ai: AiStock }) {
-  const [view, setView] = useState<View>('MON')
+  const [view, setView] = useState<View>('TERM')
   const [active, setActive] = useState<SignalKey[]>([])
   const [style, setStyle] = useState('alle')
   const [onlyHits, setOnlyHits] = useState(true)
@@ -97,7 +104,44 @@ export default function Terminal({ data, ai }: { data: ScreenerData; ai: AiStock
   const rows = useMemo(() => filterStocks(data, active, style, onlyHits, sort, asc), [data, active, style, onlyHits, sort, asc])
   const bySymbol = useMemo(() => new Map(data.stocks.map((s) => [s.ticker, s])), [data.stocks])
   const known = useMemo(() => new Set(bySymbol.keys()), [bySymbol])
-  const [selected, setSelected] = useState(() => rows[0]?.ticker ?? data.stocks[0]?.ticker ?? ai.ticker)
+  const [selected, setSelectedRaw] = useState(() => rows[0]?.ticker ?? data.stocks[0]?.ticker ?? ai.ticker)
+
+  // Arbeitsplatz mit bis zu vier Fenstern, im Browser gemerkt
+  const [layout, setLayout] = useState<Layout>(4)
+  const [activeWin, setActiveWin] = useState(0)
+  const [windows, setWindows] = useState<Win[]>(() => [
+    { fn: 'CHART', symbol: selected },
+    { fn: 'FA', symbol: selected },
+    { fn: 'TOP', symbol: selected },
+    { fn: 'FED', symbol: selected },
+  ])
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(WORKSPACE_KEY) ?? 'null')
+      if (saved?.windows?.length === 4) {
+        setWindows(saved.windows)
+        setLayout(saved.layout ?? 4)
+        setActiveWin(Math.min(saved.active ?? 0, (saved.layout ?? 4) - 1))
+      }
+    } catch {}
+  }, [])
+  useEffect(() => {
+    try {
+      localStorage.setItem(WORKSPACE_KEY, JSON.stringify({ windows, layout, active: activeWin }))
+    } catch {}
+  }, [windows, layout, activeWin])
+
+  const patchWin = (i: number, patch: Partial<Win>) => {
+    setWindows((ws) => ws.map((w, k) => (k === i ? { ...w, ...patch } : w)))
+    if (patch.symbol) setSelectedRaw(patch.symbol)
+  }
+  /** Titel wählen: überall markieren und ins aktive Fenster laden. */
+  const setSelected = (t: string) => {
+    setSelectedRaw(t)
+    setWindows((ws) =>
+      ws.map((w, k) => (k === activeWin ? { symbol: t, fn: isMarketFn(w.fn) ? ('CHART' as FnCode) : w.fn } : w)),
+    )
+  }
 
   const marketQuotes = useQuotes(MARKET_SYMBOLS)
   const stockQuotes = useQuotes(useMemo(() => data.stocks.map((s) => s.ticker), [data.stocks]))
@@ -114,19 +158,29 @@ export default function Terminal({ data, ai }: { data: ScreenerData; ai: AiStock
   function run(raw: string) {
     const q = raw.trim().replace(/\s*<?GO>?$/i, '').trim()
     if (!q) return
-    const upper = q.toUpperCase()
-    const fkey = FKEYS.find((f) => f.view === upper || f.key === upper || f.label === upper)
-    if (fkey) {
-      setView(fkey.view)
+    // Befehle wie „NVDA CHART“, „FA“, „SAP“, „FED“ oder „SCREENER“
+    const tokens = q.toUpperCase().split(/\s+/)
+    const tab = TABS.find((t) => tokens.length === 1 && (t.words.includes(tokens[0]) || t.key === tokens[0]))
+    if (tab) {
+      setView(tab.view)
     } else {
-      const match =
-        data.stocks.find((s) => s.ticker === upper) ??
-        data.stocks.find((s) => s.ticker.split('.')[0] === upper) ??
-        data.stocks.find((s) => s.name.toUpperCase().startsWith(upper))
-      const ticker = match?.ticker ?? upper
-      setSelected(ticker)
-      setMessage(match ? `${match.ticker} ${match.name}` : `${ticker} – nicht im Screener, lade Chart & News`)
-      if (view === 'HELP' || view === 'HEAT') setView('MON')
+      const fnToken = tokens.find((t) => FUNCTIONS.some((f) => f.code === t))
+      const fn = fnToken as FnCode | undefined
+      const rest = tokens.filter((t) => t !== fnToken).join(' ')
+      let ticker: string | null = null
+      if (rest) {
+        const match =
+          data.stocks.find((s) => s.ticker === rest) ??
+          data.stocks.find((s) => s.ticker.split('.')[0] === rest) ??
+          data.stocks.find((s) => s.name.toUpperCase().startsWith(rest))
+        ticker = match?.ticker ?? rest.replace(/\s+/g, '')
+        setMessage(match ? `${match.ticker} ${match.name}` : `${ticker} – nicht im Screener`)
+      }
+      const current = windows[activeWin]
+      const nextFn: FnCode = fn ?? (isMarketFn(current.fn) && ticker ? 'CHART' : current.fn)
+      patchWin(activeWin, { fn: nextFn, ...(ticker ? { symbol: ticker } : {}) })
+      if (ticker && view !== 'TERM' && !fn) setSelectedRaw(ticker)
+      if (fn || view === 'HELP' || view === 'HEAT') setView('TERM')
     }
     setCommand('')
     inputRef.current?.blur()
@@ -136,7 +190,7 @@ export default function Terminal({ data, ai }: { data: ScreenerData; ai: AiStock
   // in die Kommandozeile, Pfeile wählen Zeilen, 1–6 schalten Signal-Filter
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      const fkey = FKEYS.find((f) => f.key === e.key)
+      const fkey = TABS.find((f) => f.key === e.key)
       if (fkey) {
         e.preventDefault()
         setView(fkey.view)
@@ -162,7 +216,8 @@ export default function Terminal({ data, ai }: { data: ScreenerData; ai: AiStock
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [rows, selected])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rows, selected, activeWin])
 
   const hits = data.stocks.filter((s) => s.signals.length > 0)
   const hitSymbols = hits.slice(0, 25).map((s) => s.ticker)
@@ -207,71 +262,104 @@ export default function Terminal({ data, ai }: { data: ScreenerData; ai: AiStock
     />
   )
   const heatmap = <SectorHeatmap stocks={data.stocks} quotes={stockQuotes} selected={selected} onSelect={setSelected} />
-  const grid = 'grid flex-1 grid-cols-[minmax(0,1fr)] gap-px bg-[#2a2a2a] p-px lg:min-h-0 lg:grid-cols-12'
+  const grid = 'grid flex-1 grid-cols-[minmax(0,1fr)] gap-px bg-[#1f2836] p-px lg:min-h-0 lg:grid-cols-12'
 
   return (
-    <div className="terminal flex min-h-screen flex-col bg-black text-[#d0d0d0] lg:h-screen">
-      {/* Titelzeile */}
-      <div className="flex shrink-0 items-center gap-3 bg-[#1a1a1a] px-2 py-0.5 text-[10px] text-[#8a8a8a]">
-        <span className="flex gap-1" aria-hidden>
-          <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
-          <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
-          <span className="h-2 w-2 rounded-full bg-[#28c840]" />
+    <div className="terminal flex min-h-screen flex-col bg-[#0b0f17] text-[#d0d0d0] lg:h-screen">
+      {/* Kopfzeile */}
+      <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-[#1f2836] bg-[#0e131c] px-2 py-1 text-[10px]">
+        <span className="flex items-end gap-px" aria-hidden>
+          <span className="h-1.5 w-1 bg-[#ffa028]" />
+          <span className="h-2.5 w-1 bg-[#ffa028]" />
+          <span className="h-2 w-1 bg-[#ffa028]" />
         </span>
-        <span className="font-bold text-[#ffa028]">SCRN TERMINAL</span>
-        <span className="hidden sm:inline">pullback-screener · qualität & wachstum · {data.stocks.length} titel</span>
+        <span className="font-bold tracking-wider text-[#ffa028]">STOCK ANALYSE</span>
+        <span className="border border-[#ffa028]/50 px-1.5 text-[#ffa028]">
+          ● VERZÖGERT <span className="text-[#8a96a8]">Daten {stand}</span>
+        </span>
         <span className="ml-auto flex gap-3">
           <Clock zone="America/New_York" label="NY" />
           <Clock zone="Europe/Berlin" label="FFM" />
-          <span className="hidden whitespace-nowrap sm:inline">
-            DATEN <span className="text-white">{stand}</span>
-          </span>
         </span>
       </div>
 
-      {/* Funktionstasten */}
-      <div className="flex shrink-0 flex-wrap gap-px bg-[#111] px-1 py-0.5 text-[11px]">
-        {FKEYS.map((f) => (
+      {/* Reiter */}
+      <div className="flex shrink-0 flex-wrap items-center gap-px border-b border-[#1f2836] bg-[#0b0f17] px-1 text-[11px]">
+        {TABS.map((t) => (
           <button
-            key={f.key}
-            onClick={() => setView(f.view)}
-            className={`px-2 py-0.5 ${view === f.view ? 'bg-[#ffa028] font-bold text-black' : 'text-[#d0d0d0] hover:bg-[#222]'}`}
+            key={t.view}
+            onClick={() => setView(t.view)}
+            title={`${t.key}`}
+            className={`px-2.5 py-1 tracking-wide ${
+              view === t.view ? 'bg-[#ffa028] font-bold text-black' : 'text-[#8a96a8] hover:text-white'
+            }`}
           >
-            <span className={view === f.view ? '' : 'text-[#ffa028]'}>{f.key}</span> {f.label}
+            {t.label}
           </button>
         ))}
-        <span className="ml-auto hidden items-center gap-2 px-2 text-[#8a8a8a] md:flex">
-          {active.length ? `FILTER: ${active.map((k) => SIGNAL_LABELS[k]).join(' + ')}` : `${hits.length} TREFFER`}
+        <span className="ml-auto hidden px-2 text-[10px] text-[#6b7686] md:inline">
+          {active.length ? `FILTER: ${active.map((k) => SIGNAL_LABELS[k]).join(' + ')}` : `${hits.length} SCREENER-TREFFER`}
         </span>
       </div>
 
-      {/* Kommandozeile */}
-      <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 bg-black px-2 py-1 text-xs">
+      <TickerTape items={tape} />
+
+      {/* Befehlszeile */}
+      <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-[#1f2836] bg-[#0b0f17] px-2 py-1 text-xs">
         <form
           onSubmit={(e) => {
             e.preventDefault()
             run(command)
           }}
-          className="flex min-w-[220px] flex-1 items-center gap-1"
+          className="flex min-w-[240px] flex-1 items-center gap-1"
         >
-          <span className="bg-[#ffa028] px-1.5 font-bold text-black">{selected}</span>
-          <span className="text-[#ffa028]">&gt;</span>
+          <span className="font-bold text-[#ffa028]">&gt;</span>
           <input
             ref={inputRef}
             value={command}
             onChange={(e) => setCommand(e.target.value)}
-            placeholder="Ticker, Name oder Ansicht (MON, SCRN, NEWS, HEAT) – Enter = <GO>"
+            placeholder="Befehl oder Titel – z. B. NVDA CHART · SAP FA · FED · HILFE"
             spellCheck={false}
-            className="terminal-caret min-w-0 flex-1 bg-transparent uppercase text-[#ffa028] outline-none placeholder:normal-case placeholder:text-[#555]"
+            className="terminal-caret min-w-0 flex-1 bg-transparent uppercase text-[#ffa028] outline-none placeholder:normal-case placeholder:text-[#4a5568]"
           />
-          <button type="submit" className="border border-[#ffa028] px-1.5 text-[#ffa028] hover:bg-[#ffa028] hover:text-black">
+          <button type="submit" className="border border-[#ffa028] px-1.5 text-[10px] text-[#ffa028] hover:bg-[#ffa028] hover:text-black">
             &lt;GO&gt;
           </button>
         </form>
-        {message && <span className="hidden truncate text-[#5fb4ff] md:inline">{message}</span>}
+        {message && <span className="hidden truncate text-[10px] text-[#5fb4ff] md:inline">{message}</span>}
+        {view === 'TERM' && (
+          <span className="flex items-center gap-1 text-[10px] text-[#8a96a8]">
+            Fenster
+            {([1, 2, 4] as Layout[]).map((n) => (
+              <button
+                key={n}
+                onClick={() => {
+                  setLayout(n)
+                  setActiveWin((a) => Math.min(a, n - 1))
+                }}
+                className={`px-1.5 ${layout === n ? 'bg-[#ffa028] font-bold text-black' : 'bg-[#121824] text-[#c8d0dc] hover:text-white'}`}
+              >
+                {n}
+              </button>
+            ))}
+          </span>
+        )}
       </div>
 
-      <TickerTape items={tape} />
+      {view === 'TERM' && (
+        <Workspace
+          windows={windows}
+          layout={layout}
+          active={activeWin}
+          onActivate={(i) => {
+            setActiveWin(i)
+            if (!isMarketFn(windows[i].fn)) setSelectedRaw(windows[i].symbol)
+          }}
+          onChange={patchWin}
+          bySymbol={bySymbol}
+          hits={hitSymbols}
+        />
+      )}
 
       {view === 'MON' && (
         <div className={`${grid} lg:grid-rows-[minmax(0,1.15fr)_minmax(0,0.85fr)_minmax(0,1fr)]`}>

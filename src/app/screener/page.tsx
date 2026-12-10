@@ -12,7 +12,7 @@ export default async function ScreenerPage() {
 
   if (!data) {
     return (
-      <main className="terminal min-h-screen bg-black p-4 text-sm text-[#ffa028]">
+      <main className="terminal min-h-screen bg-[#0b0f17] p-4 text-sm text-[#ffa028]">
         KEINE DATEN. Einmal <code className="text-white">python scripts/screener/run_screener.py</code> ausführen –
         danach aktualisiert die GitHub Action die Daten jeden Handelstag.
       </main>

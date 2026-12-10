@@ -26,7 +26,7 @@ export function MarketMonitor({ quotes }: { quotes: Quotes }) {
   return (
     <Panel title="MON · Market Monitor · Indizes" className="h-full" bodyClassName="overflow-auto">
       <table className="w-full border-collapse text-[11px] tabular-nums">
-        <thead className="sticky top-0 bg-[#111] text-[10px] uppercase text-[#ffa028]">
+        <thead className="sticky top-0 bg-[#121824] text-[10px] uppercase text-[#ffa028]">
           <tr>
             <th className="px-1.5 py-1 text-left font-normal">Ticker</th>
             <th className="hidden px-1.5 text-left font-normal xl:table-cell">Name</th>
@@ -40,7 +40,7 @@ export function MarketMonitor({ quotes }: { quotes: Quotes }) {
           {INDICES.map((m, i) => {
             const q = quotes[m.symbol]
             return (
-              <tr key={m.symbol} className={`border-b border-[#141414] ${i % 2 ? 'bg-[#070707]' : ''}`}>
+              <tr key={m.symbol} className={`border-b border-[#151b26] ${i % 2 ? 'bg-[#0d121a]' : ''}`}>
                 <td className="px-1.5 py-[3px] font-bold text-[#ffa028]">{m.code}</td>
                 <td className="hidden whitespace-nowrap px-1.5 text-[#8a8a8a] xl:table-cell">{m.name}</td>
                 <td className="px-1.5 text-right text-white">
@@ -63,11 +63,11 @@ export function MarketMonitor({ quotes }: { quotes: Quotes }) {
 export function MacroTiles({ quotes }: { quotes: Quotes }) {
   return (
     <Panel title="FX · Rohstoffe · Krypto" className="h-full" bodyClassName="overflow-auto">
-      <div className="grid grid-cols-3 gap-px bg-[#1a1a1a] sm:grid-cols-4">
+      <div className="grid grid-cols-3 gap-px bg-[#182030] sm:grid-cols-4">
         {MACRO.map((m) => {
           const q = quotes[m.symbol]
           return (
-            <div key={m.symbol} className="bg-black px-2 py-1.5">
+            <div key={m.symbol} className="bg-[#0b0f17] px-2 py-1.5">
               <div className="flex justify-between text-[10px]">
                 <span className="font-bold text-[#ffa028]">{m.code}</span>
                 <span className={signColor(q?.changePct)}>{fmtPct(q?.changePct, 2)}</span>
@@ -102,7 +102,7 @@ export function YieldCurve({ quotes }: { quotes: Quotes }) {
             <XAxis dataKey="code" interval={0} stroke="#555" tick={{ fontSize: 10, fill: '#8a8a8a' }} />
             <YAxis orientation="right" domain={['auto', 'auto']} stroke="#555" width={36} tick={{ fontSize: 10, fill: '#8a8a8a' }} tickFormatter={(v) => `${fmtNum(v, 1)}`} />
             <Tooltip
-              contentStyle={{ background: '#000', border: '1px solid #ffa028', fontSize: 11, fontFamily: 'inherit' }}
+              contentStyle={{ background: '#0b0f17', border: '1px solid #ffa028', fontSize: 11, fontFamily: 'inherit' }}
               formatter={(v: number, n: string) => [`${fmtNum(v, 3)} %`, n]}
             />
             <Line dataKey="vortag" name="Vortag" stroke="#666" strokeDasharray="3 3" dot={false} isAnimationActive={false} />
@@ -110,7 +110,7 @@ export function YieldCurve({ quotes }: { quotes: Quotes }) {
           </LineChart>
         </ResponsiveContainer>
       </div>
-      <div className="grid shrink-0 grid-cols-5 gap-1 border-t border-[#2a2a2a] px-2 py-1 text-[10px] tabular-nums">
+      <div className="grid shrink-0 grid-cols-5 gap-1 border-t border-[#1f2836] px-2 py-1 text-[10px] tabular-nums">
         {points.map((p) => (
           <div key={p.code}>
             <div className="text-[#ffa028]">{p.code}</div>
@@ -167,7 +167,7 @@ export function SectorHeatmap({
     <Panel title="HEAT · Sektor-Heatmap" right={<span>{stocks.length} Aktien · %1T</span>} className="h-full" bodyClassName="overflow-auto p-px">
       <div className="flex min-h-full flex-wrap content-stretch gap-px">
         {groups.map((g) => (
-          <div key={g.name} className="flex min-w-[110px] flex-col bg-[#0a0a0a]" style={{ flexGrow: g.list.length, flexBasis: `${g.list.length * 46}px` }}>
+          <div key={g.name} className="flex min-w-[110px] flex-col bg-[#0e131c]" style={{ flexGrow: g.list.length, flexBasis: `${g.list.length * 46}px` }}>
             <div className="flex justify-between gap-1 px-1 text-[10px]" style={{ background: heatColor(g.avg) }}>
               <span className="truncate font-bold text-white">{g.name}</span>
               <span className="text-white">{fmtPct(g.avg, 2)}</span>
@@ -212,7 +212,7 @@ export function Movers({
     const q = quotes[s.ticker]
     const pct = dayChange(s, quotes)
     return (
-      <tr key={s.ticker} onClick={() => onSelect(s.ticker)} className="cursor-pointer border-b border-[#141414] hover:bg-[#1a1a1a]">
+      <tr key={s.ticker} onClick={() => onSelect(s.ticker)} className="cursor-pointer border-b border-[#151b26] hover:bg-[#182030]">
         <td className="px-1.5 py-[3px] font-bold text-[#ffa028]">{s.ticker}</td>
         <td className="px-1.5 text-right text-white">{fmtNum(q?.price ?? s.price)}</td>
         <td className={`px-1.5 text-right ${signColor(pct)}`}>{fmtPct(pct, 2)}</td>
@@ -227,11 +227,11 @@ export function Movers({
       <table className="w-full border-collapse text-[11px] tabular-nums">
         <tbody>
           <tr>
-            <td colSpan={4} className="bg-[#111] px-1.5 text-[10px] uppercase text-[#4af626]">▲ Gewinner</td>
+            <td colSpan={4} className="bg-[#121824] px-1.5 text-[10px] uppercase text-[#4af626]">▲ Gewinner</td>
           </tr>
           {sorted.slice(0, 7).map(row)}
           <tr>
-            <td colSpan={4} className="bg-[#111] px-1.5 text-[10px] uppercase text-[#ff433d]">▼ Verlierer</td>
+            <td colSpan={4} className="bg-[#121824] px-1.5 text-[10px] uppercase text-[#ff433d]">▼ Verlierer</td>
           </tr>
           {sorted.slice(-7).reverse().map(row)}
         </tbody>

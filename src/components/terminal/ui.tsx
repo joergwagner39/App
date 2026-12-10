@@ -10,7 +10,7 @@ export const C = {
   cyan: '#2de1e1',
   magenta: '#ff5fd2',
   dim: '#8a8a8a',
-  line: '#2a2a2a',
+  line: '#1f2836',
 }
 
 export function Panel({
@@ -19,16 +19,28 @@ export function Panel({
   children,
   className = '',
   bodyClassName = '',
+  active = false,
+  onActivate,
 }: {
   title: ReactNode
   right?: ReactNode
   children: ReactNode
   className?: string
   bodyClassName?: string
+  /** aktives Fenster: orange Kopfzeile wie im Terminal */
+  active?: boolean
+  onActivate?: () => void
 }) {
   return (
-    <section className={`flex min-h-0 flex-col border border-[#2a2a2a] bg-black ${className}`}>
-      <header className="flex shrink-0 items-center justify-between gap-2 bg-[#fb8b1e] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-black">
+    <section
+      onMouseDown={onActivate}
+      className={`flex min-h-0 flex-col border bg-[#0b0f17] ${active ? 'border-[#ffa028]/70' : 'border-[#1f2836]'} ${className}`}
+    >
+      <header
+        className={`flex shrink-0 items-center justify-between gap-2 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
+          active ? 'bg-[#ffa028] text-black' : 'bg-[#121824] text-[#ffa028]'
+        }`}
+      >
         <span className="truncate">{title}</span>
         {right && <span className="flex shrink-0 items-center gap-2 font-normal normal-case">{right}</span>}
       </header>

@@ -134,7 +134,7 @@ export default function ScreenerPanel({
       className="h-full"
       bodyClassName="flex flex-col"
     >
-      <div className="flex shrink-0 flex-wrap items-center gap-1 border-b border-[#2a2a2a] px-2 py-1.5 text-[11px]">
+      <div className="flex shrink-0 flex-wrap items-center gap-1 border-b border-[#1f2836] px-2 py-1.5 text-[11px]">
         {SIGNALS.map((k, i) => (
           <button
             key={k}
@@ -153,7 +153,7 @@ export default function ScreenerPanel({
         <select
           value={style}
           onChange={(e) => onStyle(e.target.value)}
-          className="ml-1 border border-[#3a3a3a] bg-black px-1 py-0.5 text-[#ffa028]"
+          className="ml-1 border border-[#3a3a3a] bg-[#0b0f17] px-1 py-0.5 text-[#ffa028]"
         >
           <option value="alle">QUAL+WACHS</option>
           <option value="Qualität">QUALITÄT</option>
@@ -167,7 +167,7 @@ export default function ScreenerPanel({
 
       <div ref={bodyRef} className="min-h-0 flex-1 overflow-auto">
         <table className="w-full min-w-[720px] border-collapse text-[12px] tabular-nums">
-          <thead className="sticky top-0 z-10 bg-[#111] text-[10px] uppercase text-[#ffa028]">
+          <thead className="sticky top-0 z-10 bg-[#121824] text-[10px] uppercase text-[#ffa028]">
             <tr>
               {th('name', 'Ticker', undefined, 'text-left')}
               <th className="px-1.5 py-1 text-right font-normal">Last</th>
@@ -189,9 +189,9 @@ export default function ScreenerPanel({
                   key={s.ticker}
                   data-ticker={s.ticker}
                   onClick={() => onSelect(s.ticker)}
-                  className={`cursor-pointer border-b border-[#161616] ${
-                    sel ? 'bg-[#1d3a5f]' : i % 2 ? 'bg-[#070707]' : ''
-                  } hover:bg-[#1a1a1a]`}
+                  className={`cursor-pointer border-b border-[#151b26] ${
+                    sel ? 'bg-[#1d3a5f]' : i % 2 ? 'bg-[#0d121a]' : ''
+                  } hover:bg-[#182030]`}
                 >
                   <td className="whitespace-nowrap px-1.5 py-[3px] text-left">
                     <span className={`font-bold ${sel ? 'text-white' : 'text-[#ffa028]'}`}>{s.ticker}</span>{' '}

@@ -40,7 +40,7 @@ export default function BreakingBar({ symbols }: { symbols: string[] }) {
   ))
 
   return (
-    <div className="flex shrink-0 items-center overflow-hidden border-t border-[#2a2a2a] bg-[#0a0a0a] text-[11px]">
+    <div className="flex shrink-0 items-center overflow-hidden border-t border-[#1f2836] bg-[#0e131c] text-[11px]">
       <span className="z-10 shrink-0 bg-[#ff433d] px-2 py-0.5 font-bold text-black">BREAKING</span>
       <div className="min-w-0 flex-1 overflow-hidden py-0.5">
         {news.length ? (

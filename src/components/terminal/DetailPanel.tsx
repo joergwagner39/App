@@ -106,7 +106,7 @@ export default function DetailPanel({
             <button
               key={r}
               onClick={() => setRange(r)}
-              className={`px-1 ${range === r ? 'bg-black text-[#ffa028]' : 'hover:bg-black/20'}`}
+              className={`px-1 ${range === r ? 'bg-[#ffa028] text-black' : 'hover:bg-white/10'}`}
             >
               {r}
             </button>
@@ -116,7 +116,7 @@ export default function DetailPanel({
       className="h-full"
       bodyClassName="flex flex-col"
     >
-      <div className="flex shrink-0 flex-wrap items-baseline gap-x-3 gap-y-0.5 border-b border-[#2a2a2a] px-2 py-1.5">
+      <div className="flex shrink-0 flex-wrap items-baseline gap-x-3 gap-y-0.5 border-b border-[#1f2836] px-2 py-1.5">
         <span className="text-lg font-bold text-[#ffa028]">{ticker}</span>
         <span className="truncate text-sm text-white">{stock?.name ?? ''}</span>
         <span className="text-lg text-white tabular-nums">
@@ -134,7 +134,7 @@ export default function DetailPanel({
         {series.length ? (
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={series} margin={{ top: 4, right: 4, bottom: 0, left: 0 }}>
-              <CartesianGrid stroke="#1a1a1a" />
+              <CartesianGrid stroke="#182030" />
               <XAxis
                 dataKey="t"
                 type="number"
@@ -159,7 +159,7 @@ export default function DetailPanel({
               <YAxis yAxisId="vol" hide domain={[0, maxVolume * 4]} />
               <VolumeBar yAxisId="vol" dataKey="v" name="Volumen" fill="#3a5a8a" isAnimationActive={false} />
               <Tooltip
-                contentStyle={{ background: '#000', border: '1px solid #ffa028', fontSize: 11, fontFamily: 'inherit' }}
+                contentStyle={{ background: '#0b0f17', border: '1px solid #ffa028', fontSize: 11, fontFamily: 'inherit' }}
                 labelStyle={{ color: '#ffa028' }}
                 labelFormatter={(t) => new Date(t as number).toLocaleString('de-DE', intraday ? { dateStyle: 'short', timeStyle: 'short' } : { dateStyle: 'medium' })}
                 formatter={(v: number, name: string) => [name === 'Volumen' ? v.toLocaleString('de-DE') : fmtNum(v), name]}
@@ -186,10 +186,10 @@ export default function DetailPanel({
       </div>
 
       {stock ? (
-        <div className="shrink-0 border-t border-[#2a2a2a] px-2 py-1.5 text-[11px] tabular-nums">
+        <div className="shrink-0 border-t border-[#1f2836] px-2 py-1.5 text-[11px] tabular-nums">
           <div className={compact ? 'hidden' : 'grid grid-cols-2 gap-x-4'}>
             {levels.map((l) => (
-              <div key={l.label} className="flex justify-between gap-2 border-b border-[#141414] py-[2px]">
+              <div key={l.label} className="flex justify-between gap-2 border-b border-[#151b26] py-[2px]">
                 <span style={{ color: l.color }}>{l.label}</span>
                 <span className="text-white">
                   {fmtNum(l.value)} {l.dist !== null && <span className="text-[#8a8a8a]">({fmtPct(l.dist)})</span>}
@@ -215,7 +215,7 @@ export default function DetailPanel({
           </div>
         </div>
       ) : (
-        <p className="shrink-0 border-t border-[#2a2a2a] px-2 py-1.5 text-[11px] text-[#8a8a8a]">
+        <p className="shrink-0 border-t border-[#1f2836] px-2 py-1.5 text-[11px] text-[#8a8a8a]">
           Nicht im Screener-Universum – nur Chart und News.
         </p>
       )}

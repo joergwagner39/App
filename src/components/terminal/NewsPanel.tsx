@@ -65,7 +65,7 @@ export default function NewsPanel({
             <button
               key={t.key}
               onClick={() => setTab(t.key)}
-              className={`px-1.5 ${t.key === current?.key ? 'bg-black text-[#ffa028]' : 'hover:bg-black/20'}`}
+              className={`px-1.5 ${t.key === current?.key ? 'bg-[#ffa028] text-black' : 'hover:bg-white/10'}`}
             >
               {t.label}
             </button>
@@ -82,7 +82,7 @@ export default function NewsPanel({
       ) : (
         <ol className="text-[12px]">
           {news.map((n, i) => (
-            <li key={n.id} className="flex items-baseline gap-2 border-b border-[#141414] px-2 py-[3px] hover:bg-[#111]">
+            <li key={n.id} className="flex items-baseline gap-2 border-b border-[#151b26] px-2 py-[3px] hover:bg-[#121824]">
               <span className="w-6 shrink-0 text-right text-[#8a8a8a]">{i + 1})</span>
               <a href={n.link} target="_blank" rel="noreferrer" className="min-w-0 flex-1 text-white hover:text-[#5fb4ff]">
                 {n.title}

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getBars, parseSymbols, type BarRange } from '@/lib/yahoo'
 
-const RANGES: BarRange[] = ['1d', '5d', '2y']
+const RANGES: BarRange[] = ['1d', '5d', '2y', '5y']
 
 export async function GET(req: NextRequest) {
   const [symbol] = parseSymbols(req.nextUrl.searchParams.get('symbol'), 1)
