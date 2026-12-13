@@ -25,13 +25,13 @@ grpZ = "Zonen"
 baseSearch = input.int(5, "Basiskerze: max. Kerzen zurück", minval = 0, maxval = 20, group = grpZ,
      tooltip = "Ist die angeklickte Kerze grün, wird so weit zurück nach der letzten roten Kerze gesucht.")
 fullWidth  = input.bool(true, "Zonen über die ganze Chartbreite ziehen", group = grpZ)
-showText   = input.bool(true, "Zonen beschriften", group = grpZ)
+showText   = input.bool(true, "Zonen beschriften (Schild rechts mit Preisen)", group = grpZ)
 showAnch   = input.bool(true, "Ankerpunkte und Verbindungslinie zeigen", group = grpZ)
 showFib    = input.bool(false, "Fibonacci 61,8 % / 78,6 % zeigen", group = grpZ)
 
 grpC = "Farben"
-colIbz = input.color(color.new(#2f3f9e, 45), "Institutional Buy Zone", group = grpC)
-colSmz = input.color(color.new(#6a1b9a, 35), "Smart Money Zone", group = grpC)
+colIbz = input.color(color.new(#3d5afe, 78), "Institutional Buy Zone", group = grpC)
+colSmz = input.color(color.new(#ab47bc, 72), "Smart Money Zone", group = grpC)
 colFib = input.color(#26a69a, "Fibonacci", group = grpC)
 
 // ── Punkte einlesen ─────────────────────────────────────────────────────────
@@ -70,8 +70,9 @@ var label lErr = na
 var label a1   = na
 var label a2   = na
 var line  aLn  = na
+var label tI   = na
+var label tS   = na
 
-txtCol = color.new(color.white, 10)
 zExt   = fullWidth ? extend.both : extend.right
 
 if barstate.islast
@@ -85,16 +86,19 @@ if barstate.islast
     label.delete(a1)
     label.delete(a2)
     line.delete(aLn)
+    label.delete(tI)
+    label.delete(tS)
     if tHigh <= tLow
         lErr := label.new(bar_index, high, "SMZ Tool: 2. Punkt (Hoch) muss nach dem 1. Punkt (Tief) liegen",
              style = label.style_label_down, color = color.new(color.red, 20), textcolor = color.white)
     else if not na(lowIdx)
-        bIbz := box.new(lowIdx, zTop, bar_index, zMid, border_color = na, bgcolor = colIbz, extend = zExt,
-             text = showText ? "Institutional Buy Zone" : "", text_size = size.small, text_color = txtCol,
-             text_halign = text.align_center, text_valign = text.align_center)
-        bSmz := box.new(lowIdx, zMid, bar_index, zFloor, border_color = na, bgcolor = colSmz, extend = zExt,
-             text = showText ? "Smart Money Zone" : "", text_size = size.small, text_color = txtCol,
-             text_halign = text.align_center, text_valign = text.align_center)
+        bIbz := box.new(lowIdx, zTop, bar_index, zMid, border_color = color.new(colIbz, 20), border_width = 1, bgcolor = colIbz, extend = zExt)
+        bSmz := box.new(lowIdx, zMid, bar_index, zFloor, border_color = color.new(colSmz, 20), border_width = 1, bgcolor = colSmz, extend = zExt)
+        if showText
+            tI := label.new(bar_index + 2, (zTop + zMid) / 2, "Institutional Buy Zone   " + str.tostring(zMid, format.mintick) + " – " + str.tostring(zTop, format.mintick),
+                 style = label.style_label_left, color = color.new(colIbz, 15), textcolor = color.white, size = size.small)
+            tS := label.new(bar_index + 2, (zMid + zFloor) / 2, "Smart Money Zone   " + str.tostring(zFloor, format.mintick) + " – " + str.tostring(zMid, format.mintick) + "   ·   Stop < " + str.tostring(zFloor, format.mintick),
+                 style = label.style_label_left, color = color.new(colSmz, 15), textcolor = color.white, size = size.small)
         if showAnch
             a1 := label.new(lowIdx, zFloor, "1", style = label.style_circle, color = color.new(#2962ff, 0),
                  textcolor = color.white, size = size.tiny, tooltip = "Anker 1: Tief " + str.tostring(zFloor, format.mintick))

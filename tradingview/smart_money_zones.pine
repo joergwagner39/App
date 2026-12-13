@@ -45,13 +45,13 @@ maxZones   = input.int(1, "Angezeigte Zonen je Seite", minval = 1, maxval = 20, 
 showSell   = input.bool(false, "Verkaufszonen anzeigen", group = grpZ)
 keepBroken = input.bool(false, "Gebrochene Zonen grau stehen lassen", group = grpZ)
 showChos   = input.bool(false, "Strukturbruch-Linie (CHoS) zeigen", group = grpZ)
-showText   = input.bool(true, "Zonen beschriften", group = grpZ)
+showText   = input.bool(true, "Zonen beschriften (Schild rechts mit Preisen)", group = grpZ)
 
 grpC = "Farben"
-colIbz   = input.color(color.new(#2f3f9e, 45), "Institutional Buy Zone", group = grpC)
-colSmz   = input.color(color.new(#6a1b9a, 35), "Smart Money Buy Zone", group = grpC)
-colIsz   = input.color(color.new(#546e7a, 50), "Institutional Sell Zone", group = grpC)
-colSsz   = input.color(color.new(#8e2430, 40), "Smart Money Sell Zone", group = grpC)
+colIbz   = input.color(color.new(#3d5afe, 78), "Institutional Buy Zone", group = grpC)
+colSmz   = input.color(color.new(#ab47bc, 72), "Smart Money Buy Zone", group = grpC)
+colIsz   = input.color(color.new(#78909c, 78), "Institutional Sell Zone", group = grpC)
+colSsz   = input.color(color.new(#ef5350, 75), "Smart Money Sell Zone", group = grpC)
 colDead  = input.color(color.new(#787b86, 88), "Gebrochene Zone", group = grpC)
 
 grpD = "Fibonacci-Linien"
@@ -136,12 +136,10 @@ if showBoxes and barstate.isconfirmed and not highBroken and not na(lastHigh) an
         baseHigh = high[baseOff]
         bodyLow  = math.min(open[baseOff], close[baseOff])
         left     = bar_index - baseOff
-        ibz = box.new(left, baseHigh, bar_index, bodyLow, border_color = na, bgcolor = colIbz,
-             extend = zExt, text = showText ? "Institutional Buy Zone" : "", text_size = size.small,
-             text_color = txtCol, text_halign = text.align_center, text_valign = text.align_center)
-        smz = box.new(left, bodyLow, bar_index, lowVal, border_color = na, bgcolor = colSmz,
-             extend = zExt, text = showText ? "Smart Money Zone" : "", text_size = size.small,
-             text_color = txtCol, text_halign = text.align_center, text_valign = text.align_center)
+        ibz = box.new(left, baseHigh, bar_index, bodyLow, border_color = color.new(colIbz, 20), bgcolor = colIbz,
+             extend = zExt, border_width = 1)
+        smz = box.new(left, bodyLow, bar_index, lowVal, border_color = color.new(colSmz, 20), bgcolor = colSmz,
+             extend = zExt, border_width = 1)
         array.push(buyIbz, ibz)
         array.push(buySmz, smz)
         array.push(buyTop, baseHigh)
@@ -173,12 +171,10 @@ if showBoxes and showSell and barstate.isconfirmed and not lowBroken and not na(
         baseLow = low[baseOff]
         bodyTop = math.max(open[baseOff], close[baseOff])
         left    = bar_index - baseOff
-        isz = box.new(left, bodyTop, bar_index, baseLow, border_color = na, bgcolor = colIsz,
-             extend = zExt, text = showText ? "Institutional Sell Zone" : "", text_size = size.small,
-             text_color = txtCol, text_halign = text.align_center, text_valign = text.align_center)
-        ssz = box.new(left, highVal, bar_index, bodyTop, border_color = na, bgcolor = colSsz,
-             extend = zExt, text = showText ? "Smart Money Sell Zone" : "", text_size = size.small,
-             text_color = txtCol, text_halign = text.align_center, text_valign = text.align_center)
+        isz = box.new(left, bodyTop, bar_index, baseLow, border_color = color.new(colIsz, 20), bgcolor = colIsz,
+             extend = zExt, border_width = 1)
+        ssz = box.new(left, highVal, bar_index, bodyTop, border_color = color.new(colSsz, 20), bgcolor = colSsz,
+             extend = zExt, border_width = 1)
         array.push(sellIsz, isz)
         array.push(sellSsz, ssz)
         array.push(sellBot, baseLow)
@@ -244,19 +240,40 @@ if array.size(sellIsz) > 0
             enterSell := true
 
 // ── Nur die jüngsten gültigen Zonen zeigen, ältere gültige bleiben im Speicher ─
-showN(array<box> a, array<box> b, color ca, color cb, string ta1, string tb1) =>
+var zoneTags = array.new<label>()
+
+px(float v) => str.tostring(v, format.mintick)
+
+zTag(float y, string t, color c) =>
+    label.new(bar_index + 2, y, t, style = label.style_label_left, color = color.new(c, 15),
+         textcolor = color.white, size = size.small, textalign = text.align_left)
+
+showN(array<box> a, array<box> b, array<float> hi, array<float> md, array<float> lo, color ca, color cb, bool isBuy) =>
     n = array.size(a)
     if n > 0
         for i = 0 to n - 1
             vis = i >= n - maxZones
             box.set_bgcolor(array.get(a, i), vis ? ca : color(na))
             box.set_bgcolor(array.get(b, i), vis ? cb : color(na))
-            box.set_text(array.get(a, i), vis and showText ? ta1 : "")
-            box.set_text(array.get(b, i), vis and showText ? tb1 : "")
+            box.set_border_color(array.get(a, i), vis ? color.new(ca, 20) : color(na))
+            box.set_border_color(array.get(b, i), vis ? color.new(cb, 20) : color(na))
+            if vis and showText
+                h = array.get(hi, i)
+                m = array.get(md, i)
+                l = array.get(lo, i)
+                if isBuy
+                    array.push(zoneTags, zTag((h + m) / 2, "Institutional Buy Zone   " + px(m) + " – " + px(h), ca))
+                    array.push(zoneTags, zTag((m + l) / 2, "Smart Money Zone   " + px(l) + " – " + px(m) + "   ·   Stop < " + px(l), cb))
+                else
+                    array.push(zoneTags, zTag((h + m) / 2, "Institutional Sell Zone   " + px(h) + " – " + px(m), ca))
+                    array.push(zoneTags, zTag((m + l) / 2, "Smart Money Sell Zone   " + px(m) + " – " + px(l) + "   ·   Stop > " + px(l), cb))
 
 if barstate.islast
-    showN(buyIbz, buySmz, colIbz, colSmz, "Institutional Buy Zone", "Smart Money Zone")
-    showN(sellIsz, sellSsz, colIsz, colSsz, "Institutional Sell Zone", "Smart Money Sell Zone")
+    for t in zoneTags
+        label.delete(t)
+    array.clear(zoneTags)
+    showN(buyIbz, buySmz, buyTop, buyMid, buyFloor, colIbz, colSmz, true)
+    showN(sellIsz, sellSsz, sellBot, sellMid, sellCeil, colIsz, colSsz, false)
 
 // ── Fibonacci-Linien: Golden Pocket, Hot Zone und Point of Control ──────────────
 var float gpTop  = na   // 61,8 %
