@@ -95,6 +95,18 @@ export default function CandleChart({
     )
   }, [plotW, n])
 
+  // Niveau-Beschriftungen: dicht beieinanderliegende auf freie Spalten nach rechts verteilen
+  const cols: number[] = []
+  const placed = [...shown]
+    .sort((p, q) => q.y - p.y)
+    .map((l) => {
+      const yy = y(l.y)
+      let col = cols.findIndex((prev) => yy - prev >= 11)
+      if (col < 0) col = cols.length
+      cols[col] = yy
+      return { ...l, dx: 4 + col * 110 }
+    })
+
   const last = candles[n - 1]
   const hv = hover !== null ? candles[hover] : last
   const digits = (last?.c ?? 0) < 10 ? 3 : 2
@@ -158,10 +170,10 @@ export default function CandleChart({
             </g>
           ))}
 
-          {shown.map((l) => (
-            <g key={l.label}>
+          {placed.map((l) => (
+            <g key={`${l.label}-${l.y}`}>
               <line x1={0} x2={plotW} y1={y(l.y)} y2={y(l.y)} stroke={l.color} strokeDasharray="4 3" strokeWidth={1} />
-              <text x={4} y={y(l.y) - 3} fontSize={10} fill={l.color}>
+              <text x={l.dx} y={y(l.y) - 3} fontSize={10} fill={l.color}>
                 {l.label} {fmtNum(l.y, digits)}
               </text>
             </g>

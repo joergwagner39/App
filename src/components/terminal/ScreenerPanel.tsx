@@ -15,10 +15,12 @@ const SHORT: Record<SignalKey, string> = {
   rsiW: 'RSI-W',
 }
 
-export type SortKey = 'signals' | 'drawdown' | 'rsiD' | 'sma50d' | 'sma200d' | 'sma200w' | 'fib618' | 'name' | 'change1d'
+export type SortKey = 'signals' | 'drawdown' | 'rsiD' | 'sma50d' | 'sma200d' | 'sma200w' | 'fib618' | 'name' | 'change1d' | 'p20'
 
-function sortValue(s: ScreenerStock, key: SortKey): number | string {
+function sortValue(s: ScreenerStock, key: SortKey, data: ScreenerData): number | string {
   switch (key) {
+    case 'p20':
+      return -(data.patterns?.stocks[s.ticker]?.p20 ?? 0)
     case 'signals':
       return -s.signals.length
     case 'name':
@@ -50,8 +52,8 @@ export function filterStocks(
         active.every((k) => s.signals.includes(k)),
     )
     .sort((a, b) => {
-      const va = sortValue(a, sort)
-      const vb = sortValue(b, sort)
+      const va = sortValue(a, sort, data)
+      const vb = sortValue(b, sort, data)
       const cmp = typeof va === 'string' ? va.localeCompare(vb as string) : va - (vb as number)
       return asc ? cmp : -cmp
     })
@@ -70,6 +72,19 @@ function rsiCell(v: number | null, oversold: number) {
   if (v < 40) return 'text-[#ffa028]'
   if (v > 70) return 'text-[#ff433d]'
   return 'text-[#d0d0d0]'
+}
+
+function probCell(data: ScreenerData, ticker: string) {
+  const pat = data.patterns
+  const p = pat?.stocks[ticker]?.p20
+  if (p === undefined || !pat) return <span className="text-[#555]">—</span>
+  const d = p - pat.base.up20
+  const cls = d >= 0.02 ? 'font-bold text-[#4af626]' : d <= -0.02 ? 'text-[#ff433d]' : 'text-[#d0d0d0]'
+  return (
+    <span className={cls} title={`Basisrate ${Math.round(pat.base.up20 * 100)} %`}>
+      {Math.round(p * 100)} %
+    </span>
+  )
 }
 
 export default function ScreenerPanel({
@@ -179,6 +194,7 @@ export default function ScreenerPanel({
               {th('fib618', 'FIB61.8', 'Abstand zum 61,8%-Retracement')}
               {th('rsiD', 'RSI T/W')}
               {th('signals', 'Sig')}
+              {th('p20', 'P↑20T', 'Historische Wahrscheinlichkeit für höhere Kurse in 20 Handelstagen (Funktion PAT)')}
             </tr>
           </thead>
           <tbody>
@@ -220,12 +236,13 @@ export default function ScreenerPanel({
                       {s.signals.length || ''}
                     </span>
                   </td>
+                  <td className="px-1.5 text-right">{probCell(data, s.ticker)}</td>
                 </tr>
               )
             })}
             {rows.length === 0 && (
               <tr>
-                <td colSpan={10} className="px-2 py-6 text-center text-[#8a8a8a]">
+                <td colSpan={11} className="px-2 py-6 text-center text-[#8a8a8a]">
                   KEINE TREFFER FÜR DIESE FILTER
                 </td>
               </tr>

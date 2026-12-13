@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { AI_STOCKS } from '@/lib/aiStocks'
 import { SIGNAL_LABELS, type ScreenerStock } from '@/lib/screener'
+import type { PatternData } from '@/lib/patterns'
 import CandleChart, { type Candle } from './CandleChart'
 import { C, fmtNewsTime, fmtNum, fmtPct, signColor } from './ui'
 
@@ -29,6 +30,7 @@ export type FnCode =
   | 'FED'
   | 'TOP'
   | 'HEAT'
+  | 'PAT'
 
 export const FUNCTIONS: { code: FnCode; label: string; market?: boolean }[] = [
   { code: 'DES', label: 'Kurzporträt' },
@@ -40,6 +42,7 @@ export const FUNCTIONS: { code: FnCode; label: string; market?: boolean }[] = [
   { code: 'HDS', label: 'Aktionäre' },
   { code: 'GN', label: 'Gesamtnote' },
   { code: 'TA', label: 'Technische Analyse' },
+  { code: 'PAT', label: 'Muster & Chance' },
   { code: 'INS', label: 'Käufe und Verkäufe' },
   { code: 'HP', label: 'Kurshistorie' },
   { code: 'COMP', label: 'Vergleich' },
@@ -1077,5 +1080,272 @@ export function FedView() {
         </div>
       )}
     </Status>
+  )
+}
+
+/* ---------- PAT: Muster, Unterstützungen und Wahrscheinlichkeit ---------- */
+
+const pct0 = (v: number | null | undefined) => (v === null || v === undefined ? '—' : `${Math.round(v * 100)} %`)
+const pts = (v: number) =>
+  `${v >= 0 ? '+' : '−'}${Math.abs(v * 100)
+    .toFixed(1)
+    .replace('.', ',')} Pkt.`
+
+function edgeColor(up: number | null, base: number) {
+  if (up === null) return 'text-[#6b7686]'
+  if (up >= base + 0.02) return 'text-[#4af626]'
+  if (up <= base - 0.02) return 'text-[#ff433d]'
+  return 'text-[#c8d0dc]'
+}
+
+function ProbBar({ p, base, hz }: { p: number; base: number; hz: number }) {
+  const up = Math.round(p * 100)
+  return (
+    <div className="flex-1 border border-[#1f2836] bg-[#0e131c] p-2">
+      <div className="text-[10px] uppercase tracking-wider text-[#8a96a8]">in {hz} Handelstagen</div>
+      <div className="mt-0.5 flex items-baseline justify-between tabular-nums">
+        <span className="text-[18px] font-bold text-[#4af626]">▲ {up} %</span>
+        <span className="text-[18px] font-bold text-[#ff433d]">{100 - up} % ▼</span>
+      </div>
+      <div className="mt-1 flex h-1.5 w-full overflow-hidden bg-[#ff433d]/70">
+        <div className="h-full bg-[#4af626]" style={{ width: `${up}%` }} />
+      </div>
+      <div className="mt-1 flex justify-between text-[10px] tabular-nums">
+        <span className="text-[#8a96a8]">steigt / fällt</span>
+        <span className={edgeColor(p, base)}>
+          Basis {pct0(base)} · {pts(p - base)}
+        </span>
+      </div>
+    </div>
+  )
+}
+
+export function PatView({ symbol, pat }: { symbol: string; pat: PatternData | null | undefined }) {
+  const st = pat?.stocks[symbol]
+  const { data, error, loading } = useJson<{ bars: Candle[] }>(
+    st ? `/api/terminal/chart?symbol=${encodeURIComponent(symbol)}&range=2y` : null,
+  )
+  const [showStats, setShowStats] = useState(false)
+
+  const candles = useMemo(() => (data?.bars ?? []).slice(-126), [data])
+
+  if (!pat)
+    return (
+      <p className="p-3 text-[11px] text-[#ff433d]">
+        KEINE DATEN · einmal <span className="text-white">python scripts/screener/patterns.py</span> ausführen
+      </p>
+    )
+  if (!st)
+    return (
+      <p className="p-3 text-[11px] text-[#8a96a8]">
+        Für {symbol} gibt es keine Musterdaten. Ausgewertet werden nur die Aktien des Screener-Universums.
+      </p>
+    )
+
+  const b10 = pat.base.up10
+  const b20 = pat.base.up20
+  const sigs = st.signals
+    .map((s) => ({ ...s, stats: pat.signals[s.key] }))
+    .filter((s) => s.stats)
+    .sort((a, b) => a.daysAgo - b.daysAgo)
+  // Nummerierung vom Kurs nach außen: W1 = nächster Widerstand, S1 = nächste Unterstützung
+  const res = st.levels.filter((l) => l.kind === 'resistance').sort((a, b) => a.price - b.price)
+  const sup = st.levels.filter((l) => l.kind === 'support').sort((a, b) => b.price - a.price)
+  const named = [
+    ...res.map((l, i) => ({ ...l, tag: `W${i + 1}` })).reverse(),
+    ...sup.map((l, i) => ({ ...l, tag: `S${i + 1}` })),
+  ]
+  const levels = named.map((l) => ({
+    y: l.price,
+    label: l.tag,
+    color: l.kind === 'support' ? C.green : C.red,
+  }))
+  const years = Math.round((Date.parse(pat.to) - Date.parse(pat.from)) / (365.25 * 864e5))
+  const all = Object.entries(pat.signals).sort((a, b) => (b[1].up20 ?? 0) - (a[1].up20 ?? 0))
+  const cal = pat.validation.h20
+
+  return (
+    <div className="space-y-2 p-2 text-[11px]">
+      <div className="flex gap-2">
+        <ProbBar p={st.p10} base={b10} hz={10} />
+        <ProbBar p={st.p20} base={b20} hz={20} />
+      </div>
+
+      <div className="h-[200px] border border-[#1f2836]">
+        <Status loading={loading} error={error}>
+          <CandleChart
+            candles={candles}
+            levels={levels}
+            timeFormat={(t) =>
+              new Date(t * 1000).toLocaleDateString('de-DE', {
+                day: '2-digit',
+                month: '2-digit',
+              })
+            }
+          />
+        </Status>
+      </div>
+
+      <div>
+        <H>Erkannte Muster (letzte {pat.recentDays} Handelstage)</H>
+        {sigs.length === 0 ? (
+          <p className="text-[#6b7686]">Keine Muster – die Wahrscheinlichkeit entspricht der Basisrate.</p>
+        ) : (
+          <table className="w-full border-collapse tabular-nums">
+            <thead className="text-[9px] uppercase text-[#ffa028]">
+              <tr>
+                <th className="py-0.5 text-left font-normal">Muster</th>
+                <th className="text-left font-normal">Lehrbuch</th>
+                <th className="text-right font-normal">Wann</th>
+                <th className="text-right font-normal" title="So oft lag der Kurs 20 Handelstage später höher">
+                  ↑ 20T
+                </th>
+                <th className="text-right font-normal">ggü. Basis</th>
+                <th className="text-right font-normal">Ø 20T</th>
+                <th className="text-right font-normal">Fälle</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sigs.map((s) => (
+                <tr key={s.key} className="border-b border-[#151b26]" title={s.stats.desc}>
+                  <td className="py-[2px] text-white">
+                    {s.stats.label} <span className="text-[9px] text-[#6b7686]">{s.stats.group}</span>
+                  </td>
+                  <td className={s.stats.bias === 'bull' ? 'text-[#4af626]' : 'text-[#ff433d]'}>
+                    {s.stats.bias === 'bull' ? '▲ steigend' : '▼ fallend'}
+                  </td>
+                  <td className="text-right text-[#8a96a8]">{s.daysAgo === 0 ? 'heute' : `vor ${s.daysAgo} T.`}</td>
+                  <td className={`text-right ${edgeColor(s.stats.up20, b20)}`}>{pct0(s.stats.up20)}</td>
+                  <td className={`text-right ${edgeColor(s.stats.up20, b20)}`}>
+                    {s.stats.up20 === null ? '—' : pts(s.stats.up20 - b20)}
+                  </td>
+                  <td className={`text-right ${signColor(s.stats.avg20)}`}>
+                    {s.stats.avg20 === null ? '—' : fmtPct(s.stats.avg20 * 100, 1)}
+                  </td>
+                  <td className="text-right text-[#8a96a8]">{s.stats.n20.toLocaleString('de-DE')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        <p className="mt-1 text-[10px] text-[#6b7686]">
+          „Lehrbuch“ ist die übliche Lesart. Die Spalten daneben zeigen, was in den letzten {years} Jahren im Universum
+          wirklich passiert ist. Grün/Rot = mindestens 2 Punkte besser/schlechter als die Basisrate.
+        </p>
+      </div>
+
+      <div>
+        <H>Unterstützungen & Widerstände</H>
+        {named.map((l) => (
+          <KV
+            key={`${l.label}-${l.price}`}
+            k={
+              <span>
+                <span className={l.kind === 'support' ? 'text-[#4af626]' : 'text-[#ff433d]'}>{l.tag}</span> {l.label}
+              </span>
+            }
+            v={
+              <span>
+                {fmtNum(l.price)} <span className={`text-[10px] ${signColor(l.dist)}`}>{fmtPct(l.dist, 1)}</span>
+              </span>
+            }
+          />
+        ))}
+      </div>
+
+      <div>
+        <button
+          onClick={() => setShowStats((v) => !v)}
+          className="text-[10px] font-bold uppercase tracking-wider text-[#ffa028]"
+        >
+          {showStats ? '▾' : '▸'} Statistik aller Muster & Methode
+        </button>
+        {showStats && (
+          <div className="mt-1 space-y-2">
+            <table className="w-full border-collapse tabular-nums">
+              <thead className="text-[9px] uppercase text-[#ffa028]">
+                <tr>
+                  <th className="py-0.5 text-left font-normal">Muster</th>
+                  <th className="text-right font-normal">↑ 10T</th>
+                  <th className="text-right font-normal">↑ 20T</th>
+                  <th className="text-right font-normal">ggü. Basis</th>
+                  <th className="text-right font-normal">Ø 20T</th>
+                  <th className="text-right font-normal">Fälle</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-[#1f2836] text-[#ffa028]">
+                  <td className="py-[2px]">Basisrate (alle Tage)</td>
+                  <td className="text-right">{pct0(b10)}</td>
+                  <td className="text-right">{pct0(b20)}</td>
+                  <td />
+                  <td />
+                  <td className="text-right">{pat.observations.toLocaleString('de-DE')}</td>
+                </tr>
+                {all.map(([k, v]) => (
+                  <tr key={k} className="border-b border-[#151b26]" title={v.desc}>
+                    <td className="py-[2px] text-white">
+                      <span className={v.bias === 'bull' ? 'text-[#4af626]' : 'text-[#ff433d]'}>
+                        {v.bias === 'bull' ? '▲' : '▼'}
+                      </span>{' '}
+                      {v.label}
+                    </td>
+                    <td className={`text-right ${edgeColor(v.up10, b10)}`}>{pct0(v.up10)}</td>
+                    <td className={`text-right ${edgeColor(v.up20, b20)}`}>{pct0(v.up20)}</td>
+                    <td className={`text-right ${edgeColor(v.up20, b20)}`}>
+                      {v.up20 === null ? '—' : pts(v.up20 - b20)}
+                    </td>
+                    <td className={`text-right ${signColor(v.avg20)}`}>
+                      {v.avg20 === null ? '—' : fmtPct(v.avg20 * 100, 1)}
+                    </td>
+                    <td className="text-right text-[#8a96a8]">{v.n20.toLocaleString('de-DE')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            <div>
+              <H>Kontrolle der Wahrscheinlichkeit (20 Tage)</H>
+              <p className="mb-1 text-[10px] text-[#8a96a8]">
+                Trefferquoten aus der Zeit bis {cal && pat.validation.split}, geprüft an den Tagen danach. Liegt
+                „tatsächlich“ nahe an „vorhergesagt“, ist die Zahl brauchbar. Basis danach: {pct0(cal.testBase)}.
+              </p>
+              <table className="w-full border-collapse tabular-nums">
+                <thead className="text-[9px] uppercase text-[#ffa028]">
+                  <tr>
+                    <th className="py-0.5 text-left font-normal">Vorhersage</th>
+                    <th className="text-right font-normal">Fälle</th>
+                    <th className="text-right font-normal">vorhergesagt</th>
+                    <th className="text-right font-normal">tatsächlich</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {cal.bins
+                    .filter((b) => b.n > 0)
+                    .map((b) => (
+                      <tr key={b.from} className="border-b border-[#151b26]">
+                        <td className="py-[2px] text-white">
+                          {Math.round(b.from * 100)}–{Math.round(b.to * 100)} %
+                        </td>
+                        <td className="text-right text-[#8a96a8]">{b.n.toLocaleString('de-DE')}</td>
+                        <td className="text-right text-white">{pct0(b.pred)}</td>
+                        <td className="text-right text-white">{pct0(b.actual)}</td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+
+            <p className="text-[10px] leading-snug text-[#8a96a8]">
+              Methode: {pat.universe} Aktien, Tageskurse {pat.from} bis {pat.to}. Ein Muster zählt nur mit Daten, die am
+              jeweiligen Tag bekannt waren. Mehrere Muster werden über ihre Abweichung von der Basisrate kombiniert
+              (naive Bayes, zur Basis geschrumpft, bei mehreren Mustern gedämpft). Achtung: Das Universum besteht aus
+              heute erfolgreichen Aktien – Käufe nach Kursstürzen sehen deshalb rückblickend besser aus, als sie damals
+              waren (Survivorship Bias). Statistik aus der Vergangenheit, keine Prognose, keine Anlageberatung.
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
   )
 }

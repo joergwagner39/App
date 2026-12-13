@@ -1,4 +1,4 @@
-import { loadScreener } from '@/lib/screenerStore'
+import { loadPatterns, loadScreener } from '@/lib/screenerStore'
 import { aiStockOfDay } from '@/lib/aiStocks'
 import Terminal from '@/components/terminal/Terminal'
 
@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 export const metadata = { title: 'SCRN Terminal' }
 
 export default async function ScreenerPage() {
-  const data = await loadScreener()
+  const [data, patterns] = await Promise.all([loadScreener(), loadPatterns()])
 
   if (!data) {
     return (
@@ -19,5 +19,5 @@ export default async function ScreenerPage() {
     )
   }
 
-  return <Terminal data={data} ai={aiStockOfDay()} />
+  return <Terminal data={{ ...data, patterns }} ai={aiStockOfDay()} />
 }
