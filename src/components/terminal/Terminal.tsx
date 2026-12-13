@@ -359,7 +359,6 @@ export default function Terminal({ data, ai }: { data: ScreenerData; ai: AiStock
           bySymbol={bySymbol}
           hits={hitSymbols}
           quotes={stockQuotes}
-          pat={data.patterns}
         />
       )}
 

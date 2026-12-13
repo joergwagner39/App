@@ -1,7 +1,6 @@
 'use client'
 
 import type { ScreenerStock } from '@/lib/screener'
-import type { PatternData } from '@/lib/patterns'
 import {
   AnrView,
   ChartView,
@@ -17,7 +16,6 @@ import {
   InsView,
   KiView,
   NewsView,
-  PatView,
   SecView,
   TaView,
   fnLabel,
@@ -46,7 +44,6 @@ function Body({
   stocks,
   quotes,
   onPick,
-  pat,
 }: {
   win: Win
   stock: ScreenerStock | null
@@ -55,7 +52,6 @@ function Body({
   stocks: ScreenerStock[]
   quotes: Record<string, LiveQuote>
   onPick: (t: string) => void
-  pat: PatternData | null | undefined
 }) {
   const s = win.symbol
   switch (win.fn) {
@@ -79,8 +75,6 @@ function Body({
       return <GnView symbol={s} />
     case 'TA':
       return <TaView stock={stock} />
-    case 'PAT':
-      return <PatView symbol={s} pat={pat} />
     case 'INS':
       return <InsView symbol={s} />
     case 'HP':
@@ -112,7 +106,6 @@ export default function Workspace({
   bySymbol,
   hits,
   quotes,
-  pat,
 }: {
   windows: Win[]
   layout: Layout
@@ -122,7 +115,6 @@ export default function Workspace({
   bySymbol: Map<string, ScreenerStock>
   hits: string[]
   quotes: Record<string, LiveQuote>
-  pat?: PatternData | null
 }) {
   const stocks = Array.from(bySymbol.values())
   const shown = windows.slice(0, layout)
@@ -165,7 +157,7 @@ export default function Workspace({
               bodyClassName="flex flex-col"
             >
               <div className="min-h-0 flex-1 overflow-auto">
-                <Body win={w} stock={stock} hits={hits} onSelect={select} stocks={stocks} quotes={quotes} onPick={pick} pat={pat} />
+                <Body win={w} stock={stock} hits={hits} onSelect={select} stocks={stocks} quotes={quotes} onPick={pick} />
               </div>
               <div className="flex shrink-0 flex-wrap gap-1 border-t border-[#1f2836] bg-[#0e131c] px-1.5 py-1 text-[10px]">
                 {FUNCTIONS.map((f) => (

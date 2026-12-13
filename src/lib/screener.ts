@@ -1,5 +1,3 @@
-import type { PatternData } from './patterns'
-
 /** Signal-Schlüssel, wie sie scripts/screener/run_screener.py schreibt. */
 export type SignalKey = 'sma50d' | 'sma200d' | 'sma200w' | 'fib618' | 'rsiD' | 'rsiW'
 
@@ -49,6 +47,4 @@ export interface ScreenerData {
   rsiOversold: number
   stocks: ScreenerStock[]
   errors: { ticker: string; error: string }[]
-  /** Mustererkennung, wird von der Seite dazugeladen */
-  patterns?: PatternData | null
 }
