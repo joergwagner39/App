@@ -30,8 +30,8 @@ showAnch   = input.bool(true, "Ankerpunkte und Verbindungslinie zeigen", group =
 showFib    = input.bool(false, "Fibonacci 61,8 % / 78,6 % zeigen", group = grpZ)
 
 grpC = "Farben"
-colIbz = input.color(color.new(#3d5afe, 78), "Institutional Buy Zone", group = grpC)
-colSmz = input.color(color.new(#ab47bc, 72), "Smart Money Zone", group = grpC)
+colIbz = input.color(color.new(#26c6da, 75), "Institutional Buy Zone", group = grpC)
+colSmz = input.color(color.new(#ffb300, 70), "Smart Money Zone", group = grpC)
 colFib = input.color(#26a69a, "Fibonacci", group = grpC)
 
 // ── Punkte einlesen ─────────────────────────────────────────────────────────
@@ -96,9 +96,9 @@ if barstate.islast
         bSmz := box.new(lowIdx, zMid, bar_index, zFloor, border_color = color.new(colSmz, 20), border_width = 1, bgcolor = colSmz, extend = zExt)
         if showText
             tI := label.new(bar_index + 2, (zTop + zMid) / 2, "Institutional Buy Zone   " + str.tostring(zMid, format.mintick) + " – " + str.tostring(zTop, format.mintick),
-                 style = label.style_label_left, color = color.new(colIbz, 15), textcolor = color.white, size = size.small)
+                 style = label.style_label_left, color = color.new(colIbz, 10), textcolor = color.black, size = size.small)
             tS := label.new(bar_index + 2, (zMid + zFloor) / 2, "Smart Money Zone   " + str.tostring(zFloor, format.mintick) + " – " + str.tostring(zMid, format.mintick) + "   ·   Stop < " + str.tostring(zFloor, format.mintick),
-                 style = label.style_label_left, color = color.new(colSmz, 15), textcolor = color.white, size = size.small)
+                 style = label.style_label_left, color = color.new(colSmz, 10), textcolor = color.black, size = size.small)
         if showAnch
             a1 := label.new(lowIdx, zFloor, "1", style = label.style_circle, color = color.new(#2962ff, 0),
                  textcolor = color.white, size = size.tiny, tooltip = "Anker 1: Tief " + str.tostring(zFloor, format.mintick))

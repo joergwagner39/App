@@ -48,8 +48,8 @@ showChos   = input.bool(false, "Strukturbruch-Linie (CHoS) zeigen", group = grpZ
 showText   = input.bool(true, "Zonen beschriften (Schild rechts mit Preisen)", group = grpZ)
 
 grpC = "Farben"
-colIbz   = input.color(color.new(#3d5afe, 78), "Institutional Buy Zone", group = grpC)
-colSmz   = input.color(color.new(#ab47bc, 72), "Smart Money Buy Zone", group = grpC)
+colIbz   = input.color(color.new(#26c6da, 75), "Institutional Buy Zone", group = grpC)
+colSmz   = input.color(color.new(#ffb300, 70), "Smart Money Buy Zone", group = grpC)
 colIsz   = input.color(color.new(#78909c, 78), "Institutional Sell Zone", group = grpC)
 colSsz   = input.color(color.new(#ef5350, 75), "Smart Money Sell Zone", group = grpC)
 colDead  = input.color(color.new(#787b86, 88), "Gebrochene Zone", group = grpC)
@@ -245,8 +245,8 @@ var zoneTags = array.new<label>()
 px(float v) => str.tostring(v, format.mintick)
 
 zTag(float y, string t, color c) =>
-    label.new(bar_index + 2, y, t, style = label.style_label_left, color = color.new(c, 15),
-         textcolor = color.white, size = size.small, textalign = text.align_left)
+    label.new(bar_index + 2, y, t, style = label.style_label_left, color = color.new(c, 10),
+         textcolor = color.black, size = size.small, textalign = text.align_left)
 
 showN(array<box> a, array<box> b, array<float> hi, array<float> md, array<float> lo, color ca, color cb, bool isBuy) =>
     n = array.size(a)
