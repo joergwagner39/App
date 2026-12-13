@@ -12,7 +12,7 @@
 //      Smart Money Buy Zone   = Unterkante des Körpers bis zum Tief der Bewegung
 //   4. Schlusskurs unter der Smart Money Zone = Setup gescheitert, Zone weg.
 //   Verkaufszonen spiegelbildlich.
-// DiCarlo-Look: Golden Pocket (61,8–78,6 %) als „Institutional Buying“,
+// Fibonacci-Linien: Golden Pocket (61,8–78,6 %) als „Institutional Buying“,
 // 78,6–82,6 % als „Smart Money Zone“ und Point of Control als Linien.
 // Dazu optional: Discount/Premium der aktuellen Range (50 %, 61,8 %, 78,6 %)
 // sowie SMA 50 und 200 (Tag) und SMA 200 (Woche).
@@ -25,10 +25,12 @@ indicator("Smart Money & Institutional Buy Zones", shorttitle = "SMZ", overlay =
 
 // ── Eingaben ────────────────────────────────────────────────────────────────
 grpS = "Darstellung"
-look = input.string("DiCarlo-Look", "Stil", options = ["DiCarlo-Look", "Zonen-Boxen", "Beides"], group = grpS,
-     tooltip = "DiCarlo-Look: waagerechte Linien „Institutional Buying“ (Golden Pocket 61,8–78,6 %) und „Smart Money Zone“ (78,6–82,6 %) am letzten großen Swing plus Point of Control. Zonen-Boxen: Basiskerzen-Zonen nach Strukturbruch.")
-showLines = look != "Zonen-Boxen"
-showBoxes = look != "DiCarlo-Look"
+look = input.string("DiCarlo-Zonen", "Stil", options = ["DiCarlo-Zonen", "Fibonacci-Linien", "Beides"], group = grpS,
+     tooltip = "DiCarlo-Zonen: blaue Institutional Buy Zone und violette Smart Money Zone als Boxen über die ganze Chartbreite. Fibonacci-Linien: Golden Pocket 61,8–78,6 %, Hot Zone bis 82,6 % und Point of Control.")
+fullWidth = input.bool(true, "Zonen über die ganze Chartbreite ziehen", group = grpS)
+showLines = look != "DiCarlo-Zonen"
+showBoxes = look != "Fibonacci-Linien"
+zExt = fullWidth ? extend.both : extend.right
 
 grpZ = "Zonen"
 swingLen   = input.int(5, "Swing-Länge (Kerzen je Seite)", minval = 2, group = grpZ,
@@ -38,20 +40,20 @@ rallyAtr   = input.float(2.0, "Mindest-Bewegung (× ATR)", minval = 0.5, step = 
 atrLen     = input.int(14, "ATR-Länge", minval = 1, group = grpZ)
 baseSearch = input.int(5, "Basiskerze: max. Kerzen zurück", minval = 1, maxval = 20, group = grpZ,
      tooltip = "Wie weit vor dem Tief nach der letzten roten (bzw. grünen) Kerze gesucht wird.")
-maxZones   = input.int(4, "Max. aktive Zonen je Seite", minval = 1, maxval = 20, group = grpZ)
-showSell   = input.bool(true, "Verkaufszonen anzeigen", group = grpZ)
+maxZones   = input.int(1, "Max. aktive Zonen je Seite", minval = 1, maxval = 20, group = grpZ)
+showSell   = input.bool(false, "Verkaufszonen anzeigen", group = grpZ)
 keepBroken = input.bool(false, "Gebrochene Zonen grau stehen lassen", group = grpZ)
-showChos   = input.bool(true, "Strukturbruch-Linie (CHoS) zeigen", group = grpZ)
+showChos   = input.bool(false, "Strukturbruch-Linie (CHoS) zeigen", group = grpZ)
 showText   = input.bool(true, "Zonen beschriften", group = grpZ)
 
 grpC = "Farben"
-colIbz   = input.color(color.new(#2962ff, 80), "Institutional Buy Zone", group = grpC)
-colSmz   = input.color(color.new(#673ab7, 65), "Smart Money Buy Zone", group = grpC)
-colIsz   = input.color(color.new(#78909c, 80), "Institutional Sell Zone", group = grpC)
-colSsz   = input.color(color.new(#f23645, 75), "Smart Money Sell Zone", group = grpC)
+colIbz   = input.color(color.new(#2f3f9e, 45), "Institutional Buy Zone", group = grpC)
+colSmz   = input.color(color.new(#6a1b9a, 35), "Smart Money Buy Zone", group = grpC)
+colIsz   = input.color(color.new(#546e7a, 50), "Institutional Sell Zone", group = grpC)
+colSsz   = input.color(color.new(#8e2430, 40), "Smart Money Sell Zone", group = grpC)
 colDead  = input.color(color.new(#787b86, 88), "Gebrochene Zone", group = grpC)
 
-grpD = "DiCarlo-Look"
+grpD = "Fibonacci-Linien"
 swingBars = input.int(250, "Großer Swing: Kerzen zurück", minval = 50, maxval = 1000, group = grpD,
      tooltip = "Tief und danach folgendes Hoch in diesem Fenster bilden den Swing für die Fibonacci-Zonen.")
 showPoc   = input.bool(true, "Point of Control (Volumenprofil)", group = grpD)
@@ -104,7 +106,7 @@ var sellBot  = array.new<float>()   // Tief der Basiskerze
 var sellMid  = array.new<float>()   // Körper-Oberkante der Basiskerze
 var sellCeil = array.new<float>()   // Hoch der Bewegung
 
-txtCol = color.new(color.white, 35)
+txtCol = color.new(color.white, 10)
 
 dropOldest(array<box> a, array<box> b, array<float> x, array<float> y, array<float> z) =>
     box.delete(array.shift(a))
@@ -133,12 +135,12 @@ if showBoxes and barstate.isconfirmed and not highBroken and not na(lastHigh) an
         baseHigh = high[baseOff]
         bodyLow  = math.min(open[baseOff], close[baseOff])
         left     = bar_index - baseOff
-        ibz = box.new(left, baseHigh, bar_index, bodyLow, border_color = color.new(colIbz, 40), bgcolor = colIbz,
-             extend = extend.right, text = showText ? "Institutional Buy Zone" : "", text_size = size.tiny,
-             text_color = txtCol, text_halign = text.align_right, text_valign = text.align_center)
-        smz = box.new(left, bodyLow, bar_index, lowVal, border_color = color.new(colSmz, 30), bgcolor = colSmz,
-             extend = extend.right, text = showText ? "Smart Money Zone" : "", text_size = size.tiny,
-             text_color = txtCol, text_halign = text.align_right, text_valign = text.align_center)
+        ibz = box.new(left, baseHigh, bar_index, bodyLow, border_color = na, bgcolor = colIbz,
+             extend = zExt, text = showText ? "Institutional Buy Zone" : "", text_size = size.small,
+             text_color = txtCol, text_halign = text.align_center, text_valign = text.align_center)
+        smz = box.new(left, bodyLow, bar_index, lowVal, border_color = na, bgcolor = colSmz,
+             extend = zExt, text = showText ? "Smart Money Zone" : "", text_size = size.small,
+             text_color = txtCol, text_halign = text.align_center, text_valign = text.align_center)
         array.push(buyIbz, ibz)
         array.push(buySmz, smz)
         array.push(buyTop, baseHigh)
@@ -170,12 +172,12 @@ if showBoxes and showSell and barstate.isconfirmed and not lowBroken and not na(
         baseLow = low[baseOff]
         bodyTop = math.max(open[baseOff], close[baseOff])
         left    = bar_index - baseOff
-        isz = box.new(left, bodyTop, bar_index, baseLow, border_color = color.new(colIsz, 40), bgcolor = colIsz,
-             extend = extend.right, text = showText ? "Institutional Sell Zone" : "", text_size = size.tiny,
-             text_color = txtCol, text_halign = text.align_right, text_valign = text.align_center)
-        ssz = box.new(left, highVal, bar_index, bodyTop, border_color = color.new(colSsz, 30), bgcolor = colSsz,
-             extend = extend.right, text = showText ? "Smart Money Sell Zone" : "", text_size = size.tiny,
-             text_color = txtCol, text_halign = text.align_right, text_valign = text.align_center)
+        isz = box.new(left, bodyTop, bar_index, baseLow, border_color = na, bgcolor = colIsz,
+             extend = zExt, text = showText ? "Institutional Sell Zone" : "", text_size = size.small,
+             text_color = txtCol, text_halign = text.align_center, text_valign = text.align_center)
+        ssz = box.new(left, highVal, bar_index, bodyTop, border_color = na, bgcolor = colSsz,
+             extend = zExt, text = showText ? "Smart Money Sell Zone" : "", text_size = size.small,
+             text_color = txtCol, text_halign = text.align_center, text_valign = text.align_center)
         array.push(sellIsz, isz)
         array.push(sellSsz, ssz)
         array.push(sellBot, baseLow)
@@ -240,7 +242,7 @@ if array.size(sellIsz) > 0
         else if high >= bot and high[1] < bot
             enterSell := true
 
-// ── DiCarlo-Look: Golden Pocket, Hot Zone und Point of Control ──────────────
+// ── Fibonacci-Linien: Golden Pocket, Hot Zone und Point of Control ──────────────
 var float gpTop  = na   // 61,8 %
 var float gpBot  = na   // 78,6 %
 var float hotBot = na   // 82,6 %

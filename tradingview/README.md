@@ -13,11 +13,13 @@ Pine-Script-Indikator (`smart_money_zones.pine`), der die Basis starker Bewegung
 
 | Stil | Was erscheint |
 |---|---|
-| **DiCarlo-Look** (Standard) | waagerechte Linien wie in seinen Charts, nach rechts verlängert, mit Preisschild am rechten Rand |
-| Zonen-Boxen | Basiskerzen-Zonen nach Strukturbruch (siehe unten) |
+| **DiCarlo-Zonen** (Standard) | wie in seinen Charts: dunkelblaue *Institutional Buy Zone*, direkt darunter die schmalere violette *Smart Money Zone*, ohne Rahmen, über die ganze Chartbreite, Beschriftung klein und mittig. Standardmäßig nur die jüngste aktive Kaufzone. |
+| Fibonacci-Linien | Golden Pocket, Hot Zone und Point of Control als Linien (siehe unten) |
 | Beides | beides übereinander |
 
-### DiCarlo-Look
+Tipp für die gleiche Optik: Wochenchart, schwarzer Hintergrund, grüne/rote Kerzen. Mehr Zonen, Verkaufszonen und die CHoS-Linie lassen sich in den Einstellungen wieder einschalten.
+
+### Fibonacci-Linien
 
 | Element | Regel |
 |---|---|
@@ -28,7 +30,7 @@ Pine-Script-Indikator (`smart_money_zones.pine`), der die Basis starker Bewegung
 
 Die Linien werden nur gezeichnet, wenn das Tief vor dem Hoch liegt (Aufwärts-Swing). Farben, Linienstärke und Fenster sind einstellbar.
 
-## Zonen-Boxen: so funktionieren sie
+## DiCarlo-Zonen: so funktionieren sie
 
 | Schritt | Regel |
 |---|---|
@@ -36,7 +38,7 @@ Die Linien werden nur gezeichnet, wenn das Tief vor dem Hoch liegt (Aufwärts-Sw
 | Strukturbruch (CHoS) | Schlusskurs über dem letzten Swing-Hoch |
 | Starke Bewegung | vom tiefsten Punkt seit dem Swing-Hoch mindestens *X × ATR* (Standard 2×) |
 | Basiskerze | letzte rote Kerze am Tief der Bewegung |
-| **Institutional Buy Zone** (blau) | Hoch der Basiskerze bis Unterkante ihres Körpers |
+| **Institutional Buy Zone** (dunkelblau) | Hoch der Basiskerze bis Unterkante ihres Körpers |
 | **Smart Money Zone** (violett) | Körper-Unterkante bis zum Tief der Bewegung – Stop knapp darunter |
 | Ungültig | Schlusskurs unter der Smart Money Zone → Zone wird entfernt (oder grau) |
 | Verkaufszonen | spiegelbildlich nach Bruch eines Swing-Tiefs |
@@ -58,4 +60,4 @@ In TradingView **Alarm erstellen**, dann als Bedingung den Indikator „SMZ“ w
 
 ## Hinweis
 
-Dies ist eine eigene Umsetzung des öffentlich beschriebenen Smart-Money-Zonen-Prinzips. Es ist **nicht** der Original-Indikator von Peter DiCarlo; dessen genaue Regeln und Optik stehen nur in seinen Kursen. Der DiCarlo-Look folgt dem, was er öffentlich zeigt: Fibonacci-Golden-Pocket als institutionelle Kaufzone, .786/.826 als Hot Zones und den Point of Control. Die jüngste Zone erscheint erst, wenn der Strukturbruch bestätigt ist, also nach Beginn der Bewegung. Ältere Zonen ändern sich nicht mehr. Keine Anlageberatung.
+Dies ist eine eigene Umsetzung des öffentlich beschriebenen Smart-Money-Zonen-Prinzips. Es ist **nicht** der Original-Indikator von Peter DiCarlo; dessen genaue Regeln und Optik stehen nur in seinen Kursen. Die Optik der DiCarlo-Zonen ist einem seiner veröffentlichten Charts ($SNDK, Wochenchart) nachempfunden. Die jüngste Zone erscheint erst, wenn der Strukturbruch bestätigt ist, also nach Beginn der Bewegung. Ältere Zonen ändern sich nicht mehr. Keine Anlageberatung.
