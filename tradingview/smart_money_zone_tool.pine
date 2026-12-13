@@ -26,6 +26,7 @@ baseSearch = input.int(5, "Basiskerze: max. Kerzen zurück", minval = 0, maxval 
      tooltip = "Ist die angeklickte Kerze grün, wird so weit zurück nach der letzten roten Kerze gesucht.")
 fullWidth  = input.bool(true, "Zonen über die ganze Chartbreite ziehen", group = grpZ)
 showText   = input.bool(true, "Zonen beschriften", group = grpZ)
+showAnch   = input.bool(true, "Ankerpunkte und Verbindungslinie zeigen", group = grpZ)
 showFib    = input.bool(false, "Fibonacci 61,8 % / 78,6 % zeigen", group = grpZ)
 
 grpC = "Farben"
@@ -39,6 +40,7 @@ var float zTop   = na   // Hoch der Basiskerze
 var float zMid   = na   // Körper-Unterkante der Basiskerze
 var float zFloor = na   // Tief der Bewegung
 var float hiVal  = na
+var int   hiIdx  = na
 
 if na(lowIdx) and time >= tLow
     lowIdx := bar_index
@@ -53,7 +55,9 @@ if na(lowIdx) and time >= tLow
 
 // Hoch = höchstes Hoch zwischen den beiden Klicks
 if not na(lowIdx) and time <= tHigh
-    hiVal := na(hiVal) ? high : math.max(hiVal, high)
+    if na(hiVal) or high > hiVal
+        hiVal := high
+        hiIdx := bar_index
 
 // ── Zeichnen ────────────────────────────────────────────────────────────────
 var box   bIbz = na
@@ -63,6 +67,9 @@ var line  f786 = na
 var label l618 = na
 var label l786 = na
 var label lErr = na
+var label a1   = na
+var label a2   = na
+var line  aLn  = na
 
 txtCol = color.new(color.white, 10)
 zExt   = fullWidth ? extend.both : extend.right
@@ -75,6 +82,9 @@ if barstate.islast
     label.delete(l618)
     label.delete(l786)
     label.delete(lErr)
+    label.delete(a1)
+    label.delete(a2)
+    line.delete(aLn)
     if tHigh <= tLow
         lErr := label.new(bar_index, high, "SMZ Tool: 2. Punkt (Hoch) muss nach dem 1. Punkt (Tief) liegen",
              style = label.style_label_down, color = color.new(color.red, 20), textcolor = color.white)
@@ -85,6 +95,13 @@ if barstate.islast
         bSmz := box.new(lowIdx, zMid, bar_index, zFloor, border_color = na, bgcolor = colSmz, extend = zExt,
              text = showText ? "Smart Money Zone" : "", text_size = size.small, text_color = txtCol,
              text_halign = text.align_center, text_valign = text.align_center)
+        if showAnch
+            a1 := label.new(lowIdx, zFloor, "1", style = label.style_circle, color = color.new(#2962ff, 0),
+                 textcolor = color.white, size = size.tiny, tooltip = "Anker 1: Tief " + str.tostring(zFloor, format.mintick))
+            if not na(hiIdx)
+                a2 := label.new(hiIdx, hiVal, "2", style = label.style_circle, color = color.new(#2962ff, 0),
+                     textcolor = color.white, size = size.tiny, tooltip = "Anker 2: Hoch " + str.tostring(hiVal, format.mintick))
+                aLn := line.new(lowIdx, zFloor, hiIdx, hiVal, color = color.new(#2962ff, 30), style = line.style_dashed, width = 1)
         if showFib and not na(hiVal) and hiVal > zFloor
             p618 = hiVal - 0.618 * (hiVal - zFloor)
             p786 = hiVal - 0.786 * (hiVal - zFloor)
