@@ -1,0 +1,271 @@
+//@version=5
+// ─────────────────────────────────────────────────────────────────────────────
+// Smart Money & Institutional Buy Zones
+//
+// Markiert die Basis starker Bewegungen als Kauf- bzw. Verkaufszonen:
+//   1. Swing-Hochs und -Tiefs werden mit Pivots bestimmt.
+//   2. Schließt der Kurs über dem letzten Swing-Hoch (Strukturbruch, CHoS) und
+//      war die Bewegung vom tiefsten Punkt aus mindestens X × ATR groß, gilt
+//      der Anstieg als „institutionell“.
+//   3. Basiskerze = letzte rote Kerze am tiefsten Punkt der Bewegung.
+//      Institutional Buy Zone = Hoch der Basiskerze bis Unterkante ihres Körpers
+//      Smart Money Buy Zone   = Unterkante des Körpers bis zum Tief der Bewegung
+//   4. Schlusskurs unter der Smart Money Zone = Setup gescheitert, Zone weg.
+//   Verkaufszonen spiegelbildlich.
+// Dazu optional: Discount/Premium der aktuellen Range (50 %, 61,8 %, 78,6 %)
+// sowie SMA 50 und 200 (Tag) und SMA 200 (Woche).
+//
+// Eigene Umsetzung des öffentlich beschriebenen Smart-Money-Zonen-Konzepts,
+// nicht der Original-Indikator von Peter DiCarlo. Keine Anlageberatung.
+// ─────────────────────────────────────────────────────────────────────────────
+indicator("Smart Money & Institutional Buy Zones", shorttitle = "SMZ", overlay = true,
+     max_boxes_count = 300, max_lines_count = 200, max_labels_count = 200, max_bars_back = 1000)
+
+// ── Eingaben ────────────────────────────────────────────────────────────────
+grpZ = "Zonen"
+swingLen   = input.int(5, "Swing-Länge (Kerzen je Seite)", minval = 2, group = grpZ,
+     tooltip = "So viele Kerzen links und rechts müssen niedriger (Hoch) bzw. höher (Tief) sein.")
+rallyAtr   = input.float(2.0, "Mindest-Bewegung (× ATR)", minval = 0.5, step = 0.25, group = grpZ,
+     tooltip = "Höher = nur die stärksten Bewegungen erzeugen Zonen.")
+atrLen     = input.int(14, "ATR-Länge", minval = 1, group = grpZ)
+baseSearch = input.int(5, "Basiskerze: max. Kerzen zurück", minval = 1, maxval = 20, group = grpZ,
+     tooltip = "Wie weit vor dem Tief nach der letzten roten (bzw. grünen) Kerze gesucht wird.")
+maxZones   = input.int(4, "Max. aktive Zonen je Seite", minval = 1, maxval = 20, group = grpZ)
+showSell   = input.bool(true, "Verkaufszonen anzeigen", group = grpZ)
+keepBroken = input.bool(false, "Gebrochene Zonen grau stehen lassen", group = grpZ)
+showChos   = input.bool(true, "Strukturbruch-Linie (CHoS) zeigen", group = grpZ)
+showText   = input.bool(true, "Zonen beschriften", group = grpZ)
+
+grpC = "Farben"
+colIbz   = input.color(color.new(#2962ff, 80), "Institutional Buy Zone", group = grpC)
+colSmz   = input.color(color.new(#673ab7, 65), "Smart Money Buy Zone", group = grpC)
+colIsz   = input.color(color.new(#78909c, 80), "Institutional Sell Zone", group = grpC)
+colSsz   = input.color(color.new(#f23645, 75), "Smart Money Sell Zone", group = grpC)
+colDead  = input.color(color.new(#787b86, 88), "Gebrochene Zone", group = grpC)
+
+grpR = "Discount / Premium"
+showRange = input.bool(true, "Discount/Premium der Range zeigen", group = grpR)
+rangeLen  = input.int(120, "Range: Kerzen zurück", minval = 20, maxval = 1000, group = grpR,
+     tooltip = "Hoch und Tief dieser Spanne bilden die Range. Unter 50 % = Discount (Kaufbereich).")
+
+grpM = "Gleitende Durchschnitte"
+showMA = input.bool(true, "SMA 50 / 200 Tage und 200 Wochen", group = grpM)
+
+// ── Swings ──────────────────────────────────────────────────────────────────
+atr = ta.atr(atrLen)
+ph  = ta.pivothigh(high, swingLen, swingLen)
+pl  = ta.pivotlow(low, swingLen, swingLen)
+
+var float lastHigh    = na
+var int   lastHighBar = na
+var bool  highBroken  = true
+var float lastLow     = na
+var int   lastLowBar  = na
+var bool  lowBroken   = true
+
+if not na(ph)
+    lastHigh    := ph
+    lastHighBar := bar_index - swingLen
+    highBroken  := false
+if not na(pl)
+    lastLow    := pl
+    lastLowBar := bar_index - swingLen
+    lowBroken  := false
+
+// ── Zonen-Speicher ──────────────────────────────────────────────────────────
+var buyIbz   = array.new<box>()
+var buySmz   = array.new<box>()
+var buyTop   = array.new<float>()   // Hoch der Basiskerze
+var buyMid   = array.new<float>()   // Körper-Unterkante der Basiskerze
+var buyFloor = array.new<float>()   // Tief der Bewegung (Stop darunter)
+
+var sellIsz  = array.new<box>()
+var sellSsz  = array.new<box>()
+var sellBot  = array.new<float>()   // Tief der Basiskerze
+var sellMid  = array.new<float>()   // Körper-Oberkante der Basiskerze
+var sellCeil = array.new<float>()   // Hoch der Bewegung
+
+txtCol = color.new(color.white, 35)
+
+dropOldest(array<box> a, array<box> b, array<float> x, array<float> y, array<float> z) =>
+    box.delete(array.shift(a))
+    box.delete(array.shift(b))
+    array.shift(x)
+    array.shift(y)
+    array.shift(z)
+
+// ── Kaufzonen: Schluss über dem letzten Swing-Hoch nach starker Bewegung ────
+if barstate.isconfirmed and not highBroken and not na(lastHigh) and close > lastHigh
+    highBroken := true
+    span = math.min(bar_index - lastHighBar, 500)
+    lowOff = 0
+    lowVal = low
+    for i = 0 to span
+        if low[i] < lowVal
+            lowVal := low[i]
+            lowOff := i
+    if close - lowVal >= rallyAtr * atr
+        // letzte rote Kerze am Tief = Basiskerze
+        baseOff = lowOff
+        for i = lowOff to math.min(lowOff + baseSearch, 999)
+            if close[i] < open[i]
+                baseOff := i
+                break
+        baseHigh = high[baseOff]
+        bodyLow  = math.min(open[baseOff], close[baseOff])
+        left     = bar_index - baseOff
+        ibz = box.new(left, baseHigh, bar_index, bodyLow, border_color = color.new(colIbz, 40), bgcolor = colIbz,
+             extend = extend.right, text = showText ? "Institutional Buy Zone" : "", text_size = size.tiny,
+             text_color = txtCol, text_halign = text.align_right, text_valign = text.align_center)
+        smz = box.new(left, bodyLow, bar_index, lowVal, border_color = color.new(colSmz, 30), bgcolor = colSmz,
+             extend = extend.right, text = showText ? "Smart Money Zone" : "", text_size = size.tiny,
+             text_color = txtCol, text_halign = text.align_right, text_valign = text.align_center)
+        array.push(buyIbz, ibz)
+        array.push(buySmz, smz)
+        array.push(buyTop, baseHigh)
+        array.push(buyMid, bodyLow)
+        array.push(buyFloor, lowVal)
+        if array.size(buyIbz) > maxZones
+            dropOldest(buyIbz, buySmz, buyTop, buyMid, buyFloor)
+        if showChos
+            line.new(lastHighBar, lastHigh, bar_index, lastHigh, color = color.new(#2962ff, 20), style = line.style_dashed)
+            label.new(bar_index, lastHigh, "CHoS", style = label.style_none, textcolor = color.new(#2962ff, 10), size = size.tiny)
+
+// ── Verkaufszonen: Schluss unter dem letzten Swing-Tief nach starkem Abverkauf
+if showSell and barstate.isconfirmed and not lowBroken and not na(lastLow) and close < lastLow
+    lowBroken := true
+    span = math.min(bar_index - lastLowBar, 500)
+    highOff = 0
+    highVal = high
+    for i = 0 to span
+        if high[i] > highVal
+            highVal := high[i]
+            highOff := i
+    if highVal - close >= rallyAtr * atr
+        // letzte grüne Kerze am Hoch = Basiskerze
+        baseOff = highOff
+        for i = highOff to math.min(highOff + baseSearch, 999)
+            if close[i] > open[i]
+                baseOff := i
+                break
+        baseLow = low[baseOff]
+        bodyTop = math.max(open[baseOff], close[baseOff])
+        left    = bar_index - baseOff
+        isz = box.new(left, bodyTop, bar_index, baseLow, border_color = color.new(colIsz, 40), bgcolor = colIsz,
+             extend = extend.right, text = showText ? "Institutional Sell Zone" : "", text_size = size.tiny,
+             text_color = txtCol, text_halign = text.align_right, text_valign = text.align_center)
+        ssz = box.new(left, highVal, bar_index, bodyTop, border_color = color.new(colSsz, 30), bgcolor = colSsz,
+             extend = extend.right, text = showText ? "Smart Money Sell Zone" : "", text_size = size.tiny,
+             text_color = txtCol, text_halign = text.align_right, text_valign = text.align_center)
+        array.push(sellIsz, isz)
+        array.push(sellSsz, ssz)
+        array.push(sellBot, baseLow)
+        array.push(sellMid, bodyTop)
+        array.push(sellCeil, highVal)
+        if array.size(sellIsz) > maxZones
+            dropOldest(sellIsz, sellSsz, sellBot, sellMid, sellCeil)
+        if showChos
+            line.new(lastLowBar, lastLow, bar_index, lastLow, color = color.new(#f23645, 20), style = line.style_dashed)
+            label.new(bar_index, lastLow, "CHoS", style = label.style_none, textcolor = color.new(#f23645, 10), size = size.tiny)
+
+// ── Zonen prüfen: Berührung (Alarm) und Bruch (Zone entfernen) ──────────────
+bool enterIbz  = false
+bool enterSmz  = false
+bool enterSell = false
+
+retire(box b1, box b2) =>
+    if keepBroken
+        box.set_extend(b1, extend.none)
+        box.set_extend(b2, extend.none)
+        box.set_right(b1, bar_index)
+        box.set_right(b2, bar_index)
+        box.set_bgcolor(b1, colDead)
+        box.set_bgcolor(b2, colDead)
+        box.set_border_color(b1, colDead)
+        box.set_border_color(b2, colDead)
+        box.set_text_color(b1, color.new(color.gray, 50))
+        box.set_text_color(b2, color.new(color.gray, 50))
+    else
+        box.delete(b1)
+        box.delete(b2)
+
+if array.size(buyIbz) > 0
+    for i = array.size(buyIbz) - 1 to 0
+        top = array.get(buyTop, i)
+        mid = array.get(buyMid, i)
+        flr = array.get(buyFloor, i)
+        if barstate.isconfirmed and close < flr
+            retire(array.get(buyIbz, i), array.get(buySmz, i))
+            array.remove(buyIbz, i)
+            array.remove(buySmz, i)
+            array.remove(buyTop, i)
+            array.remove(buyMid, i)
+            array.remove(buyFloor, i)
+        else
+            if low <= top and low[1] > top
+                enterIbz := true
+            if low <= mid and low[1] > mid
+                enterSmz := true
+
+if array.size(sellIsz) > 0
+    for i = array.size(sellIsz) - 1 to 0
+        bot = array.get(sellBot, i)
+        ceil = array.get(sellCeil, i)
+        if barstate.isconfirmed and close > ceil
+            retire(array.get(sellIsz, i), array.get(sellSsz, i))
+            array.remove(sellIsz, i)
+            array.remove(sellSsz, i)
+            array.remove(sellBot, i)
+            array.remove(sellMid, i)
+            array.remove(sellCeil, i)
+        else if high >= bot and high[1] < bot
+            enterSell := true
+
+alertcondition(enterIbz, "Kurs erreicht Institutional Buy Zone", "{{ticker}}: Kurs läuft in die Institutional Buy Zone ({{close}})")
+alertcondition(enterSmz, "Kurs erreicht Smart Money Zone", "{{ticker}}: Kurs läuft in die Smart Money Zone ({{close}}) – Stop unter der Zone")
+alertcondition(enterSell, "Kurs erreicht Verkaufszone", "{{ticker}}: Kurs läuft in eine Institutional Sell Zone ({{close}})")
+
+// ── Discount / Premium der aktuellen Range ──────────────────────────────────
+rh = ta.highest(high, rangeLen)
+rl = ta.lowest(low, rangeLen)
+eq = (rh + rl) / 2
+f618 = rh - 0.618 * (rh - rl)
+f786 = rh - 0.786 * (rh - rl)
+
+var box  premBox = na
+var box  discBox = na
+var line eqLine  = na
+var line l618    = na
+var line l786    = na
+var label lbl618 = na
+var label lbl786 = na
+
+if showRange and barstate.islast
+    left  = bar_index - rangeLen + 1
+    right = bar_index + 15
+    box.delete(premBox)
+    box.delete(discBox)
+    line.delete(eqLine)
+    line.delete(l618)
+    line.delete(l786)
+    label.delete(lbl618)
+    label.delete(lbl786)
+    premBox := box.new(left, rh, right, eq, border_color = na, bgcolor = color.new(#f23645, 94),
+         text = "Premium", text_size = size.tiny, text_color = color.new(#f23645, 40), text_halign = text.align_left, text_valign = text.align_top)
+    discBox := box.new(left, eq, right, rl, border_color = na, bgcolor = color.new(#089981, 92),
+         text = "Discount", text_size = size.tiny, text_color = color.new(#089981, 30), text_halign = text.align_left, text_valign = text.align_bottom)
+    eqLine := line.new(left, eq, right, eq, color = color.new(color.gray, 40), style = line.style_dotted)
+    l618 := line.new(left, f618, right, f618, color = color.new(#089981, 20), style = line.style_dashed)
+    l786 := line.new(left, f786, right, f786, color = color.new(#089981, 40), style = line.style_dashed)
+    lbl618 := label.new(right, f618, "61,8 %", style = label.style_none, textcolor = color.new(#089981, 10), size = size.tiny)
+    lbl786 := label.new(right, f786, "78,6 %", style = label.style_none, textcolor = color.new(#089981, 30), size = size.tiny)
+
+// ── Gleitende Durchschnitte ─────────────────────────────────────────────────
+sma50   = ta.sma(close, 50)
+sma200  = ta.sma(close, 200)
+sma200w = request.security(syminfo.tickerid, "W", ta.sma(close, 200), lookahead = barmerge.lookahead_off)
+dailyOrHigher = timeframe.isdaily or timeframe.isweekly or timeframe.ismonthly
+
+plot(showMA and timeframe.isdaily ? sma50 : na, "SMA 50 Tage", color.new(#00bcd4, 10), 1)
+plot(showMA and timeframe.isdaily ? sma200 : na, "SMA 200 Tage", color.new(#e040fb, 10), 2)
+plot(showMA and dailyOrHigher and not timeframe.ismonthly ? sma200w : na, "SMA 200 Wochen", color.new(#ff9800, 0), 2)
