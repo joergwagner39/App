@@ -40,7 +40,8 @@ rallyAtr   = input.float(2.0, "Mindest-Bewegung (× ATR)", minval = 0.5, step = 
 atrLen     = input.int(14, "ATR-Länge", minval = 1, group = grpZ)
 baseSearch = input.int(5, "Basiskerze: max. Kerzen zurück", minval = 1, maxval = 20, group = grpZ,
      tooltip = "Wie weit vor dem Tief nach der letzten roten (bzw. grünen) Kerze gesucht wird.")
-maxZones   = input.int(1, "Max. aktive Zonen je Seite", minval = 1, maxval = 20, group = grpZ)
+maxZones   = input.int(1, "Angezeigte Zonen je Seite", minval = 1, maxval = 20, group = grpZ,
+     tooltip = "Gezeigt werden die jüngsten noch gültigen Zonen. Fällt der Kurs durch eine Zone, erscheint die nächste gültige darunter.")
 showSell   = input.bool(false, "Verkaufszonen anzeigen", group = grpZ)
 keepBroken = input.bool(false, "Gebrochene Zonen grau stehen lassen", group = grpZ)
 showChos   = input.bool(false, "Strukturbruch-Linie (CHoS) zeigen", group = grpZ)
@@ -70,7 +71,7 @@ rangeLen  = input.int(120, "Range: Kerzen zurück", minval = 20, maxval = 1000, 
      tooltip = "Hoch und Tief dieser Spanne bilden die Range. Unter 50 % = Discount (Kaufbereich).")
 
 grpM = "Gleitende Durchschnitte"
-showMA = input.bool(true, "SMA 50 / 200 Tage und 200 Wochen", group = grpM)
+showMA = input.bool(false, "SMA 50 / 200 Tage und 200 Wochen", group = grpM)
 
 // ── Swings ──────────────────────────────────────────────────────────────────
 atr = ta.atr(atrLen)
@@ -146,7 +147,7 @@ if showBoxes and barstate.isconfirmed and not highBroken and not na(lastHigh) an
         array.push(buyTop, baseHigh)
         array.push(buyMid, bodyLow)
         array.push(buyFloor, lowVal)
-        if array.size(buyIbz) > maxZones
+        if array.size(buyIbz) > 50
             dropOldest(buyIbz, buySmz, buyTop, buyMid, buyFloor)
         if showChos
             line.new(lastHighBar, lastHigh, bar_index, lastHigh, color = color.new(#2962ff, 20), style = line.style_dashed)
@@ -183,7 +184,7 @@ if showBoxes and showSell and barstate.isconfirmed and not lowBroken and not na(
         array.push(sellBot, baseLow)
         array.push(sellMid, bodyTop)
         array.push(sellCeil, highVal)
-        if array.size(sellIsz) > maxZones
+        if array.size(sellIsz) > 50
             dropOldest(sellIsz, sellSsz, sellBot, sellMid, sellCeil)
         if showChos
             line.new(lastLowBar, lastLow, bar_index, lastLow, color = color.new(#f23645, 20), style = line.style_dashed)
@@ -241,6 +242,21 @@ if array.size(sellIsz) > 0
             array.remove(sellCeil, i)
         else if high >= bot and high[1] < bot
             enterSell := true
+
+// ── Nur die jüngsten gültigen Zonen zeigen, ältere gültige bleiben im Speicher ─
+showN(array<box> a, array<box> b, color ca, color cb, string ta1, string tb1) =>
+    n = array.size(a)
+    if n > 0
+        for i = 0 to n - 1
+            vis = i >= n - maxZones
+            box.set_bgcolor(array.get(a, i), vis ? ca : color(na))
+            box.set_bgcolor(array.get(b, i), vis ? cb : color(na))
+            box.set_text(array.get(a, i), vis and showText ? ta1 : "")
+            box.set_text(array.get(b, i), vis and showText ? tb1 : "")
+
+if barstate.islast
+    showN(buyIbz, buySmz, colIbz, colSmz, "Institutional Buy Zone", "Smart Money Zone")
+    showN(sellIsz, sellSsz, colIsz, colSsz, "Institutional Sell Zone", "Smart Money Sell Zone")
 
 // ── Fibonacci-Linien: Golden Pocket, Hot Zone und Point of Control ──────────────
 var float gpTop  = na   // 61,8 %
