@@ -7,9 +7,9 @@
 //   2. Schließt der Kurs über dem letzten Swing-Hoch (Strukturbruch, CHoS) und
 //      war die Bewegung vom tiefsten Punkt aus mindestens X × ATR groß, gilt
 //      der Anstieg als „institutionell“.
-//   3. Basiskerze = letzte rote Kerze am tiefsten Punkt der Bewegung.
-//      Institutional Buy Zone = Hoch der Basiskerze bis Unterkante ihres Körpers
-//      Smart Money Buy Zone   = Unterkante des Körpers bis zum Tief der Bewegung
+//   3. Bodenbildung = alle Kerzen rund um das Tief, die nahe am Tief schließen.
+//      Institutional Buy Zone = oberste bis unterste Kerzenkörper der Bodenbildung
+//      Smart Money Buy Zone   = unterster Körper bis zum tiefsten Docht
 //   4. Schlusskurs unter der Smart Money Zone = Setup gescheitert, Zone weg.
 //   Verkaufszonen spiegelbildlich.
 // Fibonacci-Linien: Golden Pocket (61,8–78,6 %) als „Institutional Buying“,
@@ -38,7 +38,10 @@ swingLen   = input.int(5, "Swing-Länge (Kerzen je Seite)", minval = 2, group = 
 rallyAtr   = input.float(2.0, "Mindest-Bewegung (× ATR)", minval = 0.5, step = 0.25, group = grpZ,
      tooltip = "Höher = nur die stärksten Bewegungen erzeugen Zonen.")
 atrLen     = input.int(14, "ATR-Länge", minval = 1, group = grpZ)
-baseSearch = input.int(5, "Basiskerze: max. Kerzen zurück", minval = 1, maxval = 20, group = grpZ,
+baseAtr    = input.float(1.0, "Bodenbildung: Bereich (× ATR über dem Tief)", minval = 0.2, step = 0.1, group = grpZ,
+     tooltip = "Alle Kerzen rund um das Tief, die in diesem Bereich schließen, zählen zur Bodenbildung. Größer = breitere Institutional Buy Zone.")
+smzMin     = input.float(0.3, "Smart Money Zone: Mindesthöhe (× ATR)", minval = 0.0, step = 0.1, group = grpZ)
+baseSearch = input.int(10, "Bodenbildung: max. Kerzen je Seite", minval = 1, maxval = 30, group = grpZ,
      tooltip = "Wie weit vor dem Tief nach der letzten roten (bzw. grünen) Kerze gesucht wird.")
 maxZones   = input.int(1, "Angezeigte Zonen je Seite", minval = 1, maxval = 20, group = grpZ,
      tooltip = "Gezeigt werden die jüngsten noch gültigen Zonen. Fällt der Kurs durch eine Zone, erscheint die nächste gültige darunter.")
@@ -127,15 +130,21 @@ if showBoxes and barstate.isconfirmed and not highBroken and not na(lastHigh) an
             lowVal := low[i]
             lowOff := i
     if close - lowVal >= rallyAtr * atr
-        // letzte rote Kerze am Tief = Basiskerze
-        baseOff = lowOff
-        for i = lowOff to math.min(lowOff + baseSearch, 999)
-            if close[i] < open[i]
-                baseOff := i
-                break
-        baseHigh = high[baseOff]
-        bodyLow  = math.min(open[baseOff], close[baseOff])
-        left     = bar_index - baseOff
+        // Bodenbildung = alle Kerzen um das Tief, die nahe am Tief schließen
+        lim = lowVal + baseAtr * atr
+        sOff = lowOff
+        while sOff < math.min(lowOff + baseSearch, 998) and close[sOff + 1] <= lim and open[sOff + 1] <= lim
+            sOff += 1
+        eOff = lowOff
+        while eOff > math.max(lowOff - baseSearch, 1) and close[eOff - 1] <= lim
+            eOff -= 1
+        baseHigh = math.max(open[lowOff], close[lowOff])
+        bodyLow  = math.min(open[lowOff], close[lowOff])
+        for i = eOff to sOff
+            baseHigh := math.max(baseHigh, open[i], close[i])
+            bodyLow  := math.min(bodyLow, open[i], close[i])
+        lowVal := math.min(lowVal, bodyLow - smzMin * atr)
+        left     = bar_index - sOff
         ibz = box.new(left, baseHigh, bar_index, bodyLow, border_color = color.new(colIbz, 20), bgcolor = colIbz,
              extend = zExt, border_width = 1)
         smz = box.new(left, bodyLow, bar_index, lowVal, border_color = color.new(colSmz, 20), bgcolor = colSmz,
@@ -162,15 +171,21 @@ if showBoxes and showSell and barstate.isconfirmed and not lowBroken and not na(
             highVal := high[i]
             highOff := i
     if highVal - close >= rallyAtr * atr
-        // letzte grüne Kerze am Hoch = Basiskerze
-        baseOff = highOff
-        for i = highOff to math.min(highOff + baseSearch, 999)
-            if close[i] > open[i]
-                baseOff := i
-                break
-        baseLow = low[baseOff]
-        bodyTop = math.max(open[baseOff], close[baseOff])
-        left    = bar_index - baseOff
+        // Topbildung = alle Kerzen um das Hoch, die nahe am Hoch schließen
+        lim = highVal - baseAtr * atr
+        sOff = highOff
+        while sOff < math.min(highOff + baseSearch, 998) and close[sOff + 1] >= lim and open[sOff + 1] >= lim
+            sOff += 1
+        eOff = highOff
+        while eOff > math.max(highOff - baseSearch, 1) and close[eOff - 1] >= lim
+            eOff -= 1
+        baseLow = math.min(open[highOff], close[highOff])
+        bodyTop = math.max(open[highOff], close[highOff])
+        for i = eOff to sOff
+            baseLow := math.min(baseLow, open[i], close[i])
+            bodyTop := math.max(bodyTop, open[i], close[i])
+        highVal := math.max(highVal, bodyTop + smzMin * atr)
+        left    = bar_index - sOff
         isz = box.new(left, bodyTop, bar_index, baseLow, border_color = color.new(colIsz, 20), bgcolor = colIsz,
              extend = zExt, border_width = 1)
         ssz = box.new(left, highVal, bar_index, bodyTop, border_color = color.new(colSsz, 20), bgcolor = colSsz,

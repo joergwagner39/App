@@ -10,7 +10,7 @@ Zwei Pine-Script-Indikatoren:
 
 1. Skript wie unten beschrieben hinzufügen. TradingView fragt dann nach zwei Klicks:
    **1. Klick** auf die Kerze am Tief der Bewegung, **2. Klick** auf die Kerze am Hoch.
-2. Die Zonen erscheinen sofort: Institutional Buy Zone (Hoch bis Körper-Unterkante der letzten roten Kerze am Tief) und Smart Money Zone (Körper-Unterkante bis Tief).
+2. Die Zonen erscheinen sofort: Institutional Buy Zone (Kerzenkörper der ganzen Bodenbildung rund um das Tief) und darunter die schmale Smart Money Zone (bis zum tiefsten Docht).
 3. Die beiden **Ankerpunkte** sind als blaue Punkte „1“ (Tief) und „2“ (Hoch) mit gestrichelter Linie zu sehen – wie beim Fibonacci-Tool.
 4. Verschieben: Indikator im Chart anklicken und die Anfasser an Tief bzw. Hoch ziehen – die Zonen rechnen sich neu.
 5. Für eine zweite Zone (z. B. Woche und Tag) das Tool einfach ein zweites Mal hinzufügen.
@@ -47,7 +47,7 @@ Pine-Script-Indikator (`smart_money_zones.pine`), der die Basis starker Bewegung
 
 | Stil | Was erscheint |
 |---|---|
-| **DiCarlo-Zonen** (Standard) | wie in seinen Charts: dunkelblaue *Institutional Buy Zone*, direkt darunter die schmalere violette *Smart Money Zone*, ohne Rahmen, über die ganze Chartbreite, Beschriftung klein und mittig. Standardmäßig nur die jüngste aktive Kaufzone. |
+| **DiCarlo-Zonen** (Standard) | breite türkise *Institutional Buy Zone* über die ganze Bodenbildung, darunter die schmale amberfarbene *Smart Money Zone*, über die ganze Chartbreite, mit Preisschildern rechts. Gezeigt wird die jüngste gültige Kaufzone. |
 | Fibonacci-Linien | Golden Pocket, Hot Zone und Point of Control als Linien (siehe unten) |
 | Beides | beides übereinander |
 
@@ -71,9 +71,9 @@ Die Linien werden nur gezeichnet, wenn das Tief vor dem Hoch liegt (Aufwärts-Sw
 | Swings | Pivot-Hochs/-Tiefs mit *Swing-Länge* Kerzen links und rechts |
 | Strukturbruch (CHoS) | Schlusskurs über dem letzten Swing-Hoch |
 | Starke Bewegung | vom tiefsten Punkt seit dem Swing-Hoch mindestens *X × ATR* (Standard 2×) |
-| Basiskerze | letzte rote Kerze am Tief der Bewegung |
-| **Institutional Buy Zone** (dunkelblau) | Hoch der Basiskerze bis Unterkante ihres Körpers |
-| **Smart Money Zone** (violett) | Körper-Unterkante bis zum Tief der Bewegung – Stop knapp darunter |
+| Bodenbildung | alle Kerzen rund um das Tief, die innerhalb von 1 × ATR über dem Tief schließen |
+| **Institutional Buy Zone** (türkis) | oberster bis unterster Kerzenkörper der Bodenbildung |
+| **Smart Money Zone** (amber) | unterster Körper bis zum tiefsten Docht (mind. 0,3 × ATR) – Stop knapp darunter |
 | Ungültig | Schlusskurs unter der Smart Money Zone → Zone wird entfernt (oder grau) |
 | Verkaufszonen | spiegelbildlich nach Bruch eines Swing-Tiefs |
 

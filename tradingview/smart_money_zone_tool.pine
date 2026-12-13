@@ -8,22 +8,24 @@
 // Danach lassen sich beide Punkte jederzeit mit der Maus verschieben
 // (Indikator anklicken, Anfasser ziehen) – die Zonen rechnen sich neu.
 //
-// Institutional Buy Zone = Hoch bis Körper-Unterkante der Basiskerze
-//                          (letzte rote Kerze am Tief)
-// Smart Money Zone       = Körper-Unterkante bis Tief der Bewegung
+// Bodenbildung           = alle Kerzen rund um das Tief, die nahe am Tief schließen
+// Institutional Buy Zone = oberste bis unterste Kerzenkörper der Bodenbildung
+// Smart Money Zone       = unterster Körper bis zum tiefsten Docht
 // Optional Fibonacci 61,8 % / 78,6 % zwischen Tief und Hoch.
 //
 // Eigene Umsetzung, nicht der Original-Indikator von Peter DiCarlo.
 // Keine Anlageberatung.
 // ─────────────────────────────────────────────────────────────────────────────
-indicator("Smart Money Zone Tool", shorttitle = "SMZ Tool", overlay = true, max_bars_back = 1000)
+indicator("Smart Money Zone Tool", shorttitle = "SMZ Tool", overlay = true, max_bars_back = 5000)
 
 tLow  = input.time(timestamp("2025-01-01"), "1. Klick: Tief der Bewegung", confirm = true, group = "Punkte")
 tHigh = input.time(timestamp("2025-06-01"), "2. Klick: Hoch der Bewegung", confirm = true, group = "Punkte")
 
 grpZ = "Zonen"
-baseSearch = input.int(5, "Basiskerze: max. Kerzen zurück", minval = 0, maxval = 20, group = grpZ,
-     tooltip = "Ist die angeklickte Kerze grün, wird so weit zurück nach der letzten roten Kerze gesucht.")
+baseAtr    = input.float(1.0, "Bodenbildung: Bereich (× ATR über dem Tief)", minval = 0.2, step = 0.1, group = grpZ,
+     tooltip = "Alle Kerzen rund um das Tief, die in diesem Bereich schließen, zählen zur Bodenbildung. Größer = breitere Institutional Buy Zone.")
+smzMin     = input.float(0.3, "Smart Money Zone: Mindesthöhe (× ATR)", minval = 0.0, step = 0.1, group = grpZ)
+baseSearch = input.int(10, "Bodenbildung: max. Kerzen je Seite", minval = 0, maxval = 30, group = grpZ)
 fullWidth  = input.bool(true, "Zonen über die ganze Chartbreite ziehen", group = grpZ)
 showText   = input.bool(true, "Zonen beschriften (Schild rechts mit Preisen)", group = grpZ)
 showAnch   = input.bool(true, "Ankerpunkte und Verbindungslinie zeigen", group = grpZ)
@@ -36,22 +38,18 @@ colFib = input.color(#26a69a, "Fibonacci", group = grpC)
 
 // ── Punkte einlesen ─────────────────────────────────────────────────────────
 var int   lowIdx = na
-var float zTop   = na   // Hoch der Basiskerze
-var float zMid   = na   // Körper-Unterkante der Basiskerze
+var float zTop   = na   // Oberkante Bodenbildung
+var float zMid   = na   // Unterkante der Körper
 var float zFloor = na   // Tief der Bewegung
 var float hiVal  = na
 var int   hiIdx  = na
+var float lowAtr = na
+
+atr = ta.atr(14)
 
 if na(lowIdx) and time >= tLow
     lowIdx := bar_index
-    baseOff = 0
-    for i = 0 to baseSearch
-        if close[i] < open[i]
-            baseOff := i
-            break
-    zTop   := high[baseOff]
-    zMid   := math.min(open[baseOff], close[baseOff])
-    zFloor := math.min(low, low[baseOff])
+    lowAtr := atr
 
 // Hoch = höchstes Hoch zwischen den beiden Klicks
 if not na(lowIdx) and time <= tHigh
@@ -74,6 +72,26 @@ var label tI   = na
 var label tS   = na
 
 zExt   = fullWidth ? extend.both : extend.right
+
+// Bodenbildung rund um Anker 1 bestimmen (braucht auch Kerzen nach dem Klick)
+if barstate.islast and not na(lowIdx)
+    lo   = bar_index - lowIdx
+    lowV = low[lo]
+    lim  = lowV + baseAtr * nz(lowAtr, atr)
+    sOff = lo
+    while sOff < lo + baseSearch and sOff + 1 <= bar_index and close[sOff + 1] <= lim and open[sOff + 1] <= lim
+        sOff += 1
+    eOff = lo
+    while eOff > math.max(lo - baseSearch, 0) and close[eOff - 1] <= lim
+        eOff -= 1
+    t = math.max(open[lo], close[lo])
+    m = math.min(open[lo], close[lo])
+    for i = eOff to sOff
+        t := math.max(t, open[i], close[i])
+        m := math.min(m, open[i], close[i])
+    zTop   := t
+    zMid   := m
+    zFloor := math.min(lowV, m - smzMin * nz(lowAtr, atr))
 
 if barstate.islast
     box.delete(bIbz)
