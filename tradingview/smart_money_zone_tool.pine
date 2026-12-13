@@ -1,0 +1,104 @@
+//@version=5
+// ─────────────────────────────────────────────────────────────────────────────
+// Smart Money Zone Tool – zum Aufziehen wie ein Fibonacci
+//
+// Beim Hinzufügen zum Chart zweimal klicken:
+//   1. Klick: Kerze am Tief der Bewegung
+//   2. Klick: Kerze am Hoch der Bewegung
+// Danach lassen sich beide Punkte jederzeit mit der Maus verschieben
+// (Indikator anklicken, Anfasser ziehen) – die Zonen rechnen sich neu.
+//
+// Institutional Buy Zone = Hoch bis Körper-Unterkante der Basiskerze
+//                          (letzte rote Kerze am Tief)
+// Smart Money Zone       = Körper-Unterkante bis Tief der Bewegung
+// Optional Fibonacci 61,8 % / 78,6 % zwischen Tief und Hoch.
+//
+// Eigene Umsetzung, nicht der Original-Indikator von Peter DiCarlo.
+// Keine Anlageberatung.
+// ─────────────────────────────────────────────────────────────────────────────
+indicator("Smart Money Zone Tool", shorttitle = "SMZ Tool", overlay = true, max_bars_back = 1000)
+
+tLow  = input.time(timestamp("2025-01-01"), "1. Klick: Tief der Bewegung", confirm = true, group = "Punkte")
+tHigh = input.time(timestamp("2025-06-01"), "2. Klick: Hoch der Bewegung", confirm = true, group = "Punkte")
+
+grpZ = "Zonen"
+baseSearch = input.int(5, "Basiskerze: max. Kerzen zurück", minval = 0, maxval = 20, group = grpZ,
+     tooltip = "Ist die angeklickte Kerze grün, wird so weit zurück nach der letzten roten Kerze gesucht.")
+fullWidth  = input.bool(true, "Zonen über die ganze Chartbreite ziehen", group = grpZ)
+showText   = input.bool(true, "Zonen beschriften", group = grpZ)
+showFib    = input.bool(false, "Fibonacci 61,8 % / 78,6 % zeigen", group = grpZ)
+
+grpC = "Farben"
+colIbz = input.color(color.new(#2f3f9e, 45), "Institutional Buy Zone", group = grpC)
+colSmz = input.color(color.new(#6a1b9a, 35), "Smart Money Zone", group = grpC)
+colFib = input.color(#26a69a, "Fibonacci", group = grpC)
+
+// ── Punkte einlesen ─────────────────────────────────────────────────────────
+var int   lowIdx = na
+var float zTop   = na   // Hoch der Basiskerze
+var float zMid   = na   // Körper-Unterkante der Basiskerze
+var float zFloor = na   // Tief der Bewegung
+var float hiVal  = na
+
+if na(lowIdx) and time >= tLow
+    lowIdx := bar_index
+    baseOff = 0
+    for i = 0 to baseSearch
+        if close[i] < open[i]
+            baseOff := i
+            break
+    zTop   := high[baseOff]
+    zMid   := math.min(open[baseOff], close[baseOff])
+    zFloor := math.min(low, low[baseOff])
+
+// Hoch = höchstes Hoch zwischen den beiden Klicks
+if not na(lowIdx) and time <= tHigh
+    hiVal := na(hiVal) ? high : math.max(hiVal, high)
+
+// ── Zeichnen ────────────────────────────────────────────────────────────────
+var box   bIbz = na
+var box   bSmz = na
+var line  f618 = na
+var line  f786 = na
+var label l618 = na
+var label l786 = na
+var label lErr = na
+
+txtCol = color.new(color.white, 10)
+zExt   = fullWidth ? extend.both : extend.right
+
+if barstate.islast
+    box.delete(bIbz)
+    box.delete(bSmz)
+    line.delete(f618)
+    line.delete(f786)
+    label.delete(l618)
+    label.delete(l786)
+    label.delete(lErr)
+    if tHigh <= tLow
+        lErr := label.new(bar_index, high, "SMZ Tool: 2. Punkt (Hoch) muss nach dem 1. Punkt (Tief) liegen",
+             style = label.style_label_down, color = color.new(color.red, 20), textcolor = color.white)
+    else if not na(lowIdx)
+        bIbz := box.new(lowIdx, zTop, bar_index, zMid, border_color = na, bgcolor = colIbz, extend = zExt,
+             text = showText ? "Institutional Buy Zone" : "", text_size = size.small, text_color = txtCol,
+             text_halign = text.align_center, text_valign = text.align_center)
+        bSmz := box.new(lowIdx, zMid, bar_index, zFloor, border_color = na, bgcolor = colSmz, extend = zExt,
+             text = showText ? "Smart Money Zone" : "", text_size = size.small, text_color = txtCol,
+             text_halign = text.align_center, text_valign = text.align_center)
+        if showFib and not na(hiVal) and hiVal > zFloor
+            p618 = hiVal - 0.618 * (hiVal - zFloor)
+            p786 = hiVal - 0.786 * (hiVal - zFloor)
+            f618 := line.new(lowIdx, p618, bar_index, p618, color = colFib, style = line.style_dashed, extend = extend.right)
+            f786 := line.new(lowIdx, p786, bar_index, p786, color = colFib, style = line.style_dashed, extend = extend.right)
+            l618 := label.new(bar_index + 3, p618, "0.618  " + str.tostring(p618, format.mintick),
+                 style = label.style_label_left, color = color(na), textcolor = colFib, size = size.small)
+            l786 := label.new(bar_index + 3, p786, "0.786  " + str.tostring(p786, format.mintick),
+                 style = label.style_label_left, color = color(na), textcolor = colFib, size = size.small)
+
+// ── Alarme ──────────────────────────────────────────────────────────────────
+enterIbz = not na(zTop) and low <= zTop and low[1] > zTop
+enterSmz = not na(zMid) and low <= zMid and low[1] > zMid
+broken   = not na(zFloor) and close < zFloor and close[1] >= zFloor
+alertcondition(enterIbz, "Kurs erreicht Institutional Buy Zone", "{{ticker}}: Kurs läuft in die Institutional Buy Zone ({{close}})")
+alertcondition(enterSmz, "Kurs erreicht Smart Money Zone", "{{ticker}}: Kurs läuft in die Smart Money Zone ({{close}})")
+alertcondition(broken, "Schluss unter der Smart Money Zone", "{{ticker}}: Schlusskurs unter der Smart Money Zone – Setup gescheitert ({{close}})")
