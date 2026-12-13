@@ -9,7 +9,26 @@ Pine-Script-Indikator (`smart_money_zones.pine`), der die Basis starker Bewegung
 3. **Speichern**, dann **Zum Chart hinzufügen**.
 4. Am besten im **Tages- oder Wochenchart** nutzen.
 
-## So funktioniert er
+## Stil (Einstellung „Darstellung → Stil“)
+
+| Stil | Was erscheint |
+|---|---|
+| **DiCarlo-Look** (Standard) | waagerechte Linien wie in seinen Charts, nach rechts verlängert, mit Preisschild am rechten Rand |
+| Zonen-Boxen | Basiskerzen-Zonen nach Strukturbruch (siehe unten) |
+| Beides | beides übereinander |
+
+### DiCarlo-Look
+
+| Element | Regel |
+|---|---|
+| Großer Swing | höchstes Hoch der letzten *n* Kerzen (Standard 250) und das tiefste Tief davor |
+| **Institutional Buying** (grün) | Golden Pocket: 61,8 % bis 78,6 % Rücksetzer des Swings |
+| **Smart Money Zone** (orange) | „Hot Zone“: 78,6 % bis 82,6 % |
+| **POC** (gelb, gestrichelt) | Point of Control: Preisstufe mit dem meisten Volumen im Fenster |
+
+Die Linien werden nur gezeichnet, wenn das Tief vor dem Hoch liegt (Aufwärts-Swing). Farben, Linienstärke und Fenster sind einstellbar.
+
+## Zonen-Boxen: so funktionieren sie
 
 | Schritt | Regel |
 |---|---|
@@ -24,17 +43,19 @@ Pine-Script-Indikator (`smart_money_zones.pine`), der die Basis starker Bewegung
 
 Zusätzlich:
 
-- **Discount/Premium:** Hoch und Tief der letzten *n* Kerzen (Standard 120). Unter 50 % ist Discount, mit Linien bei 61,8 % und 78,6 %.
+- **Discount/Premium:** standardmäßig aus. Hoch und Tief der letzten *n* Kerzen (Standard 120). Unter 50 % ist Discount, mit Linien bei 61,8 % und 78,6 %.
 - **SMA 50 und 200 (Tag)** im Tageschart, **SMA 200 (Woche)** im Tages- und Wochenchart.
 
 ## Alarme
 
-In TradingView **Alarm erstellen**, dann als Bedingung den Indikator „SMZ“ wählen. Es gibt drei Alarme:
+In TradingView **Alarm erstellen**, dann als Bedingung den Indikator „SMZ“ wählen. Es gibt fünf Alarme:
 
-- Kurs erreicht die Institutional Buy Zone
-- Kurs erreicht die Smart Money Zone
+- Kurs erreicht Institutional Buying (61,8 %)
+- Kurs erreicht Smart Money Zone (78,6 %)
+- Kurs erreicht die Institutional Buy Zone (Box)
+- Kurs erreicht die Smart Money Zone (Box)
 - Kurs erreicht eine Verkaufszone
 
 ## Hinweis
 
-Dies ist eine eigene Umsetzung des öffentlich beschriebenen Smart-Money-Zonen-Prinzips. Es ist **nicht** der Original-Indikator von Peter DiCarlo; dessen genaue Regeln stehen nur in seinen Kursen. Die jüngste Zone erscheint erst, wenn der Strukturbruch bestätigt ist, also nach Beginn der Bewegung. Ältere Zonen ändern sich nicht mehr. Keine Anlageberatung.
+Dies ist eine eigene Umsetzung des öffentlich beschriebenen Smart-Money-Zonen-Prinzips. Es ist **nicht** der Original-Indikator von Peter DiCarlo; dessen genaue Regeln und Optik stehen nur in seinen Kursen. Der DiCarlo-Look folgt dem, was er öffentlich zeigt: Fibonacci-Golden-Pocket als institutionelle Kaufzone, .786/.826 als Hot Zones und den Point of Control. Die jüngste Zone erscheint erst, wenn der Strukturbruch bestätigt ist, also nach Beginn der Bewegung. Ältere Zonen ändern sich nicht mehr. Keine Anlageberatung.
