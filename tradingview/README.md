@@ -1,4 +1,26 @@
-# Smart Money & Institutional Buy Zones (TradingView)
+# Smart-Money-Indikatoren für TradingView
+
+Zwei Pine-Script-Indikatoren:
+
+- `smart_money_zones.pine` – Institutional Buy Zone und Smart Money Zone (Boxen)
+- `smart_money_bands.pine` – Smart Money Bands (grünes Trendband mit Glow)
+
+Beide werden gleich installiert (siehe unten) und können zusammen auf einem Chart liegen.
+
+## Smart Money Bands
+
+| Element | Regel |
+|---|---|
+| Mittellinie | EMA 20 auf den Schlusskurs, noch einmal mit EMA 3 geglättet |
+| Farbe | grün, wenn die Linie höher liegt als vor 6 Kerzen, sonst grau |
+| Band | vier weich auslaufende Stufen bis 1,5 × ATR, oben etwas breiter |
+| Alarme | Band dreht nach oben, Band dreht nach unten, Rücksetzer ins grüne Band |
+
+Gedacht für den **Monats- und Wochenchart** („Long-Term Buy Zone“). Auf LMND im Monatschart liegt die Linie bei etwa 50, wie in seinem Chart. Seine Formel ist nicht öffentlich; dies ist eine eigene Nachbildung.
+
+---
+
+# Smart Money & Institutional Buy Zones
 
 Pine-Script-Indikator (`smart_money_zones.pine`), der die Basis starker Bewegungen als Kauf- und Verkaufszonen einzeichnet.
 

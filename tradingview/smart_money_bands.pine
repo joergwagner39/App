@@ -1,0 +1,88 @@
+//@version=5
+// ─────────────────────────────────────────────────────────────────────────────
+// Smart Money Bands
+//
+// Geglättete Mittellinie mit einem weich auslaufenden Band (Glow) aus ATR-Stufen.
+//   • Mittellinie steigt  → grün, Band grün: Aufwärtstrend, Rücksetzer ins Band
+//     sind Kaufbereiche („Long-Term Buy Zone“ im Monats-/Wochenchart).
+//   • Mittellinie fällt   → grau, Band nur angedeutet: kein Kaufbereich.
+//
+// Eigene Umsetzung im Stil der Bänder, die Peter DiCarlo in seinen Charts
+// zeigt. Seine Formel ist nicht öffentlich – dies ist nicht sein Original.
+// Keine Anlageberatung.
+// ─────────────────────────────────────────────────────────────────────────────
+indicator("Smart Money Bands", shorttitle = "SMB", overlay = true)
+
+grpB = "Band"
+maType = input.string("EMA", "Mittellinie", options = ["EMA", "SMA", "WMA", "HMA", "VWMA"], group = grpB)
+len    = input.int(20, "Länge", minval = 2, group = grpB,
+     tooltip = "Im Monatschart 20, im Wochenchart z. B. 50.")
+smooth = input.int(3, "Zusätzliche Glättung", minval = 1, group = grpB)
+mult   = input.float(1.5, "Bandbreite (× ATR)", minval = 0.1, step = 0.1, group = grpB)
+upMult = input.float(1.6, "Oberes Band: Faktor", minval = 0.1, step = 0.1, group = grpB,
+     tooltip = "Das Band ist oben etwas breiter als unten, wie in seinen Charts.")
+slopeN = input.int(6, "Trend: Steigung über n Kerzen", minval = 1, group = grpB)
+
+grpC = "Farben"
+colBull = input.color(#2ee6a6, "Aufwärts", group = grpC)
+colBear = input.color(#b2b5be, "Abwärts", group = grpC)
+showGlow = input.bool(true, "Glow um die Linie", group = grpC)
+
+ma(src, l) =>
+    switch maType
+        "SMA"  => ta.sma(src, l)
+        "WMA"  => ta.wma(src, l)
+        "HMA"  => ta.hma(src, l)
+        "VWMA" => ta.vwma(src, l)
+        => ta.ema(src, l)
+
+mid  = ta.ema(ma(close, len), smooth)
+w    = ta.rma(ta.tr(true), len) * mult
+bull = mid > mid[slopeN]
+
+lineCol = bull ? colBull : colBear
+baseCol = bull ? colBull : colBear
+// Transparenz: innen kräftig, außen fast unsichtbar; Abwärts deutlich blasser
+t0 = bull ? 72 : 93
+t1 = bull ? 80 : 95
+t2 = bull ? 87 : 97
+t3 = bull ? 93 : 98
+
+u1 = mid + w * upMult * 0.25
+u2 = mid + w * upMult * 0.50
+u3 = mid + w * upMult * 0.75
+u4 = mid + w * upMult
+l1 = mid - w * 0.25
+l2 = mid - w * 0.50
+l3 = mid - w * 0.75
+l4 = mid - w
+
+pMid = plot(mid, "Smart Money Band", lineCol, 2)
+pU1 = plot(u1, "", color(na), display = display.none)
+pU2 = plot(u2, "", color(na), display = display.none)
+pU3 = plot(u3, "", color(na), display = display.none)
+pU4 = plot(u4, "", bull ? color.new(colBull, 75) : color(na), 1, display = display.pane)
+pL1 = plot(l1, "", color(na), display = display.none)
+pL2 = plot(l2, "", color(na), display = display.none)
+pL3 = plot(l3, "", color(na), display = display.none)
+pL4 = plot(l4, "", bull ? color.new(colBull, 75) : color(na), 1, display = display.pane)
+
+fill(pMid, pU1, color.new(baseCol, t0))
+fill(pU1, pU2, color.new(baseCol, t1))
+fill(pU2, pU3, color.new(baseCol, t2))
+fill(pU3, pU4, color.new(baseCol, t3))
+fill(pMid, pL1, color.new(baseCol, t0))
+fill(pL1, pL2, color.new(baseCol, t1))
+fill(pL2, pL3, color.new(baseCol, t2))
+fill(pL3, pL4, color.new(baseCol, t3))
+
+// Glow: breite, transparente Linie unter der Mittellinie
+plot(showGlow ? mid : na, "", color.new(lineCol, bull ? 70 : 85), 6, display = display.pane)
+
+// ── Alarme ──────────────────────────────────────────────────────────────────
+turnUp   = bull and not bull[1]
+turnDown = not bull and bull[1]
+intoBand = bull and low <= u1 and low[1] > u1
+alertcondition(turnUp, "Band dreht nach oben (grün)", "{{ticker}}: Smart Money Band dreht nach oben ({{close}})")
+alertcondition(turnDown, "Band dreht nach unten (grau)", "{{ticker}}: Smart Money Band dreht nach unten ({{close}})")
+alertcondition(intoBand, "Rücksetzer ins grüne Band", "{{ticker}}: Kurs läuft ins grüne Smart Money Band ({{close}})")
