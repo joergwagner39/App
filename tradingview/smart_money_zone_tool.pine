@@ -27,7 +27,8 @@ baseAtr    = input.float(1.0, "Bodenbildung: Bereich (× ATR über dem Tief)", m
 smzMin     = input.float(0.3, "Smart Money Zone: Mindesthöhe (× ATR)", minval = 0.0, step = 0.1, group = grpZ)
 baseSearch = input.int(10, "Bodenbildung: max. Kerzen je Seite", minval = 0, maxval = 30, group = grpZ)
 fullWidth  = input.bool(true, "Zonen über die ganze Chartbreite ziehen", group = grpZ)
-showText   = input.bool(true, "Zonen beschriften (Schild rechts mit Preisen)", group = grpZ)
+showText   = input.bool(true, "Zonen beschriften (Text in der Zone)", group = grpZ)
+showPx     = input.bool(false, "Preise in der Beschriftung", group = grpZ)
 showAnch   = input.bool(true, "Ankerpunkte und Verbindungslinie zeigen", group = grpZ)
 showFib    = input.bool(false, "Fibonacci 61,8 % / 78,6 % zeigen", group = grpZ)
 
@@ -110,13 +111,17 @@ if barstate.islast
         lErr := label.new(bar_index, high, "SMZ Tool: 2. Punkt (Hoch) muss nach dem 1. Punkt (Tief) liegen",
              style = label.style_label_down, color = color.new(color.red, 20), textcolor = color.white)
     else if not na(lowIdx)
-        bIbz := box.new(lowIdx, zTop, bar_index, zMid, border_color = color.new(colIbz, 20), border_width = 1, bgcolor = colIbz, extend = zExt)
-        bSmz := box.new(lowIdx, zMid, bar_index, zFloor, border_color = color.new(colSmz, 20), border_width = 1, bgcolor = colSmz, extend = zExt)
-        if showText
-            tI := label.new(bar_index + 2, (zTop + zMid) / 2, "Institutional Buy Zone   " + str.tostring(zMid, format.mintick) + " – " + str.tostring(zTop, format.mintick),
-                 style = label.style_label_left, color = color.new(colIbz, 10), textcolor = color.black, size = size.small)
-            tS := label.new(bar_index + 2, (zMid + zFloor) / 2, "Smart Money Zone   " + str.tostring(zFloor, format.mintick) + " – " + str.tostring(zMid, format.mintick) + "   ·   Stop < " + str.tostring(zFloor, format.mintick),
-                 style = label.style_label_left, color = color.new(colSmz, 10), textcolor = color.black, size = size.small)
+        // Bei voller Breite liegt die Box im sichtbaren Bereich, damit der Text mittig im Bild steht
+        xL = fullWidth ? chart.left_visible_bar_time : time[bar_index - lowIdx]
+        xR = fullWidth ? chart.right_visible_bar_time : time
+        tIbz = not showText ? "" : showPx ? "Institutional Buy Zone   " + str.tostring(zMid, format.mintick) + " – " + str.tostring(zTop, format.mintick) : "Institutional Buy Zone"
+        tSmz = not showText ? "" : showPx ? "Smart Money Zone   " + str.tostring(zFloor, format.mintick) + " – " + str.tostring(zMid, format.mintick) : "Smart Money Zone"
+        bIbz := box.new(xL, zTop, xR, zMid, xloc = xloc.bar_time, border_color = color.new(colIbz, 20), border_width = 1,
+             bgcolor = colIbz, extend = zExt, text = tIbz, text_size = size.small, text_color = color.new(color.white, 10),
+             text_halign = text.align_center, text_valign = text.align_center)
+        bSmz := box.new(xL, zMid, xR, zFloor, xloc = xloc.bar_time, border_color = color.new(colSmz, 20), border_width = 1,
+             bgcolor = colSmz, extend = zExt, text = tSmz, text_size = size.small, text_color = color.new(color.white, 10),
+             text_halign = text.align_center, text_valign = text.align_center)
         if showAnch
             a1 := label.new(lowIdx, zFloor, "1", style = label.style_circle, color = color.new(#2962ff, 0),
                  textcolor = color.white, size = size.tiny, tooltip = "Anker 1: Tief " + str.tostring(zFloor, format.mintick))

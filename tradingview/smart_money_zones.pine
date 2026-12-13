@@ -48,7 +48,8 @@ maxZones   = input.int(1, "Angezeigte Zonen je Seite", minval = 1, maxval = 20, 
 showSell   = input.bool(false, "Verkaufszonen anzeigen", group = grpZ)
 keepBroken = input.bool(false, "Gebrochene Zonen grau stehen lassen", group = grpZ)
 showChos   = input.bool(false, "Strukturbruch-Linie (CHoS) zeigen", group = grpZ)
-showText   = input.bool(true, "Zonen beschriften (Schild rechts mit Preisen)", group = grpZ)
+showText   = input.bool(true, "Zonen beschriften (Text in der Zone)", group = grpZ)
+showPx     = input.bool(false, "Preise in der Beschriftung", group = grpZ)
 
 grpC = "Farben"
 colIbz   = input.color(color.new(#26c6da, 75), "Institutional Buy Zone", group = grpC)
@@ -145,10 +146,12 @@ if showBoxes and barstate.isconfirmed and not highBroken and not na(lastHigh) an
             bodyLow  := math.min(bodyLow, open[i], close[i])
         lowVal := math.min(lowVal, bodyLow - smzMin * atr)
         left     = bar_index - sOff
-        ibz = box.new(left, baseHigh, bar_index, bodyLow, border_color = color.new(colIbz, 20), bgcolor = colIbz,
-             extend = zExt, border_width = 1)
-        smz = box.new(left, bodyLow, bar_index, lowVal, border_color = color.new(colSmz, 20), bgcolor = colSmz,
-             extend = zExt, border_width = 1)
+        ibz = box.new(time[sOff], baseHigh, time, bodyLow, xloc = xloc.bar_time, border_color = color.new(colIbz, 20),
+             bgcolor = colIbz, extend = zExt, border_width = 1, text_size = size.small, text_color = txtCol,
+             text_halign = text.align_center, text_valign = text.align_center)
+        smz = box.new(time[sOff], bodyLow, time, lowVal, xloc = xloc.bar_time, border_color = color.new(colSmz, 20),
+             bgcolor = colSmz, extend = zExt, border_width = 1, text_size = size.small, text_color = txtCol,
+             text_halign = text.align_center, text_valign = text.align_center)
         array.push(buyIbz, ibz)
         array.push(buySmz, smz)
         array.push(buyTop, baseHigh)
@@ -186,10 +189,12 @@ if showBoxes and showSell and barstate.isconfirmed and not lowBroken and not na(
             bodyTop := math.max(bodyTop, open[i], close[i])
         highVal := math.max(highVal, bodyTop + smzMin * atr)
         left    = bar_index - sOff
-        isz = box.new(left, bodyTop, bar_index, baseLow, border_color = color.new(colIsz, 20), bgcolor = colIsz,
-             extend = zExt, border_width = 1)
-        ssz = box.new(left, highVal, bar_index, bodyTop, border_color = color.new(colSsz, 20), bgcolor = colSsz,
-             extend = zExt, border_width = 1)
+        isz = box.new(time[sOff], bodyTop, time, baseLow, xloc = xloc.bar_time, border_color = color.new(colIsz, 20),
+             bgcolor = colIsz, extend = zExt, border_width = 1, text_size = size.small, text_color = txtCol,
+             text_halign = text.align_center, text_valign = text.align_center)
+        ssz = box.new(time[sOff], highVal, time, bodyTop, xloc = xloc.bar_time, border_color = color.new(colSsz, 20),
+             bgcolor = colSsz, extend = zExt, border_width = 1, text_size = size.small, text_color = txtCol,
+             text_halign = text.align_center, text_valign = text.align_center)
         array.push(sellIsz, isz)
         array.push(sellSsz, ssz)
         array.push(sellBot, baseLow)
@@ -210,8 +215,10 @@ retire(box b1, box b2) =>
     if keepBroken
         box.set_extend(b1, extend.none)
         box.set_extend(b2, extend.none)
-        box.set_right(b1, bar_index)
-        box.set_right(b2, bar_index)
+        box.set_right(b1, time)
+        box.set_right(b2, time)
+        box.set_text(b1, "")
+        box.set_text(b2, "")
         box.set_bgcolor(b1, colDead)
         box.set_bgcolor(b2, colDead)
         box.set_border_color(b1, colDead)
@@ -255,38 +262,36 @@ if array.size(sellIsz) > 0
             enterSell := true
 
 // ── Nur die jüngsten gültigen Zonen zeigen, ältere gültige bleiben im Speicher ─
-var zoneTags = array.new<label>()
-
+// Bei voller Breite wird die Box auf den sichtbaren Bereich gelegt, damit der
+// Text mittig im Bild steht (rechnet beim Scrollen neu).
 px(float v) => str.tostring(v, format.mintick)
 
-zTag(float y, string t, color c) =>
-    label.new(bar_index + 2, y, t, style = label.style_label_left, color = color.new(c, 10),
-         textcolor = color.black, size = size.small, textalign = text.align_left)
+zText(string name, float a, float b) =>
+    not showText ? "" : showPx ? name + "   " + px(math.min(a, b)) + " – " + px(math.max(a, b)) : name
 
 showN(array<box> a, array<box> b, array<float> hi, array<float> md, array<float> lo, color ca, color cb, bool isBuy) =>
     n = array.size(a)
     if n > 0
         for i = 0 to n - 1
             vis = i >= n - maxZones
-            box.set_bgcolor(array.get(a, i), vis ? ca : color(na))
-            box.set_bgcolor(array.get(b, i), vis ? cb : color(na))
-            box.set_border_color(array.get(a, i), vis ? color.new(ca, 20) : color(na))
-            box.set_border_color(array.get(b, i), vis ? color.new(cb, 20) : color(na))
-            if vis and showText
-                h = array.get(hi, i)
-                m = array.get(md, i)
-                l = array.get(lo, i)
-                if isBuy
-                    array.push(zoneTags, zTag((h + m) / 2, "Institutional Buy Zone   " + px(m) + " – " + px(h), ca))
-                    array.push(zoneTags, zTag((m + l) / 2, "Smart Money Zone   " + px(l) + " – " + px(m) + "   ·   Stop < " + px(l), cb))
-                else
-                    array.push(zoneTags, zTag((h + m) / 2, "Institutional Sell Zone   " + px(h) + " – " + px(m), ca))
-                    array.push(zoneTags, zTag((m + l) / 2, "Smart Money Sell Zone   " + px(m) + " – " + px(l) + "   ·   Stop > " + px(l), cb))
+            ba = array.get(a, i)
+            bb = array.get(b, i)
+            box.set_bgcolor(ba, vis ? ca : color(na))
+            box.set_bgcolor(bb, vis ? cb : color(na))
+            box.set_border_color(ba, vis ? color.new(ca, 20) : color(na))
+            box.set_border_color(bb, vis ? color.new(cb, 20) : color(na))
+            h = array.get(hi, i)
+            m = array.get(md, i)
+            l = array.get(lo, i)
+            box.set_text(ba, vis ? zText(isBuy ? "Institutional Buy Zone" : "Institutional Sell Zone", h, m) : "")
+            box.set_text(bb, vis ? zText(isBuy ? "Smart Money Zone" : "Smart Money Sell Zone", m, l) : "")
+            if vis and fullWidth
+                box.set_left(ba, chart.left_visible_bar_time)
+                box.set_right(ba, chart.right_visible_bar_time)
+                box.set_left(bb, chart.left_visible_bar_time)
+                box.set_right(bb, chart.right_visible_bar_time)
 
 if barstate.islast
-    for t in zoneTags
-        label.delete(t)
-    array.clear(zoneTags)
     showN(buyIbz, buySmz, buyTop, buyMid, buyFloor, colIbz, colSmz, true)
     showN(sellIsz, sellSsz, sellBot, sellMid, sellCeil, colIsz, colSsz, false)
 
