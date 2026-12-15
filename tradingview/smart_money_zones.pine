@@ -7,9 +7,9 @@
 // zum Start der Bewegung gezogen:
 //   1. Major-Hoch  = höchstes Hoch im Fenster (automatisch: Tag ≈ 2 Jahre,
 //                    Woche 3 Jahre, Monat 10 Jahre).
-//   2. Start       = Beginn der ganzen Rally: tiefstes Tief vor dem Hoch
-//                    (gleich langes Fenster zurück, bis zu einem früheren
-//                    höheren Hoch).
+//   2. Swing Low   = Tief direkt vor der letzten großen Welle zum Hoch:
+//                    davor gab es einen Rücksetzer von mindestens 25 %
+//                    (so zeichnet DiCarlo Swing High / Swing Low).
 //   3. Institutional Buy Zone = 61,8 % bis 78,6 % Rücksetzer
 //      Smart Money Zone       = 78,6 % bis 88,6 % Rücksetzer
 //      Schlusskurs unter der Smart Money Zone = Setup gescheitert.
@@ -28,8 +28,8 @@ lookIn  = input.int(0, "Fenster für das Major-Hoch (Kerzen, 0 = automatisch)", 
      tooltip = "Im Fenster wird das höchste Hoch gesucht. Automatisch: Tageschart 500 Kerzen (≈ 2 Jahre), Wochenchart 156 (3 Jahre), Monatschart 120 (10 Jahre), Intraday 400. Größer = noch größeres Bild.")
 legs    = input.int(1, "Anzahl Setups", minval = 1, maxval = 3, group = grpA,
      tooltip = "1 = nur das Major-Hoch. 2 oder 3 = zusätzlich das nächste Hoch nach dem Rücksetzer, wieder runtergezogen bis zum Tief des Rücksetzers.")
-devIn   = input.float(0, "Start näher ans Hoch: ab Rücksetzer von (%, 0 = aus)", minval = 0, maxval = 80, step = 1, group = grpA,
-     tooltip = "0 = Start ist das tiefste Tief vor dem Hoch, also der Beginn der ganzen Rally (großes Bild). Mit z. B. 30 beginnt der Start erst nach dem letzten Rücksetzer von mindestens 30 % – dann nur die letzte große Welle.")
+devIn   = input.float(25, "Swing Low: Rücksetzer davor mindestens (%)", minval = 0, maxval = 90, step = 1, group = grpA,
+     tooltip = "Swing Low = Tief direkt vor der letzten großen Welle zum Hoch. Davor muss ein Rücksetzer von mindestens so viel Prozent liegen. Kleiner = Swing Low näher am Hoch. 0 = tiefstes Tief im Fenster (ganze Rally).")
 minLeg  = input.float(30, "Folgesetups: Mindestgröße (% der Hauptbewegung)", minval = 5, maxval = 100, step = 5, group = grpA,
      tooltip = "Kleinere Bewegungen bekommen keine eigenen Zonen.")
 
@@ -182,10 +182,10 @@ if barstate.islast
                 if showAnchor
                     array.push(gLines, line.new(time[lOff], lo, time[hOff], hi, xloc = xloc.bar_time,
                          color = color.new(color.gray, 40), style = line.style_dashed))
-                    array.push(gLabels, label.new(time[hOff], hi, (k == 1 ? "Major-Hoch " : "Hoch " + str.tostring(k) + " ") + px(hi),
+                    array.push(gLabels, label.new(time[hOff], hi, (k == 1 ? "Swing High " : "Swing High " + str.tostring(k) + " ") + px(hi),
                          xloc = xloc.bar_time, style = label.style_label_down, color = color.new(#2962ff, 20),
                          textcolor = color.white, size = size.small))
-                    array.push(gLabels, label.new(time[lOff], lo, "Start " + px(lo), xloc = xloc.bar_time,
+                    array.push(gLabels, label.new(time[lOff], lo, "Swing Low " + px(lo), xloc = xloc.bar_time,
                          style = label.style_label_up, color = color.new(#2962ff, 20), textcolor = color.white, size = size.small))
             if not broken
                 aTop := yIbz
