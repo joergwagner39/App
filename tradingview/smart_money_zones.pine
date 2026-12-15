@@ -7,8 +7,9 @@
 // zum Start der Bewegung gezogen:
 //   1. Major-Hoch  = höchstes Hoch im Fenster (automatisch: Tag ≈ 2 Jahre,
 //                    Woche 3 Jahre, Monat 10 Jahre).
-//   2. Start       = Beginn der letzten großen Welle zum Hoch: tiefstes Tief
-//                    nach dem letzten großen Rücksetzer (Tag 15 %, Woche 25 %).
+//   2. Start       = Beginn der ganzen Rally: tiefstes Tief vor dem Hoch
+//                    (gleich langes Fenster zurück, bis zu einem früheren
+//                    höheren Hoch).
 //   3. Institutional Buy Zone = 61,8 % bis 78,6 % Rücksetzer
 //      Smart Money Zone       = 78,6 % bis 88,6 % Rücksetzer
 //      Schlusskurs unter der Smart Money Zone = Setup gescheitert.
@@ -27,8 +28,8 @@ lookIn  = input.int(0, "Fenster für das Major-Hoch (Kerzen, 0 = automatisch)", 
      tooltip = "Im Fenster wird das höchste Hoch gesucht. Automatisch: Tageschart 500 Kerzen (≈ 2 Jahre), Wochenchart 156 (3 Jahre), Monatschart 120 (10 Jahre), Intraday 400. Größer = noch größeres Bild.")
 legs    = input.int(1, "Anzahl Setups", minval = 1, maxval = 3, group = grpA,
      tooltip = "1 = nur das Major-Hoch. 2 oder 3 = zusätzlich das nächste Hoch nach dem Rücksetzer, wieder runtergezogen bis zum Tief des Rücksetzers.")
-devIn   = input.float(0, "Start: Mindest-Rücksetzer davor (%, 0 = automatisch)", minval = 0, maxval = 80, step = 1, group = grpA,
-     tooltip = "Der Start ist das Tief, vor dem es zuletzt einen Rücksetzer von mindestens so viel Prozent gab – also der Beginn der letzten großen Welle zum Hoch. Automatisch: Tag 15 %, Woche 25 %, Monat 35 %, Intraday 5 %. Kleiner = Start näher am Hoch, größer = weiter zurück.")
+devIn   = input.float(0, "Start näher ans Hoch: ab Rücksetzer von (%, 0 = aus)", minval = 0, maxval = 80, step = 1, group = grpA,
+     tooltip = "0 = Start ist das tiefste Tief vor dem Hoch, also der Beginn der ganzen Rally (großes Bild). Mit z. B. 30 beginnt der Start erst nach dem letzten Rücksetzer von mindestens 30 % – dann nur die letzte große Welle.")
 minLeg  = input.float(30, "Folgesetups: Mindestgröße (% der Hauptbewegung)", minval = 5, maxval = 100, step = 5, group = grpA,
      tooltip = "Kleinere Bewegungen bekommen keine eigenen Zonen.")
 
@@ -42,7 +43,7 @@ showFib    = input.bool(true, "Fib-Linien 0 / 38,2 / 50 / 100 % zeigen", group =
 showAnchor = input.bool(true, "Ankerpunkte Hoch und Start zeigen", group = grpZ)
 showText   = input.bool(true, "Zonen beschriften (Text in der Zone)", group = grpZ)
 showPx     = input.bool(true, "Preise in der Beschriftung", group = grpZ)
-keepBroken = input.bool(true, "Gescheiterte Setups grau zeigen", group = grpZ)
+keepBroken = input.bool(false, "Gescheiterte Setups grau zeigen", group = grpZ)
 
 grpC = "Farben"
 colIbz  = input.color(color.new(#26c6da, 75), "Institutional Buy Zone", group = grpC)
@@ -135,10 +136,10 @@ if barstate.islast
 
     autoLen = timeframe.ismonthly ? 120 : timeframe.isweekly ? 156 : timeframe.isdaily ? 500 : 400
     win = math.min(lookIn > 0 ? lookIn : autoLen, bar_index, 2500)
-    dev = devIn > 0 ? devIn : timeframe.ismonthly ? 35.0 : timeframe.isweekly ? 25.0 : timeframe.isdaily ? 15.0 : 5.0
+    dev = devIn > 0 ? devIn : 1e9
     if win > 10
         hOff = hiOff(0, win - 1)
-        lOff = legStart(hOff, dev, 2500)
+        lOff = legStart(hOff, dev, win)
         mainRange = 0.0
         k = 1
         while k <= legs and lOff > hOff

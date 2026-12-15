@@ -48,11 +48,11 @@ Pine-Script-Indikator (`smart_money_zones.pine`). Er sucht automatisch das **sig
 | Schritt | Regel |
 |---|---|
 | **Major-Hoch** | höchstes Hoch im Fenster. Automatisch: Tag 500 Kerzen (≈ 2 Jahre), Woche 156 (3 Jahre), Monat 120 (10 Jahre), Intraday 400 |
-| **Start** | Beginn der letzten großen Welle zum Hoch: tiefstes Tief nach dem letzten großen Rücksetzer (automatisch Tag 15 %, Woche 25 %, Monat 35 %; einstellbar) |
+| **Start** | tiefstes Tief vor dem Hoch = Beginn der ganzen Rally (gleich langes Fenster zurück). Optional „Start näher ans Hoch“: nur die letzte Welle nach einem Rücksetzer von mind. X % |
 | **Institutional Buy Zone** (türkis) | 61,8 % bis 78,6 % Rücksetzer vom Hoch |
 | **Smart Money Zone** (amber) | 78,6 % bis 88,6 % Rücksetzer – Stop knapp darunter |
 | Fib-Linien | 0 %, 38,2 %, 50 % (gestrichelt) und 100 % |
-| Gescheitert | Schlusskurs unter der Smart Money Zone → Zone wird grau |
+| Gescheitert | Schlusskurs unter der Smart Money Zone → Zone verschwindet (grau anzeigen ist einstellbar) |
 | Folgesetups (optional, „Anzahl Setups“ 2–3) | nach dem Rücksetzer das nächste Hoch, wieder runtergezogen bis zum Tief des Rücksetzers; nur wenn die Bewegung mindestens 30 % der Hauptbewegung groß ist |
 
 Alle Grenzen (61,8 / 78,6 / 88,6 %), das Fenster und die Farben sind einstellbar. Ist das Fenster zu klein und nimmt er ein Zwischenhoch, das Fenster vergrößern. Für ein bestimmtes Hoch von Hand gibt es das **Smart Money Zone Tool** (oben).
