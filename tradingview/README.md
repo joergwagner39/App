@@ -8,12 +8,12 @@ Zwei Pine-Script-Indikatoren:
 
 ## Smart Money Zone Tool (zum Aufziehen)
 
-1. Skript wie unten beschrieben hinzufügen. TradingView fragt dann nach zwei Klicks:
-   **1. Klick** auf die Kerze am **signifikanten Hoch**, **2. Klick** auf die Kerze am **Start der Bewegung** (Tief vor dem Hoch).
-2. Die Punkte rasten auf das höchste Hoch bzw. tiefste Tief in der Nähe ein (Standard ±5 Kerzen).
+1. Skript wie unten beschrieben hinzufügen. TradingView fragt dann nach zwei Punkten – **Reihenfolge egal**: einer aufs **signifikante Hoch**, einer auf den **Start der Bewegung**. Der höhere Punkt ist automatisch das Hoch.
+2. Die Punkte rasten auf das Hoch bzw. Tief der Kerzen in der Nähe ein (±3 Kerzen, abschaltbar – dann zählt genau der Preis, an den du ziehst).
 3. Vom Hoch wird wie ein Fibonacci runtergezogen: **Institutional Buy Zone** 61,8–78,6 %, **Smart Money Zone** 78,6–88,6 %, dazu Fib-Linien 0 / 38,2 / 50 / 100 %.
-4. Verschieben: Indikator im Chart anklicken und die Anfasser an Hoch bzw. Tief ziehen – die Zonen rechnen sich neu.
-5. Schluss unter der Smart Money Zone → Setup gescheitert, Zone wird grau. Für ein zweites Setup das Tool einfach noch einmal hinzufügen.
+4. **Verschieben:** Indikator im Chart anklicken (z. B. auf eine Zone) – an Hoch und Start erscheinen Anfasser, die du wie beim Fibonacci-Werkzeug frei ziehen kannst. Die Zonen rechnen sich sofort neu.
+5. **Neu setzen:** in den Einstellungen des Indikators unter „Punkte“ Datum und Preis eintragen, oder das Tool entfernen und neu hinzufügen.
+6. Schluss unter der Smart Money Zone → Setup gescheitert, Zone wird grau. Für ein zweites Setup das Tool einfach noch einmal hinzufügen.
 
 Alarme: Kurs erreicht Institutional Buy Zone, Kurs erreicht Smart Money Zone, Schluss unter der Smart Money Zone.
 

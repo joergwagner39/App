@@ -2,12 +2,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Smart Money Zone Tool – vom Hoch runterziehen wie ein Fibonacci
 //
-// Beim Hinzufügen zum Chart zweimal klicken:
-//   1. Klick: Kerze am signifikanten Hoch
-//   2. Klick: Kerze am Start der Bewegung (Tief vor dem Hoch)
-// Die Punkte rasten auf das höchste Hoch bzw. tiefste Tief in der Nähe ein.
-// Danach lassen sich beide Punkte jederzeit mit der Maus verschieben
-// (Indikator anklicken, Anfasser ziehen) – die Zonen rechnen sich neu.
+// Beim Hinzufügen zum Chart zweimal klicken – Reihenfolge egal:
+//   ein Klick aufs signifikante Hoch, ein Klick auf den Start der Bewegung.
+// Der höhere Punkt ist automatisch das Hoch, der tiefere das Tief.
+// Die Punkte sind frei verschiebbar wie beim Fibonacci-Werkzeug
+// (Indikator anklicken, Punkt greifen und ziehen) und rasten auf Wunsch
+// auf das Hoch bzw. Tief der Kerzen in der Nähe ein.
 //
 // Institutional Buy Zone = 61,8 % bis 78,6 % Rücksetzer vom Hoch
 // Smart Money Zone       = 78,6 % bis 88,6 % Rücksetzer vom Hoch
@@ -18,10 +18,14 @@
 // ─────────────────────────────────────────────────────────────────────────────
 indicator("Smart Money Zone Tool", shorttitle = "SMZ Tool", overlay = true, max_bars_back = 5000)
 
-tHigh = input.time(timestamp("2025-06-01"), "1. Klick: signifikantes Hoch", confirm = true, group = "Punkte")
-tLow  = input.time(timestamp("2025-01-01"), "2. Klick: Start der Bewegung (Tief)", confirm = true, group = "Punkte")
-snap  = input.int(5, "Einrasten: Kerzen je Seite", minval = 0, maxval = 50, group = "Punkte",
-     tooltip = "Der Punkt springt auf das höchste Hoch bzw. tiefste Tief so vieler Kerzen links und rechts vom Klick. 0 = genau die geklickte Kerze.")
+grpP = "Punkte (anklicken und ziehen)"
+t1 = input.time(timestamp("2025-06-01"), "Punkt A", confirm = true, inline = "a", group = grpP)
+p1 = input.price(0.0, "", confirm = true, inline = "a", group = grpP)
+t2 = input.time(timestamp("2025-01-01"), "Punkt B", confirm = true, inline = "b", group = grpP)
+p2 = input.price(0.0, "", confirm = true, inline = "b", group = grpP)
+snapOn = input.bool(true, "Auf Hoch/Tief der Kerzen einrasten", group = grpP,
+     tooltip = "An: Der Punkt springt auf das höchste Hoch bzw. tiefste Tief in der Nähe – du musst nicht genau treffen. Aus: Es zählt genau der Preis, an den du den Punkt ziehst.")
+snap   = input.int(3, "Einrasten: Kerzen je Seite", minval = 0, maxval = 50, group = grpP)
 
 grpZ = "Zonen (Rücksetzer vom Hoch)"
 lvIbz  = input.float(0.618, "Institutional Buy Zone ab", minval = 0.1, maxval = 1.0, step = 0.001, group = grpZ)
@@ -40,7 +44,13 @@ colSmz  = input.color(color.new(#ffb300, 70), "Smart Money Zone", group = grpC)
 colFib  = input.color(color.new(#9598a1, 30), "Fib-Linien", group = grpC)
 colDead = input.color(color.new(#787b86, 85), "Gescheitertes Setup", group = grpC)
 
-// ── Klick-Kerzen finden ─────────────────────────────────────────────────────
+// ── Punkte: der höhere ist das Hoch, der tiefere das Tief ───────────────────
+aIsHigh = p1 >= p2
+tHigh = aIsHigh ? t1 : t2
+tLow  = aIsHigh ? t2 : t1
+pHigh = math.max(p1, p2)
+pLow  = math.min(p1, p2)
+
 var int hClick = na
 var int lClick = na
 if na(hClick) and time >= tHigh
@@ -82,10 +92,11 @@ if barstate.islast
         // Einrasten auf das Extrem rund um den Klick
         hOff = bar_index - hClick
         lOff = bar_index - lClick
-        hA = math.max(hOff - snap, 0)
-        hB = math.min(hOff + snap, bar_index, 4999)
-        lA = math.max(lOff - snap, 0)
-        lB = math.min(lOff + snap, bar_index, 4999)
+        k  = snapOn ? snap : 0
+        hA = math.max(hOff - k, 0)
+        hB = math.min(hOff + k, bar_index, 4999)
+        lA = math.max(lOff - k, 0)
+        lB = math.min(lOff + k, bar_index, 4999)
         ho = hA
         for i = hA to hB
             if high[i] > high[ho]
@@ -94,11 +105,11 @@ if barstate.islast
         for i = lA to lB
             if low[i] < low[lo]
                 lo := i
-        hi  = high[ho]
-        lw  = low[lo]
+        hi  = snapOn ? high[ho] : pHigh
+        lw  = snapOn ? low[lo] : pLow
         rng = hi - lw
         if rng <= 0
-            array.push(gLabels, label.new(bar_index, high, "SMZ Tool: 1. Punkt muss das Hoch, 2. Punkt das Tief sein",
+            array.push(gLabels, label.new(bar_index, high, "SMZ Tool: Hoch und Tief liegen auf gleicher Höhe – einen Punkt verschieben",
                  style = label.style_label_down, color = color.new(color.red, 20), textcolor = color.white))
         else
             yIbz = hi - lvIbz * rng
@@ -136,9 +147,9 @@ if barstate.islast
             if showAnch
                 array.push(gLines, line.new(time[lo], lw, time[ho], hi, xloc = xloc.bar_time,
                      color = color.new(#2962ff, 30), style = line.style_dashed))
-                array.push(gLabels, label.new(time[ho], hi, "1 · Hoch " + px(hi), xloc = xloc.bar_time,
+                array.push(gLabels, label.new(time[ho], hi, "Hoch " + px(hi), xloc = xloc.bar_time,
                      style = label.style_label_down, color = color.new(#2962ff, 20), textcolor = color.white, size = size.small))
-                array.push(gLabels, label.new(time[lo], lw, "2 · Start " + px(lw), xloc = xloc.bar_time,
+                array.push(gLabels, label.new(time[lo], lw, "Start " + px(lw), xloc = xloc.bar_time,
                      style = label.style_label_up, color = color.new(#2962ff, 20), textcolor = color.white, size = size.small))
             if not broken
                 zTop := yIbz
