@@ -10,7 +10,7 @@ Zwei Pine-Script-Indikatoren:
 
 1. Skript wie unten beschrieben hinzufügen. TradingView fragt dann nach zwei Punkten – **Reihenfolge egal**: einer aufs **signifikante Hoch**, einer auf den **Start der Bewegung**. Der höhere Punkt ist automatisch das Hoch.
 2. Die Punkte rasten auf das Hoch bzw. Tief der Kerzen in der Nähe ein (±3 Kerzen, abschaltbar – dann zählt genau der Preis, an den du ziehst).
-3. Vom Hoch wird wie ein Fibonacci runtergezogen: **Institutional Buy Zone** 61,8–78,6 %, **Smart Money Zone** 78,6–88,6 %, dazu Fib-Linien 0 / 38,2 / 50 / 100 %.
+3. Vom Hoch wird wie ein Fibonacci runtergezogen: **Institutional Buy Zone** 61,8–78,6 %, **Smart Money Zone** 78,6–82,6 %, dazu Fib-Linien 0 / 38,2 / 50 / 100 %.
 4. **Verschieben:** Indikator im Chart anklicken (z. B. auf eine Zone) – an Hoch und Start erscheinen Anfasser, die du wie beim Fibonacci-Werkzeug frei ziehen kannst. Die Zonen rechnen sich sofort neu.
 5. **Neu setzen:** in den Einstellungen des Indikators unter „Punkte“ Datum und Preis eintragen, oder das Tool entfernen und neu hinzufügen.
 6. Schluss unter der Smart Money Zone → Setup gescheitert, Zone wird grau. Für ein zweites Setup das Tool einfach noch einmal hinzufügen.
@@ -50,12 +50,12 @@ Pine-Script-Indikator (`smart_money_zones.pine`). Er sucht automatisch das **sig
 | **Major-Hoch** | höchstes Hoch im Fenster. Automatisch: Tag 500 Kerzen (≈ 2 Jahre), Woche 156 (3 Jahre), Monat 120 (10 Jahre), Intraday 400 |
 | **Swing Low** | Tief direkt vor der letzten großen Welle zum Hoch: davor lag ein Rücksetzer von mindestens 25 % (einstellbar, 0 = tiefstes Tief im Fenster). So zeichnet DiCarlo Swing High und Swing Low (Lektion 4, AFRM Woche: 52,65 / 15,75) |
 | **Institutional Buy Zone** (türkis) | 61,8 % bis 78,6 % Rücksetzer vom Hoch |
-| **Smart Money Zone** (amber) | 78,6 % bis 88,6 % Rücksetzer – Stop knapp darunter |
+| **Smart Money Zone** (amber) | 78,6 % bis 82,6 % Rücksetzer – Stop knapp darunter |
 | Fib-Linien | 0 %, 38,2 %, 50 % (gestrichelt) und 100 % |
 | Gescheitert | Schlusskurs unter der Smart Money Zone → Zone verschwindet (grau anzeigen ist einstellbar) |
 | Folgesetups (optional, „Anzahl Setups“ 2–3) | nach dem Rücksetzer das nächste Hoch, wieder runtergezogen bis zum Tief des Rücksetzers; nur wenn die Bewegung mindestens 30 % der Hauptbewegung groß ist |
 
-Alle Grenzen (61,8 / 78,6 / 88,6 %), das Fenster und die Farben sind einstellbar. Ist das Fenster zu klein und nimmt er ein Zwischenhoch, das Fenster vergrößern. Für ein bestimmtes Hoch von Hand gibt es das **Smart Money Zone Tool** (oben).
+Alle Grenzen (61,8 / 78,6 / 82,6 %), das Fenster und die Farben sind einstellbar. Ist das Fenster zu klein und nimmt er ein Zwischenhoch, das Fenster vergrößern. Für ein bestimmtes Hoch von Hand gibt es das **Smart Money Zone Tool** (oben).
 
 Zusätzlich:
 

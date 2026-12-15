@@ -11,7 +11,7 @@
 //                    davor gab es einen Rücksetzer von mindestens 25 %
 //                    (so zeichnet DiCarlo Swing High / Swing Low).
 //   3. Institutional Buy Zone = 61,8 % bis 78,6 % Rücksetzer
-//      Smart Money Zone       = 78,6 % bis 88,6 % Rücksetzer
+//      Smart Money Zone       = 78,6 % bis 82,6 % Rücksetzer
 //      Schlusskurs unter der Smart Money Zone = Setup gescheitert.
 //   4. Optional Folgesetups: nach dem Rücksetzer das nächste Hoch, wieder
 //      runtergezogen bis zum Rücksetzer-Tief.
@@ -36,7 +36,7 @@ minLeg  = input.float(30, "Folgesetups: Mindestgröße (% der Hauptbewegung)", m
 grpZ = "Zonen (Rücksetzer vom Hoch)"
 lvIbz  = input.float(0.618, "Institutional Buy Zone ab", minval = 0.1, maxval = 1.0, step = 0.001, group = grpZ)
 lvMid  = input.float(0.786, "Grenze Institutional / Smart Money", minval = 0.1, maxval = 1.0, step = 0.001, group = grpZ)
-lvSmz  = input.float(0.886, "Smart Money Zone bis", minval = 0.1, maxval = 1.0, step = 0.001, group = grpZ,
+lvSmz  = input.float(0.826, "Smart Money Zone bis", minval = 0.1, maxval = 1.0, step = 0.001, group = grpZ,
      tooltip = "Schlusskurs unter dieser Linie = Setup gescheitert (Stop knapp darunter).")
 fullWidth  = input.bool(true, "Zonen über die ganze Chartbreite", group = grpZ)
 showFib    = input.bool(true, "Fib-Linien 0 / 38,2 / 50 / 100 % zeigen", group = grpZ)
