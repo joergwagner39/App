@@ -45,17 +45,20 @@ Pine-Script-Indikator (`smart_money_zones.pine`). Er sucht automatisch das **sig
 
 ## So funktioniert es
 
+Nach Peter DiCarlos Lektion „Drawing Smart Money Zones On Any Chart“ (AFRM Woche):
+
 | Schritt | Regel |
 |---|---|
-| **Major-Hoch** | höchstes Hoch im Fenster. Automatisch: Tag 500 Kerzen (≈ 2 Jahre), Woche 156 (3 Jahre), Monat 120 (10 Jahre), Intraday 400 |
-| **Swing Low** | Tief direkt vor der letzten großen Welle zum Hoch: davor lag ein Rücksetzer von mindestens 25 % (einstellbar, 0 = tiefstes Tief im Fenster). So zeichnet DiCarlo Swing High und Swing Low (Lektion 4, AFRM Woche: 52,65 / 15,75) |
-| **Institutional Buy Zone** (türkis) | 61,8 % bis 78,6 % Rücksetzer vom Hoch |
-| **Smart Money Zone** (amber) | 78,6 % bis 82,6 % Rücksetzer – Stop knapp darunter |
-| Fib-Linien | 0 %, 38,2 %, 50 % (gestrichelt) und 100 % |
-| Gescheitert | Schlusskurs unter der Smart Money Zone → Zone verschwindet (grau anzeigen ist einstellbar) |
-| Folgesetups (optional, „Anzahl Setups“ 2–3) | nach dem Rücksetzer das nächste Hoch, wieder runtergezogen bis zum Tief des Rücksetzers; nur wenn die Bewegung mindestens 30 % der Hauptbewegung groß ist |
+| **Swing High** | jüngstes bedeutendes Hoch: kein höheres Hoch in den 6 Monaten davor (Tag 125, Woche 26 Kerzen) |
+| **Swing Low** | Tief direkt vor der letzten großen Welle zum Hoch – davor lag ein Rücksetzer von mindestens 30 % |
+| Fib | vom Swing Low (1) zum Swing High (0) |
+| **Institutional Buy Zone** (blau) | 0,618 bis 0,786 |
+| **Smart Money Zone** (violett) | 0,786 bis 0,826 – Stop knapp darunter |
+| Zonenbeginn | sobald der Kurs nach dem Swing Low über 0,618 schließt, dann nach rechts |
+| **Frühere Setups** | die Swings davor bleiben als blasse Zonen stehen, bis das nächste Setup beginnt (Standard 2) |
+| Gescheitert | Schlusskurs unter der Smart Money Zone → aktuelle Zone verschwindet (grau anzeigen einstellbar) |
 
-Alle Grenzen (61,8 / 78,6 / 82,6 %), das Fenster und die Farben sind einstellbar. Ist das Fenster zu klein und nimmt er ein Zwischenhoch, das Fenster vergrößern. Für ein bestimmtes Hoch von Hand gibt es das **Smart Money Zone Tool** (oben).
+Nachgerechnet mit echten AFRM-Wochendaten: Swing 52,48 / 15,97 → IBZ 23,79–29,92 (DiCarlo: 23,75–29,82); Swing 100 / 32,32 → IBZ 46,80–58,17; Swing 82,53 / 22,25 → IBZ 35,15–45,28, SMZ 32,74–35,15.
 
 Zusätzlich:
 

@@ -2,19 +2,20 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Smart Money Zones – großes Bild
 //
-// So wie Peter DiCarlo die Zonen nutzt: nicht an jeder kleinen Bewegung,
-// sondern am signifikanten Hoch. Von dort wird wie ein Fibonacci nach unten
-// zum Start der Bewegung gezogen:
-//   1. Major-Hoch  = höchstes Hoch im Fenster (automatisch: Tag ≈ 2 Jahre,
-//                    Woche 3 Jahre, Monat 10 Jahre).
-//   2. Swing Low   = Tief direkt vor der letzten großen Welle zum Hoch:
-//                    davor gab es einen Rücksetzer von mindestens 25 %
-//                    (so zeichnet DiCarlo Swing High / Swing Low).
-//   3. Institutional Buy Zone = 61,8 % bis 78,6 % Rücksetzer
-//      Smart Money Zone       = 78,6 % bis 82,6 % Rücksetzer
-//      Schlusskurs unter der Smart Money Zone = Setup gescheitert.
-//   4. Optional Folgesetups: nach dem Rücksetzer das nächste Hoch, wieder
-//      runtergezogen bis zum Rücksetzer-Tief.
+// Nach Peter DiCarlos Lektion „Drawing Smart Money Zones On Any Chart“:
+//   1. Swing High = jüngstes bedeutendes Hoch: höchstes Hoch der letzten
+//                   6 Monate davor, mit Rücksetzern von mindestens 30 %
+//                   rundherum (kleinere Wellen zählen nicht).
+//   2. Swing Low  = Tief direkt vor der letzten großen Welle zum Hoch
+//                   (davor lag ein Rücksetzer von mindestens 30 %).
+//   3. Fib vom Swing Low (1) zum Swing High (0):
+//        Institutional Buy Zone = 0,618 bis 0,786
+//        Smart Money Zone       = 0,786 bis 0,826
+//      Die Zone beginnt, wenn der Kurs nach dem Swing Low über 0,618 steigt,
+//      und läuft nach rechts weiter.
+//   4. Frühere Setups (Swing High / Swing Low davor) bleiben als Zonen stehen,
+//      bis das nächste Setup beginnt.
+//   Schlusskurs unter der Smart Money Zone = Setup gescheitert.
 //
 // Eigene Umsetzung des öffentlich beschriebenen Konzepts, nicht der
 // Original-Indikator von Peter DiCarlo. Keine Anlageberatung.
@@ -23,32 +24,32 @@ indicator("Smart Money Zones – großes Bild", shorttitle = "SMZ", overlay = tr
      max_boxes_count = 100, max_lines_count = 100, max_labels_count = 100, max_bars_back = 5000)
 
 // ── Eingaben ────────────────────────────────────────────────────────────────
-grpA = "Major-Hoch (großes Bild)"
-lookIn  = input.int(0, "Fenster für das Major-Hoch (Kerzen, 0 = automatisch)", minval = 0, maxval = 2500, group = grpA,
-     tooltip = "Im Fenster wird das höchste Hoch gesucht. Automatisch: Tageschart 500 Kerzen (≈ 2 Jahre), Wochenchart 156 (3 Jahre), Monatschart 120 (10 Jahre), Intraday 400. Größer = noch größeres Bild.")
-legs    = input.int(1, "Anzahl Setups", minval = 1, maxval = 3, group = grpA,
-     tooltip = "1 = nur das Major-Hoch. 2 oder 3 = zusätzlich das nächste Hoch nach dem Rücksetzer, wieder runtergezogen bis zum Tief des Rücksetzers.")
-devIn   = input.float(25, "Swing Low: Rücksetzer davor mindestens (%)", minval = 0, maxval = 90, step = 1, group = grpA,
-     tooltip = "Swing Low = Tief direkt vor der letzten großen Welle zum Hoch. Davor muss ein Rücksetzer von mindestens so viel Prozent liegen. Kleiner = Swing Low näher am Hoch. 0 = tiefstes Tief im Fenster (ganze Rally).")
-minLeg  = input.float(30, "Folgesetups: Mindestgröße (% der Hauptbewegung)", minval = 5, maxval = 100, step = 5, group = grpA,
-     tooltip = "Kleinere Bewegungen bekommen keine eigenen Zonen.")
+grpA = "Swing High / Swing Low"
+devIn  = input.float(30, "Swing: Rücksetzer mindestens (%)", minval = 0, maxval = 90, step = 1, group = grpA,
+     tooltip = "Eine Welle endet erst bei einem Rücksetzer von mindestens so viel Prozent. Kleiner = mehr und kleinere Swings, größer = nur die ganz großen. 0 = höchstes Hoch und tiefstes Tief im Fenster.")
+sigIn  = input.int(0, "Swing High: höchstes Hoch der letzten … Kerzen (0 = automatisch)", minval = 0, maxval = 1000, group = grpA,
+     tooltip = "Ein Swing High zählt nur, wenn davor so lange kein höheres Hoch lag. Automatisch ≈ 6 Monate: Tag 125, Woche 26, Monat 6, Intraday 100.")
+lookIn = input.int(0, "Suchfenster je Welle (Kerzen, 0 = automatisch)", minval = 0, maxval = 2500, group = grpA,
+     tooltip = "So weit wird je Welle zurückgesucht. Automatisch: Tag 500, Woche 156, Monat 120, Intraday 400.")
+histN  = input.int(2, "Frühere Setups zeigen", minval = 0, maxval = 5, group = grpA,
+     tooltip = "Zonen der Swings davor. Sie enden dort, wo das nächste Setup beginnt.")
 
-grpZ = "Zonen (Rücksetzer vom Hoch)"
+grpZ = "Zonen (Fib vom Swing Low zum Swing High)"
 lvIbz  = input.float(0.618, "Institutional Buy Zone ab", minval = 0.1, maxval = 1.0, step = 0.001, group = grpZ)
 lvMid  = input.float(0.786, "Grenze Institutional / Smart Money", minval = 0.1, maxval = 1.0, step = 0.001, group = grpZ)
 lvSmz  = input.float(0.826, "Smart Money Zone bis", minval = 0.1, maxval = 1.0, step = 0.001, group = grpZ,
      tooltip = "Schlusskurs unter dieser Linie = Setup gescheitert (Stop knapp darunter).")
-fullWidth  = input.bool(true, "Zonen über die ganze Chartbreite", group = grpZ)
-showFib    = input.bool(true, "Fib-Linien 0 / 38,2 / 50 / 100 % zeigen", group = grpZ)
-showAnchor = input.bool(true, "Ankerpunkte Hoch und Start zeigen", group = grpZ)
+fullWidth  = input.bool(false, "Aktuelle Zone über die ganze Chartbreite", group = grpZ)
+showFib    = input.bool(true, "Fib-Linien 0 / 0,618 / 0,786 / 0,826 / 1 zeigen", group = grpZ)
+showAnchor = input.bool(true, "Swing High und Swing Low beschriften", group = grpZ)
 showText   = input.bool(true, "Zonen beschriften (Text in der Zone)", group = grpZ)
 showPx     = input.bool(true, "Preise in der Beschriftung", group = grpZ)
-keepBroken = input.bool(false, "Gescheiterte Setups grau zeigen", group = grpZ)
+keepBroken = input.bool(false, "Gescheitertes aktuelles Setup grau zeigen", group = grpZ)
 
 grpC = "Farben"
-colIbz  = input.color(color.new(#26c6da, 75), "Institutional Buy Zone", group = grpC)
-colSmz  = input.color(color.new(#ffb300, 70), "Smart Money Zone", group = grpC)
-colFib  = input.color(color.new(#9598a1, 30), "Fib-Linien", group = grpC)
+colIbz  = input.color(color.new(#2962ff, 65), "Institutional Buy Zone", group = grpC)
+colSmz  = input.color(color.new(#9c27b0, 50), "Smart Money Zone", group = grpC)
+colFib  = input.color(color.new(#b2b5be, 30), "Fib-Linien", group = grpC)
 colDead = input.color(color.new(#787b86, 85), "Gescheitertes Setup", group = grpC)
 
 grpR = "Discount / Premium"
@@ -60,23 +61,69 @@ grpM = "Gleitende Durchschnitte"
 showMA = input.bool(false, "SMA 50 / 200 Tage und 200 Wochen", group = grpM)
 
 // ── Hilfsfunktionen ─────────────────────────────────────────────────────────
-// Offset (Kerzen zurück) des höchsten Hochs bzw. tiefsten Tiefs zwischen a und b
-hiOff(int a, int b) =>
-    o = a
-    v = high[a]
-    for i = a to b
-        if high[i] > v
-            v := high[i]
-            o := i
-    o
+// Jüngstes Hoch: von jetzt rückwärts das höchste Hoch, bis ein Tief mindestens
+// dev % darunter liegt
+lastHigh(float dev, int maxBack) =>
+    s   = 0
+    hv  = high
+    lim = math.min(maxBack, bar_index, 4999)
+    for i = 0 to lim
+        if low[i] <= hv * (1 - dev / 100)
+            break
+        if high[i] > hv
+            hv := high[i]
+            s := i
+    s
 
-loOff(int a, int b) =>
-    o = a
-    v = low[a]
-    for i = a to b
-        if low[i] < v
-            v := low[i]
-            o := i
+// Swing Low zum Hoch (Offset h): rückwärts das tiefste Tief suchen, bis davor
+// ein Hoch liegt, von dem es mindestens dev % runterging, oder ein höheres Hoch kommt.
+legStart(int h, float dev, int maxBack) =>
+    s    = h
+    lowV = low[h]
+    top  = high[h]
+    lim  = math.min(h + maxBack, bar_index, 4999)
+    if lim > h
+        for i = h + 1 to lim
+            if high[i] > top or lowV <= high[i] * (1 - dev / 100)
+                break
+            if low[i] < lowV
+                lowV := low[i]
+                s := i
+    s
+
+// Bedeutend: kein höheres Hoch in den sig Kerzen davor
+sigOk(int h, int sig) =>
+    ok  = true
+    lim = math.min(h + sig, bar_index, 4999)
+    if lim > h
+        for i = h + 1 to lim
+            if high[i] > high[h]
+                ok := false
+                break
+    ok
+
+// Swing High vor einem Swing Low (Offset l): rückwärts das höchste Hoch suchen,
+// bis davor ein Tief mindestens dev % darunter liegt oder ein tieferes Tief kommt.
+prevHigh(int l, float dev, int maxBack) =>
+    s   = l + 1
+    hv  = high[l + 1]
+    lim = math.min(l + maxBack, bar_index, 4999)
+    for i = l + 1 to lim
+        if low[i] < low[l] or low[i] <= hv * (1 - dev / 100)
+            break
+        if high[i] > hv
+            hv := high[i]
+            s := i
+    s
+
+// Erste Kerze nach dem Swing Low (Offset l), die über lvl schließt
+crossUp(int l, float lvl) =>
+    o = l
+    if l > 0
+        for i = l - 1 to 0
+            if close[i] > lvl
+                o := i
+                break
     o
 
 minClose(int a, int b) =>
@@ -85,35 +132,25 @@ minClose(int a, int b) =>
         v := math.min(v, close[i])
     v
 
-// Start der Welle zum Hoch (Offset h): rückwärts das tiefste Tief suchen, bis
-// davor ein Hoch liegt, das mindestens dev % darüber war (= letzter großer
-// Rücksetzer) oder ein höheres Hoch kommt.
-legStart(int h, float dev, int maxBack) =>
-    s    = h
-    lowV = low[h]
-    top  = high[h]
-    lim  = math.min(h + maxBack, bar_index, 4999)
-    if lim > h
-        for i = h + 1 to lim
-            if high[i] > top or high[i] >= lowV * (1 + dev / 100)
-                break
-            if low[i] < lowV
-                lowV := low[i]
-                s := i
-    s
-
 px(float v) => str.tostring(v, format.mintick)
-pct(float r) => str.tostring(r * 100, "#.#") + " %"
 
-zText(string name, float a, float b, float ra, float rb) =>
-    not showText ? "" : showPx ? name + "   " + pct(ra) + "–" + pct(rb) + "   " + px(math.min(a, b)) + " – " + px(math.max(a, b)) : name
+zText(string name, float a, float b) =>
+    not showText ? "" : showPx ? name + "   " + px(math.min(a, b)) + " – " + px(math.max(a, b)) : name
 
 // ── Zeichnen ────────────────────────────────────────────────────────────────
 var gBoxes  = array.new<box>()
 var gLines  = array.new<line>()
 var gLabels = array.new<label>()
 
-// Zone des jüngsten gültigen Setups (für Alarme)
+zoneBoxes(int x1, int x2, string ext, float yI, float yM, float yS, color cI, color cS, string tI, string tS, color tc) =>
+    array.push(gBoxes, box.new(x1, yI, x2, yM, xloc = xloc.bar_time, border_color = color.new(cI, 40),
+         bgcolor = cI, extend = ext, text = tI, text_size = size.small, text_color = tc,
+         text_halign = text.align_center, text_valign = text.align_center))
+    array.push(gBoxes, box.new(x1, yM, x2, yS, xloc = xloc.bar_time, border_color = color.new(cS, 40),
+         bgcolor = cS, extend = ext, text = tS, text_size = size.small, text_color = tc,
+         text_halign = text.align_center, text_valign = text.align_center))
+
+// Zone des aktuellen Setups (für Alarme)
 var float aTop = na
 var float aMid = na
 var float aBot = na
@@ -136,71 +173,84 @@ if barstate.islast
 
     autoLen = timeframe.ismonthly ? 120 : timeframe.isweekly ? 156 : timeframe.isdaily ? 500 : 400
     win = math.min(lookIn > 0 ? lookIn : autoLen, bar_index, 2500)
-    dev = devIn > 0 ? devIn : 1e9
+    dev = devIn > 0 ? devIn : 99.99
+    sig = sigIn > 0 ? sigIn : timeframe.ismonthly ? 6 : timeframe.isweekly ? 26 : timeframe.isdaily ? 125 : 100
+    maxOff = math.min(bar_index, 4999)
     if win > 10
-        hOff = hiOff(0, win - 1)
+        // ── aktuelles Setup: jüngster bedeutender Swing ──
+        hOff = lastHigh(dev, win)
         lOff = legStart(hOff, dev, win)
-        mainRange = 0.0
-        k = 1
-        while k <= legs and lOff > hOff
-            hi  = high[hOff]
-            lo  = low[lOff]
-            rng = hi - lo
-            if rng <= 0 or (k > 1 and rng < minLeg / 100 * mainRange)
-                break
-            if k == 1
-                mainRange := rng
+        n = 0
+        while not sigOk(hOff, sig) and n < 30 and lOff + 2 < maxOff
+            hOff := prevHigh(lOff, dev, win)
+            lOff := legStart(hOff, dev, win)
+            n += 1
+        if lOff > hOff
+            hi   = high[hOff]
+            lo   = low[lOff]
+            rng  = hi - lo
             yIbz = hi - lvIbz * rng
             yMid = hi - lvMid * rng
             ySmz = hi - lvSmz * rng
+            sOff = crossUp(lOff, yIbz)
             // Pine v5 wertet bei "and" beide Seiten aus – darum getrennt prüfen
             broken = false
             if hOff > 0
                 broken := minClose(0, hOff - 1) < ySmz
             if not broken or keepBroken
-                cI = broken ? colDead : colIbz
-                cS = broken ? colDead : colSmz
-                tag = legs > 1 ? (k == 1 ? "Major-Hoch · " : "Setup " + str.tostring(k) + " · ") : ""
-                tI  = broken ? (showText ? tag + "gescheitert (Schluss unter der Smart Money Zone)" : "") : zText(tag + "Institutional Buy Zone", yIbz, yMid, lvIbz, lvMid)
-                tS  = broken ? "" : zText(tag + "Smart Money Zone", yMid, ySmz, lvMid, lvSmz)
-                left  = fullWidth ? chart.left_visible_bar_time : time[hOff]
-                right = fullWidth ? chart.right_visible_bar_time : time
-                ext   = fullWidth ? extend.both : extend.right
-                array.push(gBoxes, box.new(left, yIbz, right, yMid, xloc = xloc.bar_time, border_color = color.new(cI, 30),
-                     bgcolor = cI, extend = ext, text = tI, text_size = size.normal, text_color = broken ? color.new(color.gray, 30) : txtCol,
-                     text_halign = text.align_center, text_valign = text.align_center))
-                array.push(gBoxes, box.new(left, yMid, right, ySmz, xloc = xloc.bar_time, border_color = color.new(cS, 30),
-                     bgcolor = cS, extend = ext, text = tS, text_size = size.normal, text_color = txtCol,
-                     text_halign = text.align_center, text_valign = text.align_center))
+                x1 = fullWidth ? chart.left_visible_bar_time : time[sOff]
+                x2 = chart.right_visible_bar_time
+                ext = fullWidth ? extend.both : extend.right
+                tI = broken ? (showText ? "gescheitert" : "") : zText("Institutional Buy Zone", yIbz, yMid)
+                tS = broken ? "" : zText("Smart Money Zone", yMid, ySmz)
+                zoneBoxes(x1, x2, ext, yIbz, yMid, ySmz, broken ? colDead : colIbz, broken ? colDead : colSmz, tI, tS, txtCol)
                 if showFib and not broken
-                    for r in array.from(0.0, 0.382, 0.5, 1.0)
+                    for r in array.from(0.0, lvIbz, lvMid, lvSmz, 1.0)
                         y = hi - r * rng
                         array.push(gLines, line.new(time[lOff], y, time, y, xloc = xloc.bar_time, extend = extend.right,
-                             color = colFib, style = r == 0.5 ? line.style_dashed : line.style_dotted, width = 1))
-                        array.push(gLabels, label.new(bar_index + 2, y, pct(r) + "  " + px(y), style = label.style_none,
-                             textcolor = colFib, size = size.small, textalign = text.align_left))
+                             color = colFib, width = 1))
+                        array.push(gLabels, label.new(time[lOff], y, str.tostring(r, "#.###"), xloc = xloc.bar_time,
+                             style = label.style_label_right, color = color(na), textcolor = colFib, size = size.small))
                 if showAnchor
-                    array.push(gLines, line.new(time[lOff], lo, time[hOff], hi, xloc = xloc.bar_time,
-                         color = color.new(color.gray, 40), style = line.style_dashed))
-                    array.push(gLabels, label.new(time[hOff], hi, (k == 1 ? "Swing High " : "Swing High " + str.tostring(k) + " ") + px(hi),
-                         xloc = xloc.bar_time, style = label.style_label_down, color = color.new(#2962ff, 20),
-                         textcolor = color.white, size = size.small))
+                    array.push(gLabels, label.new(time[hOff], hi, "Swing High " + px(hi), xloc = xloc.bar_time,
+                         style = label.style_label_down, color = color(na), textcolor = color.white, size = size.small))
                     array.push(gLabels, label.new(time[lOff], lo, "Swing Low " + px(lo), xloc = xloc.bar_time,
-                         style = label.style_label_up, color = color.new(#2962ff, 20), textcolor = color.white, size = size.small))
+                         style = label.style_label_up, color = color(na), textcolor = color.white, size = size.small))
             if not broken
                 aTop := yIbz
                 aMid := yMid
                 aBot := ySmz
-            // nächstes Setup: Tief des Rücksetzers nach dem Hoch, dann das Hoch danach
-            if hOff < 2
-                break
-            pOff = loOff(0, hOff - 1)
-            if pOff < 1
-                break
-            nOff = hiOff(0, pOff - 1)
-            lOff := pOff
-            hOff := nOff
-            k += 1
+
+            // ── frühere Setups: Swing High vor dem Swing Low, usw. ──
+            rightT = time[sOff]
+            hL = lOff
+            j = 0
+            while j < histN
+                pH = -1
+                pL = -1
+                found = false
+                m = 0
+                while m < 30 and hL + 2 < maxOff
+                    pH := prevHigh(hL, dev, win)
+                    pL := legStart(pH, dev, win)
+                    hL := pL
+                    m += 1
+                    if sigOk(pH, sig)
+                        found := true
+                        break
+                if not found or pL <= pH
+                    break
+                pHi = high[pH]
+                pR  = pHi - low[pL]
+                pI  = pHi - lvIbz * pR
+                pM  = pHi - lvMid * pR
+                pS  = pHi - lvSmz * pR
+                pT  = time[crossUp(pL, pI)]
+                if pT < rightT
+                    zoneBoxes(pT, rightT, extend.none, pI, pM, pS, color.new(colIbz, 75), color.new(colSmz, 70),
+                         showText ? "Institutional Buy Zone" : "", showText ? "Smart Money Zone" : "", color.new(color.white, 40))
+                rightT := pT
+                j += 1
 
 // ── Alarme ──────────────────────────────────────────────────────────────────
 enterIbz = not na(aTop) and low <= aTop and low[1] > aTop
