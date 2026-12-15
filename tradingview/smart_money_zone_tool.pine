@@ -1,148 +1,154 @@
 //@version=5
 // ─────────────────────────────────────────────────────────────────────────────
-// Smart Money Zone Tool – zum Aufziehen wie ein Fibonacci
+// Smart Money Zone Tool – vom Hoch runterziehen wie ein Fibonacci
 //
 // Beim Hinzufügen zum Chart zweimal klicken:
-//   1. Klick: Kerze am Tief der Bewegung
-//   2. Klick: Kerze am Hoch der Bewegung
+//   1. Klick: Kerze am signifikanten Hoch
+//   2. Klick: Kerze am Start der Bewegung (Tief vor dem Hoch)
+// Die Punkte rasten auf das höchste Hoch bzw. tiefste Tief in der Nähe ein.
 // Danach lassen sich beide Punkte jederzeit mit der Maus verschieben
 // (Indikator anklicken, Anfasser ziehen) – die Zonen rechnen sich neu.
 //
-// Bodenbildung           = alle Kerzen rund um das Tief, die nahe am Tief schließen
-// Institutional Buy Zone = oberste bis unterste Kerzenkörper der Bodenbildung
-// Smart Money Zone       = unterster Körper bis zum tiefsten Docht
-// Optional Fibonacci 61,8 % / 78,6 % zwischen Tief und Hoch.
+// Institutional Buy Zone = 61,8 % bis 78,6 % Rücksetzer vom Hoch
+// Smart Money Zone       = 78,6 % bis 88,6 % Rücksetzer vom Hoch
+// Schlusskurs unter der Smart Money Zone = Setup gescheitert.
 //
 // Eigene Umsetzung, nicht der Original-Indikator von Peter DiCarlo.
 // Keine Anlageberatung.
 // ─────────────────────────────────────────────────────────────────────────────
 indicator("Smart Money Zone Tool", shorttitle = "SMZ Tool", overlay = true, max_bars_back = 5000)
 
-tLow  = input.time(timestamp("2025-01-01"), "1. Klick: Tief der Bewegung", confirm = true, group = "Punkte")
-tHigh = input.time(timestamp("2025-06-01"), "2. Klick: Hoch der Bewegung", confirm = true, group = "Punkte")
+tHigh = input.time(timestamp("2025-06-01"), "1. Klick: signifikantes Hoch", confirm = true, group = "Punkte")
+tLow  = input.time(timestamp("2025-01-01"), "2. Klick: Start der Bewegung (Tief)", confirm = true, group = "Punkte")
+snap  = input.int(5, "Einrasten: Kerzen je Seite", minval = 0, maxval = 50, group = "Punkte",
+     tooltip = "Der Punkt springt auf das höchste Hoch bzw. tiefste Tief so vieler Kerzen links und rechts vom Klick. 0 = genau die geklickte Kerze.")
 
-grpZ = "Zonen"
-baseAtr    = input.float(1.0, "Bodenbildung: Bereich (× ATR über dem Tief)", minval = 0.2, step = 0.1, group = grpZ,
-     tooltip = "Alle Kerzen rund um das Tief, die in diesem Bereich schließen, zählen zur Bodenbildung. Größer = breitere Institutional Buy Zone.")
-smzMin     = input.float(0.3, "Smart Money Zone: Mindesthöhe (× ATR)", minval = 0.0, step = 0.1, group = grpZ)
-baseSearch = input.int(10, "Bodenbildung: max. Kerzen je Seite", minval = 0, maxval = 30, group = grpZ)
-fullWidth  = input.bool(true, "Zonen über die ganze Chartbreite ziehen", group = grpZ)
-showText   = input.bool(true, "Zonen beschriften (Text in der Zone)", group = grpZ)
-showPx     = input.bool(false, "Preise in der Beschriftung", group = grpZ)
-showAnch   = input.bool(true, "Ankerpunkte und Verbindungslinie zeigen", group = grpZ)
-showFib    = input.bool(false, "Fibonacci 61,8 % / 78,6 % zeigen", group = grpZ)
+grpZ = "Zonen (Rücksetzer vom Hoch)"
+lvIbz  = input.float(0.618, "Institutional Buy Zone ab", minval = 0.1, maxval = 1.0, step = 0.001, group = grpZ)
+lvMid  = input.float(0.786, "Grenze Institutional / Smart Money", minval = 0.1, maxval = 1.0, step = 0.001, group = grpZ)
+lvSmz  = input.float(0.886, "Smart Money Zone bis", minval = 0.1, maxval = 1.0, step = 0.001, group = grpZ,
+     tooltip = "Schlusskurs unter dieser Linie = Setup gescheitert (Stop knapp darunter).")
+fullWidth = input.bool(true, "Zonen über die ganze Chartbreite", group = grpZ)
+showFib   = input.bool(true, "Fib-Linien 0 / 38,2 / 50 / 100 % zeigen", group = grpZ)
+showAnch  = input.bool(true, "Ankerpunkte und Verbindungslinie zeigen", group = grpZ)
+showText  = input.bool(true, "Zonen beschriften (Text in der Zone)", group = grpZ)
+showPx    = input.bool(true, "Preise in der Beschriftung", group = grpZ)
 
 grpC = "Farben"
-colIbz = input.color(color.new(#26c6da, 75), "Institutional Buy Zone", group = grpC)
-colSmz = input.color(color.new(#ffb300, 70), "Smart Money Zone", group = grpC)
-colFib = input.color(#26a69a, "Fibonacci", group = grpC)
+colIbz  = input.color(color.new(#26c6da, 75), "Institutional Buy Zone", group = grpC)
+colSmz  = input.color(color.new(#ffb300, 70), "Smart Money Zone", group = grpC)
+colFib  = input.color(color.new(#9598a1, 30), "Fib-Linien", group = grpC)
+colDead = input.color(color.new(#787b86, 85), "Gescheitertes Setup", group = grpC)
 
-// ── Punkte einlesen ─────────────────────────────────────────────────────────
-var int   lowIdx = na
-var float zTop   = na   // Oberkante Bodenbildung
-var float zMid   = na   // Unterkante der Körper
-var float zFloor = na   // Tief der Bewegung
-var float hiVal  = na
-var int   hiIdx  = na
-var float lowAtr = na
+// ── Klick-Kerzen finden ─────────────────────────────────────────────────────
+var int hClick = na
+var int lClick = na
+if na(hClick) and time >= tHigh
+    hClick := bar_index
+if na(lClick) and time >= tLow
+    lClick := bar_index
 
-atr = ta.atr(14)
-
-if na(lowIdx) and time >= tLow
-    lowIdx := bar_index
-    lowAtr := atr
-
-// Hoch = höchstes Hoch zwischen den beiden Klicks
-if not na(lowIdx) and time <= tHigh
-    if na(hiVal) or high > hiVal
-        hiVal := high
-        hiIdx := bar_index
+px(float v) => str.tostring(v, format.mintick)
+pct(float r) => str.tostring(r * 100, "#.#") + " %"
+zText(string name, float a, float b, float ra, float rb) =>
+    not showText ? "" : showPx ? name + "   " + pct(ra) + "–" + pct(rb) + "   " + px(math.min(a, b)) + " – " + px(math.max(a, b)) : name
 
 // ── Zeichnen ────────────────────────────────────────────────────────────────
-var box   bIbz = na
-var box   bSmz = na
-var line  f618 = na
-var line  f786 = na
-var label l618 = na
-var label l786 = na
-var label lErr = na
-var label a1   = na
-var label a2   = na
-var line  aLn  = na
-var label tI   = na
-var label tS   = na
+var gBoxes  = array.new<box>()
+var gLines  = array.new<line>()
+var gLabels = array.new<label>()
 
-zExt   = fullWidth ? extend.both : extend.right
-
-// Bodenbildung rund um Anker 1 bestimmen (braucht auch Kerzen nach dem Klick)
-if barstate.islast and not na(lowIdx)
-    lo   = bar_index - lowIdx
-    lowV = low[lo]
-    lim  = lowV + baseAtr * nz(lowAtr, atr)
-    sOff = lo
-    while sOff < lo + baseSearch and sOff + 1 <= bar_index and close[sOff + 1] <= lim and open[sOff + 1] <= lim
-        sOff += 1
-    eOff = lo
-    while eOff > math.max(lo - baseSearch, 0) and close[eOff - 1] <= lim
-        eOff -= 1
-    t = math.max(open[lo], close[lo])
-    m = math.min(open[lo], close[lo])
-    for i = eOff to sOff
-        t := math.max(t, open[i], close[i])
-        m := math.min(m, open[i], close[i])
-    zTop   := t
-    zMid   := m
-    zFloor := math.min(lowV, m - smzMin * nz(lowAtr, atr))
+var float zTop = na
+var float zMid = na
+var float zBot = na
 
 if barstate.islast
-    box.delete(bIbz)
-    box.delete(bSmz)
-    line.delete(f618)
-    line.delete(f786)
-    label.delete(l618)
-    label.delete(l786)
-    label.delete(lErr)
-    label.delete(a1)
-    label.delete(a2)
-    line.delete(aLn)
-    label.delete(tI)
-    label.delete(tS)
-    if tHigh <= tLow
-        lErr := label.new(bar_index, high, "SMZ Tool: 2. Punkt (Hoch) muss nach dem 1. Punkt (Tief) liegen",
-             style = label.style_label_down, color = color.new(color.red, 20), textcolor = color.white)
-    else if not na(lowIdx)
-        // Bei voller Breite liegt die Box im sichtbaren Bereich, damit der Text mittig im Bild steht
-        xL = fullWidth ? chart.left_visible_bar_time : time[bar_index - lowIdx]
-        xR = fullWidth ? chart.right_visible_bar_time : time
-        tIbz = not showText ? "" : showPx ? "Institutional Buy Zone   " + str.tostring(zMid, format.mintick) + " – " + str.tostring(zTop, format.mintick) : "Institutional Buy Zone"
-        tSmz = not showText ? "" : showPx ? "Smart Money Zone   " + str.tostring(zFloor, format.mintick) + " – " + str.tostring(zMid, format.mintick) : "Smart Money Zone"
-        bIbz := box.new(xL, zTop, xR, zMid, xloc = xloc.bar_time, border_color = color.new(colIbz, 20), border_width = 1,
-             bgcolor = colIbz, extend = zExt, text = tIbz, text_size = size.small, text_color = color.new(color.white, 10),
-             text_halign = text.align_center, text_valign = text.align_center)
-        bSmz := box.new(xL, zMid, xR, zFloor, xloc = xloc.bar_time, border_color = color.new(colSmz, 20), border_width = 1,
-             bgcolor = colSmz, extend = zExt, text = tSmz, text_size = size.small, text_color = color.new(color.white, 10),
-             text_halign = text.align_center, text_valign = text.align_center)
-        if showAnch
-            a1 := label.new(lowIdx, zFloor, "1", style = label.style_circle, color = color.new(#2962ff, 0),
-                 textcolor = color.white, size = size.tiny, tooltip = "Anker 1: Tief " + str.tostring(zFloor, format.mintick))
-            if not na(hiIdx)
-                a2 := label.new(hiIdx, hiVal, "2", style = label.style_circle, color = color.new(#2962ff, 0),
-                     textcolor = color.white, size = size.tiny, tooltip = "Anker 2: Hoch " + str.tostring(hiVal, format.mintick))
-                aLn := line.new(lowIdx, zFloor, hiIdx, hiVal, color = color.new(#2962ff, 30), style = line.style_dashed, width = 1)
-        if showFib and not na(hiVal) and hiVal > zFloor
-            p618 = hiVal - 0.618 * (hiVal - zFloor)
-            p786 = hiVal - 0.786 * (hiVal - zFloor)
-            f618 := line.new(lowIdx, p618, bar_index, p618, color = colFib, style = line.style_dashed, extend = extend.right)
-            f786 := line.new(lowIdx, p786, bar_index, p786, color = colFib, style = line.style_dashed, extend = extend.right)
-            l618 := label.new(bar_index + 3, p618, "0.618  " + str.tostring(p618, format.mintick),
-                 style = label.style_label_left, color = color(na), textcolor = colFib, size = size.small)
-            l786 := label.new(bar_index + 3, p786, "0.786  " + str.tostring(p786, format.mintick),
-                 style = label.style_label_left, color = color(na), textcolor = colFib, size = size.small)
+    for b in gBoxes
+        box.delete(b)
+    for l in gLines
+        line.delete(l)
+    for l in gLabels
+        label.delete(l)
+    array.clear(gBoxes)
+    array.clear(gLines)
+    array.clear(gLabels)
+    zTop := na
+    zMid := na
+    zBot := na
+    if na(hClick) or na(lClick)
+        array.push(gLabels, label.new(bar_index, high, "SMZ Tool: Punkte liegen außerhalb der geladenen Kerzen",
+             style = label.style_label_down, color = color.new(color.red, 20), textcolor = color.white))
+    else
+        // Einrasten auf das Extrem rund um den Klick
+        hOff = bar_index - hClick
+        lOff = bar_index - lClick
+        hA = math.max(hOff - snap, 0)
+        hB = math.min(hOff + snap, bar_index, 4999)
+        lA = math.max(lOff - snap, 0)
+        lB = math.min(lOff + snap, bar_index, 4999)
+        ho = hA
+        for i = hA to hB
+            if high[i] > high[ho]
+                ho := i
+        lo = lA
+        for i = lA to lB
+            if low[i] < low[lo]
+                lo := i
+        hi  = high[ho]
+        lw  = low[lo]
+        rng = hi - lw
+        if rng <= 0
+            array.push(gLabels, label.new(bar_index, high, "SMZ Tool: 1. Punkt muss das Hoch, 2. Punkt das Tief sein",
+                 style = label.style_label_down, color = color.new(color.red, 20), textcolor = color.white))
+        else
+            yIbz = hi - lvIbz * rng
+            yMid = hi - lvMid * rng
+            ySmz = hi - lvSmz * rng
+            // gescheitert, wenn nach dem Hoch ein Schluss unter der Smart Money Zone kam
+            broken = false
+            if ho > 0
+                for i = 0 to ho - 1
+                    if close[i] < ySmz
+                        broken := true
+                        break
+            cI = broken ? colDead : colIbz
+            cS = broken ? colDead : colSmz
+            tI = broken ? (showText ? "gescheitert (Schluss unter der Smart Money Zone)" : "") : zText("Institutional Buy Zone", yIbz, yMid, lvIbz, lvMid)
+            tS = broken ? "" : zText("Smart Money Zone", yMid, ySmz, lvMid, lvSmz)
+            first = math.max(ho, lo)
+            left  = fullWidth ? chart.left_visible_bar_time : time[first]
+            right = fullWidth ? chart.right_visible_bar_time : time
+            ext   = fullWidth ? extend.both : extend.right
+            array.push(gBoxes, box.new(left, yIbz, right, yMid, xloc = xloc.bar_time, border_color = color.new(cI, 30),
+                 bgcolor = cI, extend = ext, text = tI, text_size = size.normal,
+                 text_color = broken ? color.new(color.gray, 30) : color.new(color.white, 5),
+                 text_halign = text.align_center, text_valign = text.align_center))
+            array.push(gBoxes, box.new(left, yMid, right, ySmz, xloc = xloc.bar_time, border_color = color.new(cS, 30),
+                 bgcolor = cS, extend = ext, text = tS, text_size = size.normal, text_color = color.new(color.white, 5),
+                 text_halign = text.align_center, text_valign = text.align_center))
+            if showFib and not broken
+                for r in array.from(0.0, 0.382, 0.5, 1.0)
+                    y = hi - r * rng
+                    array.push(gLines, line.new(time[first], y, time, y, xloc = xloc.bar_time, extend = extend.right,
+                         color = colFib, style = r == 0.5 ? line.style_dashed : line.style_dotted, width = 1))
+                    array.push(gLabels, label.new(bar_index + 2, y, pct(r) + "  " + px(y), style = label.style_none,
+                         textcolor = colFib, size = size.small, textalign = text.align_left))
+            if showAnch
+                array.push(gLines, line.new(time[lo], lw, time[ho], hi, xloc = xloc.bar_time,
+                     color = color.new(#2962ff, 30), style = line.style_dashed))
+                array.push(gLabels, label.new(time[ho], hi, "1 · Hoch " + px(hi), xloc = xloc.bar_time,
+                     style = label.style_label_down, color = color.new(#2962ff, 20), textcolor = color.white, size = size.small))
+                array.push(gLabels, label.new(time[lo], lw, "2 · Start " + px(lw), xloc = xloc.bar_time,
+                     style = label.style_label_up, color = color.new(#2962ff, 20), textcolor = color.white, size = size.small))
+            if not broken
+                zTop := yIbz
+                zMid := yMid
+                zBot := ySmz
 
 // ── Alarme ──────────────────────────────────────────────────────────────────
 enterIbz = not na(zTop) and low <= zTop and low[1] > zTop
 enterSmz = not na(zMid) and low <= zMid and low[1] > zMid
-broken   = not na(zFloor) and close < zFloor and close[1] >= zFloor
+failed   = not na(zBot) and close < zBot and close[1] >= zBot
 alertcondition(enterIbz, "Kurs erreicht Institutional Buy Zone", "{{ticker}}: Kurs läuft in die Institutional Buy Zone ({{close}})")
-alertcondition(enterSmz, "Kurs erreicht Smart Money Zone", "{{ticker}}: Kurs läuft in die Smart Money Zone ({{close}})")
-alertcondition(broken, "Schluss unter der Smart Money Zone", "{{ticker}}: Schlusskurs unter der Smart Money Zone – Setup gescheitert ({{close}})")
+alertcondition(enterSmz, "Kurs erreicht Smart Money Zone", "{{ticker}}: Kurs läuft in die Smart Money Zone ({{close}}) – Stop unter der Zone")
+alertcondition(failed, "Schluss unter der Smart Money Zone", "{{ticker}}: Schluss unter der Smart Money Zone ({{close}}) – Setup gescheitert")
