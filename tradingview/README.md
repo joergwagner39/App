@@ -48,7 +48,7 @@ Pine-Script-Indikator (`smart_money_zones.pine`). Er sucht automatisch das **sig
 | Schritt | Regel |
 |---|---|
 | **Major-Hoch** | höchstes Hoch im Fenster. Automatisch: Tag 500 Kerzen (≈ 2 Jahre), Woche 156 (3 Jahre), Monat 120 (10 Jahre), Intraday 400 |
-| **Start** | tiefstes Tief vor diesem Hoch = Beginn der Rally |
+| **Start** | Beginn der letzten großen Welle zum Hoch: tiefstes Tief nach dem letzten großen Rücksetzer (automatisch Tag 15 %, Woche 25 %, Monat 35 %; einstellbar) |
 | **Institutional Buy Zone** (türkis) | 61,8 % bis 78,6 % Rücksetzer vom Hoch |
 | **Smart Money Zone** (amber) | 78,6 % bis 88,6 % Rücksetzer – Stop knapp darunter |
 | Fib-Linien | 0 %, 38,2 %, 50 % (gestrichelt) und 100 % |

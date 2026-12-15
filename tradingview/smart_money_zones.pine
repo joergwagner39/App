@@ -7,7 +7,8 @@
 // zum Start der Bewegung gezogen:
 //   1. Major-Hoch  = höchstes Hoch im Fenster (automatisch: Tag ≈ 2 Jahre,
 //                    Woche 3 Jahre, Monat 10 Jahre).
-//   2. Start       = tiefstes Tief vor diesem Hoch (Beginn der Rally).
+//   2. Start       = Beginn der letzten großen Welle zum Hoch: tiefstes Tief
+//                    nach dem letzten großen Rücksetzer (Tag 15 %, Woche 25 %).
 //   3. Institutional Buy Zone = 61,8 % bis 78,6 % Rücksetzer
 //      Smart Money Zone       = 78,6 % bis 88,6 % Rücksetzer
 //      Schlusskurs unter der Smart Money Zone = Setup gescheitert.
@@ -26,6 +27,8 @@ lookIn  = input.int(0, "Fenster für das Major-Hoch (Kerzen, 0 = automatisch)", 
      tooltip = "Im Fenster wird das höchste Hoch gesucht. Automatisch: Tageschart 500 Kerzen (≈ 2 Jahre), Wochenchart 156 (3 Jahre), Monatschart 120 (10 Jahre), Intraday 400. Größer = noch größeres Bild.")
 legs    = input.int(1, "Anzahl Setups", minval = 1, maxval = 3, group = grpA,
      tooltip = "1 = nur das Major-Hoch. 2 oder 3 = zusätzlich das nächste Hoch nach dem Rücksetzer, wieder runtergezogen bis zum Tief des Rücksetzers.")
+devIn   = input.float(0, "Start: Mindest-Rücksetzer davor (%, 0 = automatisch)", minval = 0, maxval = 80, step = 1, group = grpA,
+     tooltip = "Der Start ist das Tief, vor dem es zuletzt einen Rücksetzer von mindestens so viel Prozent gab – also der Beginn der letzten großen Welle zum Hoch. Automatisch: Tag 15 %, Woche 25 %, Monat 35 %, Intraday 5 %. Kleiner = Start näher am Hoch, größer = weiter zurück.")
 minLeg  = input.float(30, "Folgesetups: Mindestgröße (% der Hauptbewegung)", minval = 5, maxval = 100, step = 5, group = grpA,
      tooltip = "Kleinere Bewegungen bekommen keine eigenen Zonen.")
 
@@ -81,6 +84,23 @@ minClose(int a, int b) =>
         v := math.min(v, close[i])
     v
 
+// Start der Welle zum Hoch (Offset h): rückwärts das tiefste Tief suchen, bis
+// davor ein Hoch liegt, das mindestens dev % darüber war (= letzter großer
+// Rücksetzer) oder ein höheres Hoch kommt.
+legStart(int h, float dev, int maxBack) =>
+    s    = h
+    lowV = low[h]
+    top  = high[h]
+    lim  = math.min(h + maxBack, bar_index, 4999)
+    if lim > h
+        for i = h + 1 to lim
+            if high[i] > top or high[i] >= lowV * (1 + dev / 100)
+                break
+            if low[i] < lowV
+                lowV := low[i]
+                s := i
+    s
+
 px(float v) => str.tostring(v, format.mintick)
 pct(float r) => str.tostring(r * 100, "#.#") + " %"
 
@@ -115,9 +135,10 @@ if barstate.islast
 
     autoLen = timeframe.ismonthly ? 120 : timeframe.isweekly ? 156 : timeframe.isdaily ? 500 : 400
     win = math.min(lookIn > 0 ? lookIn : autoLen, bar_index, 2500)
+    dev = devIn > 0 ? devIn : timeframe.ismonthly ? 35.0 : timeframe.isweekly ? 25.0 : timeframe.isdaily ? 15.0 : 5.0
     if win > 10
         hOff = hiOff(0, win - 1)
-        lOff = loOff(hOff, math.min(hOff + win, bar_index, 4999))
+        lOff = legStart(hOff, dev, 2500)
         mainRange = 0.0
         k = 1
         while k <= legs and lOff > hOff
@@ -131,7 +152,10 @@ if barstate.islast
             yIbz = hi - lvIbz * rng
             yMid = hi - lvMid * rng
             ySmz = hi - lvSmz * rng
-            broken = hOff > 0 and minClose(0, hOff - 1) < ySmz
+            // Pine v5 wertet bei "and" beide Seiten aus – darum getrennt prüfen
+            broken = false
+            if hOff > 0
+                broken := minClose(0, hOff - 1) < ySmz
             if not broken or keepBroken
                 cI = broken ? colDead : colIbz
                 cS = broken ? colDead : colSmz
