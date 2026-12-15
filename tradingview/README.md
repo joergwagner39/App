@@ -32,9 +32,9 @@ Gedacht für den **Monats- und Wochenchart** („Long-Term Buy Zone“). Auf LMN
 
 ---
 
-# Smart Money & Institutional Buy Zones
+# Smart Money Zones – großes Bild
 
-Pine-Script-Indikator (`smart_money_zones.pine`), der die Basis starker Bewegungen als Kauf- und Verkaufszonen einzeichnet.
+Pine-Script-Indikator (`smart_money_zones.pine`). Er sucht automatisch das **signifikante Hoch** und zieht von dort **wie ein Fibonacci nach unten** zum Start der Bewegung.
 
 ## Installieren
 
@@ -43,39 +43,19 @@ Pine-Script-Indikator (`smart_money_zones.pine`), der die Basis starker Bewegung
 3. **Speichern**, dann **Zum Chart hinzufügen**.
 4. Am besten im **Tages- oder Wochenchart** nutzen.
 
-## Stil (Einstellung „Darstellung → Stil“)
-
-| Stil | Was erscheint |
-|---|---|
-| **DiCarlo-Zonen** (Standard) | breite türkise *Institutional Buy Zone* über die ganze Bodenbildung, darunter die schmale amberfarbene *Smart Money Zone*, über die ganze Chartbreite, mit Preisschildern rechts. Gezeigt wird die jüngste gültige Kaufzone. |
-| Fibonacci-Linien | Golden Pocket, Hot Zone und Point of Control als Linien (siehe unten) |
-| Beides | beides übereinander |
-
-Tipp für die gleiche Optik: Wochenchart, schwarzer Hintergrund, grüne/rote Kerzen. Mehr Zonen, Verkaufszonen und die CHoS-Linie lassen sich in den Einstellungen wieder einschalten.
-
-### Fibonacci-Linien
-
-| Element | Regel |
-|---|---|
-| Großer Swing | höchstes Hoch der letzten *n* Kerzen (Standard 250) und das tiefste Tief davor |
-| **Institutional Buying** (grün) | Golden Pocket: 61,8 % bis 78,6 % Rücksetzer des Swings |
-| **Smart Money Zone** (orange) | „Hot Zone“: 78,6 % bis 82,6 % |
-| **POC** (gelb, gestrichelt) | Point of Control: Preisstufe mit dem meisten Volumen im Fenster |
-
-Die Linien werden nur gezeichnet, wenn das Tief vor dem Hoch liegt (Aufwärts-Swing). Farben, Linienstärke und Fenster sind einstellbar.
-
-## DiCarlo-Zonen: so funktionieren sie
+## So funktioniert es
 
 | Schritt | Regel |
 |---|---|
-| Swings | Pivot-Hochs/-Tiefs mit *Swing-Länge* Kerzen links und rechts |
-| Strukturbruch (CHoS) | Schlusskurs über dem letzten Swing-Hoch |
-| Starke Bewegung | vom tiefsten Punkt seit dem Swing-Hoch mindestens *X × ATR* (Standard 2×) |
-| Bodenbildung | alle Kerzen rund um das Tief, die innerhalb von 1 × ATR über dem Tief schließen |
-| **Institutional Buy Zone** (türkis) | oberster bis unterster Kerzenkörper der Bodenbildung |
-| **Smart Money Zone** (amber) | unterster Körper bis zum tiefsten Docht (mind. 0,3 × ATR) – Stop knapp darunter |
-| Ungültig | Schlusskurs unter der Smart Money Zone → Zone wird entfernt (oder grau) |
-| Verkaufszonen | spiegelbildlich nach Bruch eines Swing-Tiefs |
+| **Major-Hoch** | höchstes Hoch im Fenster. Automatisch: Tag 500 Kerzen (≈ 2 Jahre), Woche 156 (3 Jahre), Monat 120 (10 Jahre), Intraday 400 |
+| **Start** | tiefstes Tief vor diesem Hoch = Beginn der Rally |
+| **Institutional Buy Zone** (türkis) | 61,8 % bis 78,6 % Rücksetzer vom Hoch |
+| **Smart Money Zone** (amber) | 78,6 % bis 88,6 % Rücksetzer – Stop knapp darunter |
+| Fib-Linien | 0 %, 38,2 %, 50 % (gestrichelt) und 100 % |
+| Gescheitert | Schlusskurs unter der Smart Money Zone → Zone wird grau |
+| Folgesetups (optional, „Anzahl Setups“ 2–3) | nach dem Rücksetzer das nächste Hoch, wieder runtergezogen bis zum Tief des Rücksetzers; nur wenn die Bewegung mindestens 30 % der Hauptbewegung groß ist |
+
+Alle Grenzen (61,8 / 78,6 / 88,6 %), das Fenster und die Farben sind einstellbar. Ist das Fenster zu klein und nimmt er ein Zwischenhoch, das Fenster vergrößern. Für ein bestimmtes Hoch von Hand gibt es das **Smart Money Zone Tool** (oben).
 
 Zusätzlich:
 
@@ -84,14 +64,12 @@ Zusätzlich:
 
 ## Alarme
 
-In TradingView **Alarm erstellen**, dann als Bedingung den Indikator „SMZ“ wählen. Es gibt fünf Alarme:
+In TradingView **Alarm erstellen**, dann als Bedingung den Indikator „SMZ“ wählen. Die Alarme gelten für das jüngste gültige Setup:
 
-- Kurs erreicht Institutional Buying (61,8 %)
-- Kurs erreicht Smart Money Zone (78,6 %)
-- Kurs erreicht die Institutional Buy Zone (Box)
-- Kurs erreicht die Smart Money Zone (Box)
-- Kurs erreicht eine Verkaufszone
+- Kurs erreicht Institutional Buy Zone
+- Kurs erreicht Smart Money Zone
+- Schluss unter der Smart Money Zone (Setup gescheitert)
 
 ## Hinweis
 
-Dies ist eine eigene Umsetzung des öffentlich beschriebenen Smart-Money-Zonen-Prinzips. Es ist **nicht** der Original-Indikator von Peter DiCarlo; dessen genaue Regeln und Optik stehen nur in seinen Kursen. Die Optik der DiCarlo-Zonen ist einem seiner veröffentlichten Charts ($SNDK, Wochenchart) nachempfunden. Die jüngste Zone erscheint erst, wenn der Strukturbruch bestätigt ist, also nach Beginn der Bewegung. Ältere Zonen ändern sich nicht mehr. Keine Anlageberatung.
+Dies ist eine eigene Umsetzung des öffentlich beschriebenen Smart-Money-Zonen-Prinzips. Es ist **nicht** der Original-Indikator von Peter DiCarlo; dessen genaue Regeln stehen nur in seinen Kursen. Die Zonen gehen bis zum aktuellen Hoch mit: Macht der Kurs ein neues Hoch, rutschen die Zonen nach oben. Keine Anlageberatung.
