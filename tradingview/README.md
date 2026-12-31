@@ -56,7 +56,7 @@ Nach Peter DiCarlos Lektion „Drawing Smart Money Zones On Any Chart“ (AFRM W
 | **Smart Money Zone** (violett) | 0,786 bis 0,826 – Stop knapp darunter |
 | Zonenbeginn | sobald der Kurs nach dem Swing Low über 0,618 schließt, dann nach rechts |
 | **Frühere Setups** | die Swings davor bleiben als blasse Zonen stehen, bis das nächste Setup beginnt (Standard 2) |
-| Gescheitert | Schlusskurs unter der Smart Money Zone → aktuelle Zone verschwindet (grau anzeigen einstellbar) |
+| Gescheitert | Schlusskurs unter der Smart Money Zone → das Setup wird grau bis zum Bruch gezeigt, und die nächste noch intakte Zone eines früheren Swings darunter wird wieder kräftig bis zum rechten Rand gezeichnet (mit Alarmen). Beispiel STRL: 1005 → 282 gescheitert, gültig ist die Zone aus 419 → 96 (IBZ 165–220, SMZ 152–165) |
 
 Nachgerechnet mit echten AFRM-Wochendaten: Swing 52,48 / 15,97 → IBZ 23,79–29,92 (DiCarlo: 23,75–29,82); Swing 100 / 32,32 → IBZ 46,80–58,17; Swing 82,53 / 22,25 → IBZ 35,15–45,28, SMZ 32,74–35,15.
 

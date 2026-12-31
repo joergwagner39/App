@@ -15,7 +15,9 @@
 //      und läuft nach rechts weiter.
 //   4. Frühere Setups (Swing High / Swing Low davor) bleiben als Zonen stehen,
 //      bis das nächste Setup beginnt.
-//   Schlusskurs unter der Smart Money Zone = Setup gescheitert.
+//   Schlusskurs unter der Smart Money Zone = Setup gescheitert. Dann gilt die
+//   nächste noch intakte Zone eines früheren Swings darunter: Sie wird wieder
+//   kräftig bis zum rechten Rand gezeichnet, das gescheiterte Setup grau.
 //
 // Eigene Umsetzung des öffentlich beschriebenen Konzepts, nicht der
 // Original-Indikator von Peter DiCarlo. Keine Anlageberatung.
@@ -32,7 +34,7 @@ sigIn  = input.int(0, "Swing High: höchstes Hoch der letzten … Kerzen (0 = au
 lookIn = input.int(0, "Suchfenster je Welle (Kerzen, 0 = automatisch)", minval = 0, maxval = 2500, group = grpA,
      tooltip = "So weit wird je Welle zurückgesucht. Automatisch: Tag 500, Woche 156, Monat 120, Intraday 400.")
 histN  = input.int(2, "Frühere Setups zeigen", minval = 0, maxval = 5, group = grpA,
-     tooltip = "Zonen der Swings davor. Sie enden dort, wo das nächste Setup beginnt.")
+     tooltip = "Zonen der Swings davor (blass). Sie enden dort, wo das nächste Setup beginnt oder der Kurs darunter schloss. Die nächste intakte Zone unter einem gescheiterten Setup wird immer gezeigt.")
 
 grpZ = "Zonen (Fib vom Swing Low zum Swing High)"
 lvIbz  = input.float(0.618, "Institutional Buy Zone ab", minval = 0.1, maxval = 1.0, step = 0.001, group = grpZ)
@@ -44,7 +46,7 @@ showFib    = input.bool(true, "Fib-Linien 0 / 0,618 / 0,786 / 0,826 / 1 zeigen",
 showAnchor = input.bool(true, "Swing High und Swing Low beschriften", group = grpZ)
 showText   = input.bool(true, "Zonen beschriften (Text in der Zone)", group = grpZ)
 showPx     = input.bool(true, "Preise in der Beschriftung", group = grpZ)
-keepBroken = input.bool(false, "Gescheitertes aktuelles Setup grau zeigen", group = grpZ)
+keepBroken = input.bool(true, "Gescheitertes jüngstes Setup grau zeigen (bis zum Bruch)", group = grpZ)
 
 grpC = "Farben"
 colIbz  = input.color(color.new(#2962ff, 65), "Institutional Buy Zone", group = grpC)
@@ -126,11 +128,15 @@ crossUp(int l, float lvl) =>
                 break
     o
 
-minClose(int a, int b) =>
-    v = close[a]
-    for i = a to b
-        v := math.min(v, close[i])
-    v
+// Erste Kerze nach dem Swing High (Offset h), die unter lvl schließt; -1 = nie
+breakOff(int h, float lvl) =>
+    o = -1
+    if h > 0
+        for i = h - 1 to 0
+            if close[i] < lvl
+                o := i
+                break
+    o
 
 px(float v) => str.tostring(v, format.mintick)
 
@@ -150,12 +156,35 @@ zoneBoxes(int x1, int x2, string ext, float yI, float yM, float yS, color cI, co
          bgcolor = cS, extend = ext, text = tS, text_size = size.small, text_color = tc,
          text_halign = text.align_center, text_valign = text.align_center))
 
+txtCol = color.new(color.white, 5)
+
+// Gültige Zone kräftig bis zum rechten Rand, mit Fib-Linien und Swing-Beschriftung
+drawActive(int hO, int lO, int sO, float hi, float lo, string tag) =>
+    rng  = hi - lo
+    yIbz = hi - lvIbz * rng
+    yMid = hi - lvMid * rng
+    ySmz = hi - lvSmz * rng
+    x1 = fullWidth ? chart.left_visible_bar_time : time[sO]
+    ext = fullWidth ? extend.both : extend.right
+    zoneBoxes(x1, chart.right_visible_bar_time, ext, yIbz, yMid, ySmz, colIbz, colSmz,
+         zText("Institutional Buy Zone", yIbz, yMid), zText("Smart Money Zone", yMid, ySmz), txtCol)
+    if showFib
+        for r in array.from(0.0, lvIbz, lvMid, lvSmz, 1.0)
+            y = hi - r * rng
+            array.push(gLines, line.new(time[lO], y, time, y, xloc = xloc.bar_time, extend = extend.right,
+                 color = colFib, width = 1))
+            array.push(gLabels, label.new(time[lO], y, str.tostring(r, "#.###"), xloc = xloc.bar_time,
+                 style = label.style_label_right, color = color(na), textcolor = colFib, size = size.small))
+    if showAnchor
+        array.push(gLabels, label.new(time[hO], hi, "Swing High " + tag + px(hi), xloc = xloc.bar_time,
+             style = label.style_label_down, color = color(na), textcolor = color.white, size = size.small))
+        array.push(gLabels, label.new(time[lO], lo, "Swing Low " + tag + px(lo), xloc = xloc.bar_time,
+             style = label.style_label_up, color = color(na), textcolor = color.white, size = size.small))
+
 // Zone des aktuellen Setups (für Alarme)
 var float aTop = na
 var float aMid = na
 var float aBot = na
-
-txtCol = color.new(color.white, 5)
 
 if barstate.islast
     for b in gBoxes
@@ -193,39 +222,29 @@ if barstate.islast
             yMid = hi - lvMid * rng
             ySmz = hi - lvSmz * rng
             sOff = crossUp(lOff, yIbz)
-            // Pine v5 wertet bei "and" beide Seiten aus – darum getrennt prüfen
-            broken = false
-            if hOff > 0
-                broken := minClose(0, hOff - 1) < ySmz
-            if not broken or keepBroken
-                x1 = fullWidth ? chart.left_visible_bar_time : time[sOff]
-                x2 = chart.right_visible_bar_time
-                ext = fullWidth ? extend.both : extend.right
-                tI = broken ? (showText ? "gescheitert" : "") : zText("Institutional Buy Zone", yIbz, yMid)
-                tS = broken ? "" : zText("Smart Money Zone", yMid, ySmz)
-                zoneBoxes(x1, x2, ext, yIbz, yMid, ySmz, broken ? colDead : colIbz, broken ? colDead : colSmz, tI, tS, txtCol)
-                if showFib and not broken
-                    for r in array.from(0.0, lvIbz, lvMid, lvSmz, 1.0)
-                        y = hi - r * rng
-                        array.push(gLines, line.new(time[lOff], y, time, y, xloc = xloc.bar_time, extend = extend.right,
-                             color = colFib, width = 1))
-                        array.push(gLabels, label.new(time[lOff], y, str.tostring(r, "#.###"), xloc = xloc.bar_time,
-                             style = label.style_label_right, color = color(na), textcolor = colFib, size = size.small))
-                if showAnchor
-                    array.push(gLabels, label.new(time[hOff], hi, "Swing High " + px(hi), xloc = xloc.bar_time,
-                         style = label.style_label_down, color = color(na), textcolor = color.white, size = size.small))
-                    array.push(gLabels, label.new(time[lOff], lo, "Swing Low " + px(lo), xloc = xloc.bar_time,
-                         style = label.style_label_up, color = color(na), textcolor = color.white, size = size.small))
+            bOff = breakOff(hOff, ySmz)
+            broken = bOff >= 0
             if not broken
+                drawActive(hOff, lOff, sOff, hi, lo, "")
                 aTop := yIbz
                 aMid := yMid
                 aBot := ySmz
+            else if keepBroken
+                // gescheitert: grau vom Start bis zum Schluss unter 0,826
+                zoneBoxes(time[sOff], time[bOff], extend.none, yIbz, yMid, ySmz, colDead, colDead,
+                     showText ? "gescheitert" : "", "", color.new(color.white, 40))
+                if showAnchor
+                    array.push(gLabels, label.new(time[hOff], hi, "Swing High " + px(hi) + " (gescheitert)", xloc = xloc.bar_time,
+                         style = label.style_label_down, color = color(na), textcolor = color.new(color.white, 40), size = size.small))
 
             // ── frühere Setups: Swing High vor dem Swing Low, usw. ──
+            // Ist das jüngste gescheitert, wird das erste noch intakte frühere
+            // Setup zur gültigen Zone (kräftig bis rechts, Alarme).
+            needActive = broken
             rightT = time[sOff]
             hL = lOff
             j = 0
-            while j < histN
+            while j < 6 and (j < histN or needActive)
                 pH = -1
                 pL = -1
                 found = false
@@ -241,14 +260,25 @@ if barstate.islast
                 if not found or pL <= pH
                     break
                 pHi = high[pH]
-                pR  = pHi - low[pL]
+                pLo = low[pL]
+                pR  = pHi - pLo
                 pI  = pHi - lvIbz * pR
                 pM  = pHi - lvMid * pR
                 pS  = pHi - lvSmz * pR
-                pT  = time[crossUp(pL, pI)]
-                if pT < rightT
-                    zoneBoxes(pT, rightT, extend.none, pI, pM, pS, color.new(colIbz, 75), color.new(colSmz, 70),
-                         showText ? "Institutional Buy Zone" : "", showText ? "Smart Money Zone" : "", color.new(color.white, 40))
+                pSo = crossUp(pL, pI)
+                pT  = time[pSo]
+                pB  = breakOff(pH, pS)
+                if needActive and pB < 0
+                    drawActive(pH, pL, pSo, pHi, pLo, "(früher) ")
+                    aTop := pI
+                    aMid := pM
+                    aBot := pS
+                    needActive := false
+                else if j < histN
+                    x2 = pB >= 0 ? math.min(rightT, time[pB]) : rightT
+                    if pT < x2
+                        zoneBoxes(pT, x2, extend.none, pI, pM, pS, color.new(colIbz, 75), color.new(colSmz, 70),
+                             showText ? "Institutional Buy Zone" : "", showText ? "Smart Money Zone" : "", color.new(color.white, 40))
                 rightT := pT
                 j += 1
 
