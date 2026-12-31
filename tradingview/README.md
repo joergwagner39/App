@@ -77,3 +77,15 @@ In TradingView **Alarm erstellen**, dann als Bedingung den Indikator „SMZ“ w
 ## Hinweis
 
 Dies ist eine eigene Umsetzung des öffentlich beschriebenen Smart-Money-Zonen-Prinzips. Es ist **nicht** der Original-Indikator von Peter DiCarlo; dessen genaue Regeln stehen nur in seinen Kursen. Die Zonen gehen bis zum aktuellen Hoch mit: Macht der Kurs ein neues Hoch, rutschen die Zonen nach oben. Keine Anlageberatung.
+
+## BX-Trender (`bx_trender.pine`)
+
+Eigene Umsetzung des öffentlich beschriebenen B-Xtrender (IFTA Journal, Bharat Jhunjhunwala), den Peter DiCarlo auf Woche und Monat nutzt. Unteres Fenster:
+
+| Teil | Berechnung | Bedeutung |
+|---|---|---|
+| Histogramm | RSI(15) von EMA(5) − EMA(20), minus 50 | über 0 Kaufdruck (grün), unter 0 Verkaufsdruck (rot); hell/dunkel = nimmt zu / lässt nach |
+| Signallinie | T3-Glättung (Länge 5, Faktor 0,7) des Histogramms | grün steigend, rot fallend; Punkt = Wendepunkt |
+| Langfristig (optional) | RSI(15) von EMA(20), minus 50 | großer Trend als blasse Balken |
+
+Alarme: Kaufdruck beginnt / Verkaufsdruck beginnt / Signallinie dreht.

@@ -1,0 +1,93 @@
+//@version=5
+// -----------------------------------------------------------------------------
+// BX-Trender - Kaufdruck / Verkaufsdruck
+//
+// Eigene Umsetzung des öffentlich beschriebenen B-Xtrender (Trendfolge-
+// Indikator aus dem IFTA Journal, Bharat Jhunjhunwala), wie ihn Peter DiCarlo
+// auf großen Zeiteinheiten (Woche / Monat) nutzt:
+//
+//   Kurzfristig (Histogramm) = RSI(15) der Differenz EMA(5) - EMA(20), minus 50
+//   Langfristig              = RSI(15) der EMA(20), minus 50
+//   Signallinie              = T3-Glättung (Tillson) des kurzfristigen Werts
+//
+//   Über 0 = Kaufdruck (grün), unter 0 = Verkaufsdruck (rot).
+//     hellgrün   = Kaufdruck nimmt zu        dunkelgrün = Kaufdruck lässt nach
+//     kräftig rot = Verkaufsdruck nimmt zu    hellrot    = Verkaufsdruck lässt nach
+//   Punkt auf der Signallinie = Wendepunkt (Momentum dreht).
+//
+// Nicht der Original-Indikator von DiCarlo / TrendSpider. Keine Anlageberatung.
+// -----------------------------------------------------------------------------
+indicator("BX-Trender - Kaufdruck / Verkaufsdruck", shorttitle = "BX", overlay = false)
+
+grpS = "Kurzfristig (Histogramm)"
+s1 = input.int(5, "EMA schnell", minval = 1, group = grpS)
+s2 = input.int(20, "EMA langsam", minval = 1, group = grpS)
+s3 = input.int(15, "RSI-Länge", minval = 1, group = grpS)
+
+grpL = "Langfristig"
+showLong = input.bool(false, "Langfristigen Trend als Hintergrund-Balken zeigen", group = grpL)
+l1 = input.int(20, "EMA", minval = 1, group = grpL)
+l2 = input.int(15, "RSI-Länge", minval = 1, group = grpL)
+
+grpT = "Signallinie (T3)"
+showT3   = input.bool(true, "Signallinie zeigen", group = grpT)
+t3Len    = input.int(5, "T3-Länge", minval = 1, group = grpT)
+t3B      = input.float(0.7, "T3-Faktor", minval = 0.0, maxval = 1.0, step = 0.05, group = grpT)
+showDots = input.bool(true, "Wendepunkte als Punkte", group = grpT)
+
+grpX = "Sonstiges"
+tfIn      = input.timeframe("", "Zeiteinheit (leer = wie Chart, z. B. W oder M)", group = grpX,
+     tooltip = "DiCarlo schaut vor allem auf Woche und Monat. Hier kannst du die Zeiteinheit fest einstellen, unabhängig vom Chart.")
+colorBars = input.bool(false, "Kerzen im Chart einfärben", group = grpX)
+
+grpC = "Farben"
+cUpStrong = input.color(#00e676, "Kaufdruck nimmt zu", group = grpC)
+cUpWeak   = input.color(#1b5e20, "Kaufdruck lässt nach", group = grpC)
+cDnStrong = input.color(#d50000, "Verkaufsdruck nimmt zu", group = grpC)
+cDnWeak   = input.color(#ff8a80, "Verkaufsdruck lässt nach", group = grpC)
+
+// Tillson T3: sechsfache EMA mit Faktor b
+t3(float src, int len, float b) =>
+    e1 = ta.ema(src, len)
+    e2 = ta.ema(e1, len)
+    e3 = ta.ema(e2, len)
+    e4 = ta.ema(e3, len)
+    e5 = ta.ema(e4, len)
+    e6 = ta.ema(e5, len)
+    c1 = -b * b * b
+    c2 = 3 * b * b + 3 * b * b * b
+    c3 = -6 * b * b - 3 * b - 3 * b * b * b
+    c4 = 1 + 3 * b + b * b * b + 3 * b * b
+    c1 * e6 + c2 * e5 + c3 * e4 + c4 * e3
+
+calc() =>
+    st  = ta.rsi(ta.ema(close, s1) - ta.ema(close, s2), s3) - 50
+    lt  = ta.rsi(ta.ema(close, l1), l2) - 50
+    sg  = t3(st, t3Len, t3B)
+    up  = sg > sg[1] and sg[1] < sg[2]
+    dn  = sg < sg[1] and sg[1] > sg[2]
+    [st, st > st[1], lt, lt > lt[1], sg, sg > sg[1], up, dn]
+
+[st, stUp, lt, ltUp, sig, sigUp, turnUp, turnDn] = request.security(syminfo.tickerid, tfIn, calc(), lookahead = barmerge.lookahead_off)
+
+stCol = st > 0 ? (stUp ? cUpStrong : cUpWeak) : (stUp ? cDnWeak : cDnStrong)
+ltCol = lt > 0 ? (ltUp ? cUpStrong : cUpWeak) : (ltUp ? cDnWeak : cDnStrong)
+
+hline(0, "Nulllinie", color = color.new(color.gray, 40), linestyle = hline.style_solid)
+plot(showLong ? lt : na, "Langfristig", color = color.new(ltCol, 75), style = plot.style_columns)
+plot(st, "Kurzfristig", color = stCol, style = plot.style_columns)
+plot(showT3 ? sig : na, "Signallinie", color = sigUp ? cUpStrong : cDnStrong, linewidth = 2)
+
+// Punkte nur beim ersten Auftreten (wichtig bei höherer Zeiteinheit)
+dotUp = turnUp and not turnUp[1]
+dotDn = turnDn and not turnDn[1]
+plot(showT3 and showDots and dotUp ? sig : na, "Wende nach oben", color = cUpStrong, style = plot.style_circles, linewidth = 4)
+plot(showT3 and showDots and dotDn ? sig : na, "Wende nach unten", color = cDnStrong, style = plot.style_circles, linewidth = 4)
+
+barcolor(colorBars ? stCol : na)
+
+// -- Alarme ------------------------------------------------------------------
+alertcondition(ta.crossover(st, 0), "BX: Kaufdruck beginnt", "{{ticker}}: BX über 0 - Kaufdruck ({{close}})")
+alertcondition(ta.crossunder(st, 0), "BX: Verkaufsdruck beginnt", "{{ticker}}: BX unter 0 - Verkaufsdruck ({{close}})")
+alertcondition(dotUp, "BX: Signallinie dreht nach oben", "{{ticker}}: BX-Signallinie dreht nach oben ({{close}})")
+alertcondition(dotDn, "BX: Signallinie dreht nach unten", "{{ticker}}: BX-Signallinie dreht nach unten ({{close}})")
