@@ -22,7 +22,7 @@
 // Eigene Umsetzung des öffentlich beschriebenen Konzepts, nicht der
 // Original-Indikator von Peter DiCarlo. Keine Anlageberatung.
 // ─────────────────────────────────────────────────────────────────────────────
-indicator("Smart Money Zones – großes Bild", shorttitle = "SMZ", overlay = true,
+indicator("Smart Money Zones - großes Bild", shorttitle = "SMZ", overlay = true,
      max_boxes_count = 100, max_lines_count = 100, max_labels_count = 100, max_bars_back = 5000)
 
 // ── Eingaben ────────────────────────────────────────────────────────────────
