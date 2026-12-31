@@ -1,8 +1,8 @@
 //@version=5
-// ─────────────────────────────────────────────────────────────────────────────
-// Smart Money Zones – großes Bild
+// -----------------------------------------------------------------------------
+// Smart Money Zones - großes Bild
 //
-// Nach Peter DiCarlos Lektion „Drawing Smart Money Zones On Any Chart“:
+// Nach Peter DiCarlos Lektion "Drawing Smart Money Zones On Any Chart":
 //   1. Swing High = jüngstes bedeutendes Hoch: höchstes Hoch der letzten
 //                   6 Monate davor, mit Rücksetzern von mindestens 30 %
 //                   rundherum (kleinere Wellen zählen nicht).
@@ -21,16 +21,16 @@
 //
 // Eigene Umsetzung des öffentlich beschriebenen Konzepts, nicht der
 // Original-Indikator von Peter DiCarlo. Keine Anlageberatung.
-// ─────────────────────────────────────────────────────────────────────────────
+// -----------------------------------------------------------------------------
 indicator("Smart Money Zones - großes Bild", shorttitle = "SMZ", overlay = true,
      max_boxes_count = 100, max_lines_count = 100, max_labels_count = 100, max_bars_back = 5000)
 
-// ── Eingaben ────────────────────────────────────────────────────────────────
+// -- Eingaben ----------------------------------------------------------------
 grpA = "Swing High / Swing Low"
 devIn  = input.float(30, "Swing: Rücksetzer mindestens (%)", minval = 0, maxval = 90, step = 1, group = grpA,
      tooltip = "Eine Welle endet erst bei einem Rücksetzer von mindestens so viel Prozent. Kleiner = mehr und kleinere Swings, größer = nur die ganz großen. 0 = höchstes Hoch und tiefstes Tief im Fenster.")
-sigIn  = input.int(0, "Swing High: höchstes Hoch der letzten … Kerzen (0 = automatisch)", minval = 0, maxval = 1000, group = grpA,
-     tooltip = "Ein Swing High zählt nur, wenn davor so lange kein höheres Hoch lag. Automatisch ≈ 6 Monate: Tag 125, Woche 26, Monat 6, Intraday 100.")
+sigIn  = input.int(0, "Swing High: höchstes Hoch der letzten ... Kerzen (0 = automatisch)", minval = 0, maxval = 1000, group = grpA,
+     tooltip = "Ein Swing High zählt nur, wenn davor so lange kein höheres Hoch lag. Automatisch ca. 6 Monate: Tag 125, Woche 26, Monat 6, Intraday 100.")
 lookIn = input.int(0, "Suchfenster je Welle (Kerzen, 0 = automatisch)", minval = 0, maxval = 2500, group = grpA,
      tooltip = "So weit wird je Welle zurückgesucht. Automatisch: Tag 500, Woche 156, Monat 120, Intraday 400.")
 histN  = input.int(2, "Frühere Setups zeigen", minval = 0, maxval = 5, group = grpA,
@@ -62,7 +62,7 @@ rangeLen  = input.int(120, "Range: Kerzen zurück", minval = 20, maxval = 1000, 
 grpM = "Gleitende Durchschnitte"
 showMA = input.bool(false, "SMA 50 / 200 Tage und 200 Wochen", group = grpM)
 
-// ── Hilfsfunktionen ─────────────────────────────────────────────────────────
+// -- Hilfsfunktionen ---------------------------------------------------------
 // Jüngstes Hoch: von jetzt rückwärts das höchste Hoch, bis ein Tief mindestens
 // dev % darunter liegt
 lastHigh(float dev, int maxBack) =>
@@ -141,9 +141,9 @@ breakOff(int h, float lvl) =>
 px(float v) => str.tostring(v, format.mintick)
 
 zText(string name, float a, float b) =>
-    not showText ? "" : showPx ? name + "   " + px(math.min(a, b)) + " – " + px(math.max(a, b)) : name
+    not showText ? "" : showPx ? name + "   " + px(math.min(a, b)) + " - " + px(math.max(a, b)) : name
 
-// ── Zeichnen ────────────────────────────────────────────────────────────────
+// -- Zeichnen ----------------------------------------------------------------
 var gBoxes  = array.new<box>()
 var gLines  = array.new<line>()
 var gLabels = array.new<label>()
@@ -206,7 +206,7 @@ if barstate.islast
     sig = sigIn > 0 ? sigIn : timeframe.ismonthly ? 6 : timeframe.isweekly ? 26 : timeframe.isdaily ? 125 : 100
     maxOff = math.min(bar_index, 4999)
     if win > 10
-        // ── aktuelles Setup: jüngster bedeutender Swing ──
+        // -- aktuelles Setup: jüngster bedeutender Swing --
         hOff = lastHigh(dev, win)
         lOff = legStart(hOff, dev, win)
         n = 0
@@ -237,7 +237,7 @@ if barstate.islast
                     array.push(gLabels, label.new(time[hOff], hi, "Swing High " + px(hi) + " (gescheitert)", xloc = xloc.bar_time,
                          style = label.style_label_down, color = color(na), textcolor = color.new(color.white, 40), size = size.small))
 
-            // ── frühere Setups: Swing High vor dem Swing Low, usw. ──
+            // -- frühere Setups: Swing High vor dem Swing Low, usw. --
             // Ist das jüngste gescheitert, wird das erste noch intakte frühere
             // Setup zur gültigen Zone (kräftig bis rechts, Alarme).
             needActive = broken
@@ -282,15 +282,15 @@ if barstate.islast
                 rightT := pT
                 j += 1
 
-// ── Alarme ──────────────────────────────────────────────────────────────────
+// -- Alarme ------------------------------------------------------------------
 enterIbz = not na(aTop) and low <= aTop and low[1] > aTop
 enterSmz = not na(aMid) and low <= aMid and low[1] > aMid
 failed   = not na(aBot) and close < aBot and close[1] >= aBot
 alertcondition(enterIbz, "Kurs erreicht Institutional Buy Zone", "{{ticker}}: Kurs läuft in die Institutional Buy Zone ({{close}})")
-alertcondition(enterSmz, "Kurs erreicht Smart Money Zone", "{{ticker}}: Kurs läuft in die Smart Money Zone ({{close}}) – Stop unter der Zone")
-alertcondition(failed, "Schluss unter der Smart Money Zone", "{{ticker}}: Schluss unter der Smart Money Zone ({{close}}) – Setup gescheitert")
+alertcondition(enterSmz, "Kurs erreicht Smart Money Zone", "{{ticker}}: Kurs läuft in die Smart Money Zone ({{close}}) - Stop unter der Zone")
+alertcondition(failed, "Schluss unter der Smart Money Zone", "{{ticker}}: Schluss unter der Smart Money Zone ({{close}}) - Setup gescheitert")
 
-// ── Discount / Premium der aktuellen Range ──────────────────────────────────
+// -- Discount / Premium der aktuellen Range ----------------------------------
 rh = ta.highest(high, rangeLen)
 rl = ta.lowest(low, rangeLen)
 eq = (rh + rl) / 2
@@ -325,7 +325,7 @@ if showRange and barstate.islast
     lbl618 := label.new(right, f618, "61,8 %", style = label.style_none, textcolor = color.new(#089981, 10), size = size.tiny)
     lbl786 := label.new(right, f786, "78,6 %", style = label.style_none, textcolor = color.new(#089981, 30), size = size.tiny)
 
-// ── Gleitende Durchschnitte ─────────────────────────────────────────────────
+// -- Gleitende Durchschnitte -------------------------------------------------
 sma50   = ta.sma(close, 50)
 sma200  = ta.sma(close, 200)
 sma200w = request.security(syminfo.tickerid, "W", ta.sma(close, 200), lookahead = barmerge.lookahead_off)
