@@ -1,719 +1,808 @@
 {
- "generatedAt": "2027-01-01T02:00:51+00:00",
+ "generatedAt": "2027-01-02T02:09:46+00:00",
  "news": {
   "MSFT": [
    {
-    "id": "b11fa802-b47c-3fa6-b480-e04950df52d3",
-    "title": "Foxit Provides Notice of Coordinated Cyberattack Affecting Foxit Systems",
-    "publisher": "Business Wire",
-    "link": "https://finance.yahoo.com/technology/ai/articles/foxit-provides-notice-coordinated-cyberattack-234500187.html",
-    "time": 1798760700,
+    "id": "ad047d39-031a-38ad-9544-b8b28ba3d947",
+    "title": "Microsoft, Costco, and Micron Have Gone Decades Without a Stock Split. Here's the One I Think Goes First.",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/microsoft-costco-micron-gone-decades-014101031.html",
+    "time": 1798854061,
+    "tickers": [
+     "MSFT",
+     "COST",
+     "MU",
+     "NVDA"
+    ]
+   },
+   {
+    "id": "76325202-d12d-30e4-8a42-d6888b8fa5f4",
+    "title": "Hochul gives OpenAI, Google and Musk’s SpaceX 72 hours to report AI disasters—but most of the law’s triggers require the damage to be done first",
+    "publisher": "Fortune",
+    "link": "https://finance.yahoo.com/technology/ai/articles/hochul-gives-openai-google-musk-223700172.html",
+    "time": 1798843020,
+    "tickers": [
+     "OPAI.PVT",
+     "GOOGN",
+     "SPCX",
+     "ANT",
+     "META",
+     "MSFT"
+    ]
+   },
+   {
+    "id": "e12aa4b2-8270-33b7-a373-7f2a16820275",
+    "title": "Steve Ballmer Was 24 in 1980 When He Told His Parents He Was Leaving Stanford for a Software Company. His Father Asked What Software Was. His Microsoft Stake Is Now Worth About $150 Billion",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/steve-ballmer-24-1980-told-222300333.html",
+    "time": 1798842180,
     "tickers": [
      "MSFT"
     ]
    },
    {
-    "id": "68aeefd1-4af4-3d2c-84e6-3fc0de952515",
-    "title": "Microsoft (MSFT) Declines More Than Market: Some Information for Investors",
-    "publisher": "Zacks",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/microsoft-msft-declines-more-market-214503765.html",
-    "time": 1798753503,
-    "tickers": [
-     "MSFT",
-     "^GSPC",
-     "^DJI",
-     "^IXIC"
-    ]
-   },
-   {
-    "id": "71d875d0-7c81-3a63-a853-202a7dfeca9f",
-    "title": "Opinion: “The Next Bailout” Will Be for Altman, Huang and Nadella, per Scott Galloway. Nvidia and Microsoft Holders Should Worry",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/opinion-next-bailout-altman-huang-210714559.html",
-    "time": 1798751234,
+    "id": "c9610477-77c8-3dde-99b3-d885a5800571",
+    "title": "The Worst-Performing \"Magnificent Seven\" Stock of 2026 Could Be the List's Best in  2027",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/worst-performing-magnificent-seven-stock-191501465.html",
+    "time": 1798830901,
     "tickers": [
      "NVDA",
-     "MSFT"
-    ]
-   },
-   {
-    "id": "38653662-6887-3c91-a990-7d119a5a2d10",
-    "title": "IonQ’s Index Inclusion Is Not Why I’m Bullish on the Stock",
-    "publisher": "TipRanks",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/ionq-index-inclusion-not-why-200718128.html",
-    "time": 1798747638,
-    "tickers": [
-     "IONQ",
-     "^SP400",
+     "GOOGN",
+     "AAPL",
+     "MSFT",
      "AMZN",
-     "GOOG",
-     "MSFT",
-     "MSF",
-     "4338",
-     "QUBT",
-     "RGTI"
+     "META",
+     "TSLA"
     ]
    },
    {
-    "id": "7fd22eb0-c733-3205-ad3b-31c0ff624fc0",
-    "title": "Applied Optoelectronics Falls 4% as It Sets a Shareholder Vote to Raise Its Authorized Share Count, Extending a 31% Monthly Slide",
+    "id": "b105172e-c240-3ef1-84a8-0814f9d7fdfd",
+    "title": "How Much Risk is AI Market Concentration Posing?",
+    "publisher": "Kiplinger",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/much-risk-ai-market-concentration-180000925.html",
+    "time": 1798826400,
+    "tickers": [
+     "NVDA",
+     "^GSPC",
+     "AAPL",
+     "MSFT",
+     "AMZN"
+    ]
+   },
+   {
+    "id": "1755eb57-54bd-3008-a440-7f798356e204",
+    "title": "Everyone Is Chasing Flashy AI While Apple Collects a Toll on Two Billion Devices—I’m Still Buying",
     "publisher": "24/7 Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/applied-optoelectronics-falls-4-sets-195337696.html",
-    "time": 1798746817,
+    "link": "https://finance.yahoo.com/markets/stocks/articles/everyone-chasing-flashy-ai-while-174543812.html",
+    "time": 1798825543,
     "tickers": [
-     "AAOI",
-     "LITE",
-     "COHR",
-     "FN",
+     "AAPL",
      "MSFT",
-     "^GSPC"
-    ]
-   },
-   {
-    "id": "7f0e2784-e253-33b6-a336-f4259a4c3814",
-    "title": "Sector Update: Tech",
-    "publisher": "MT Newswires",
-    "link": "https://finance.yahoo.com/technology/articles/sector-tech-193656988.html",
-    "time": 1798745816,
-    "tickers": [
-     "MSFT",
-     "XLK",
-     "XSD"
+     "NVDA"
     ]
    }
   ],
   "AAPL": [
    {
-    "id": "d022e40d-4d58-3c93-b242-4797127ae64c",
-    "title": "Apple (AAPL) Is Carrying A Record $14.5 Billion Of Inventory",
+    "id": "652ca561-dd42-38b2-9c1d-4d4c3320de6c",
+    "title": "Corning Will “Triple Production” at Harrodsburg and Grow Its Workforce 50%, Says Its CEO",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/corning-triple-production-harrodsburg-grow-001924644.html",
+    "time": 1798849164,
+    "tickers": [
+     "GLW",
+     "AAPL"
+    ]
+   },
+   {
+    "id": "28a91a03-f890-3539-8819-3578d0beaf95",
+    "title": "Apple (AAPL) Stock Could Be 31% Overvalued After Memory Cost Warning",
     "publisher": "Simply Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/apple-aapl-carrying-record-14-001111132.html",
-    "time": 1798762271,
+    "link": "https://finance.yahoo.com/markets/stocks/articles/apple-aapl-stock-could-31-210645981.html",
+    "time": 1798837605,
     "tickers": [
      "AAPL"
     ]
    },
    {
-    "id": "59e87ee6-7fac-3971-a663-af949a69446e",
-    "title": "MercadoLibre vs. Shopify: Which Stock Is a Better Buy for 2027?",
+    "id": "c9610477-77c8-3dde-99b3-d885a5800571",
+    "title": "The Worst-Performing \"Magnificent Seven\" Stock of 2026 Could Be the List's Best in  2027",
     "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/mercadolibre-vs-shopify-stock-better-223602486.html",
-    "time": 1798756562,
-    "tickers": [
-     "SHOP",
-     "MELI",
-     "AMZN",
-     "PYPL",
-     "AAPL",
-     "GOOGN"
-    ]
-   },
-   {
-    "id": "6f2cdd9a-e9c2-32e1-8eaf-4e9efcf3da7e",
-    "title": "Apple’s $249 AirPods may be causing an unexpected iPhone problem",
-    "publisher": "TheStreet",
-    "link": "https://finance.yahoo.com/technology/articles/apple-249-airpods-may-causing-204700654.html",
-    "time": 1798750020,
-    "tickers": [
-     "AAPL"
-    ]
-   },
-   {
-    "id": "21f6b7f8-a2c7-39dc-87ef-71d31e11e2b8",
-    "title": "How the Mag 7 became the Lag 7 in 2026",
-    "publisher": "Investing.com",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/mag-7-became-lag-7-200052088.html",
-    "time": 1798747252,
-    "tickers": [
-     "^GSPC",
-     "SPY",
-     "US500",
-     "AAPL",
-     "AMZN"
-    ]
-   },
-   {
-    "id": "19169886-5d77-3db1-b7c9-80530b9cbec2",
-    "title": "Congresswoman Bought and Sold Millions in Stocks Since 2019 and She’s Only Just Now Sharing What She Traded",
-    "publisher": "Benzinga",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/congresswoman-bought-sold-millions-stocks-193008474.html",
-    "time": 1798745408,
+    "link": "https://finance.yahoo.com/markets/stocks/articles/worst-performing-magnificent-seven-stock-191501465.html",
+    "time": 1798830901,
     "tickers": [
      "NVDA",
+     "GOOGN",
      "AAPL",
+     "MSFT",
+     "AMZN",
+     "META",
+     "TSLA"
+    ]
+   },
+   {
+    "id": "b105172e-c240-3ef1-84a8-0814f9d7fdfd",
+    "title": "How Much Risk is AI Market Concentration Posing?",
+    "publisher": "Kiplinger",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/much-risk-ai-market-concentration-180000925.html",
+    "time": 1798826400,
+    "tickers": [
+     "NVDA",
+     "^GSPC",
+     "AAPL",
+     "MSFT",
      "AMZN"
     ]
    },
    {
-    "id": "067ffe94-1c4b-3137-8aee-4a807eda793b",
-    "title": "Apple Is Paying Up for Memory Chips. Here’s Why Its Services Business Matters More Than Ever.",
-    "publisher": "Barchart",
-    "link": "https://finance.yahoo.com/technology/articles/apple-paying-memory-chips-why-192718899.html",
-    "time": 1798745238,
+    "id": "1755eb57-54bd-3008-a440-7f798356e204",
+    "title": "Everyone Is Chasing Flashy AI While Apple Collects a Toll on Two Billion Devices—I’m Still Buying",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/everyone-chasing-flashy-ai-while-174543812.html",
+    "time": 1798825543,
     "tickers": [
      "AAPL",
-     "005930.KS"
+     "MSFT",
+     "NVDA"
+    ]
+   },
+   {
+    "id": "338980cf-5e13-3426-bd00-87c528307715",
+    "title": "Apple Stock Is Treading Water - But This AAPL Play Has Made Serious Money",
+    "publisher": "Barchart",
+    "link": "https://finance.yahoo.com/markets/options/articles/apple-stock-treading-water-aapl-172944165.html",
+    "time": 1798824584,
+    "tickers": [
+     "AAPL"
     ]
    }
   ],
   "GOOGL": [
    {
-    "id": "e14d66cb-cc7b-35e0-93b7-28f99bd1bbd3",
-    "title": "Musk on Google’s Gemini: “We Probably Need the 3.6T to Match Neon 2.” That’s a Win for Alphabet",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/technology/ai/articles/musk-google-gemini-probably-3-002024747.html",
-    "time": 1798762824,
+    "id": "76325202-d12d-30e4-8a42-d6888b8fa5f4",
+    "title": "Hochul gives OpenAI, Google and Musk’s SpaceX 72 hours to report AI disasters—but most of the law’s triggers require the damage to be done first",
+    "publisher": "Fortune",
+    "link": "https://finance.yahoo.com/technology/ai/articles/hochul-gives-openai-google-musk-223700172.html",
+    "time": 1798843020,
     "tickers": [
-     "GOOGN",
-     "SPCX",
-     "ANT"
-    ]
-   },
-   {
-    "id": "2a3ef44a-7f8d-3e19-878f-cbbbbabdb675",
-    "title": "SpaceX Is Reportedly Nvidia's Biggest Customer. Is That Good News or Bad News for SpaceX Stock?",
-    "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/technology/ai/articles/spacex-reportedly-nvidias-biggest-customer-000501629.html",
-    "time": 1798761901,
-    "tickers": [
-     "SPCX",
-     "NVDA",
-     "ANT",
      "OPAI.PVT",
-     "GOOGN"
-    ]
-   },
-   {
-    "id": "bdc3c3af-bfd1-33ae-a80c-310598b2beda",
-    "title": "Bill Ackman Warns of “a Massive Global Cyber Security Problem.” That’s Great News for Palo Alto",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/technology/ai/articles/bill-ackman-warns-massive-global-225946386.html",
-    "time": 1798757986,
-    "tickers": [
-     "PANW",
-     "GOOGN"
-    ]
-   },
-   {
-    "id": "59e87ee6-7fac-3971-a663-af949a69446e",
-    "title": "MercadoLibre vs. Shopify: Which Stock Is a Better Buy for 2027?",
-    "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/mercadolibre-vs-shopify-stock-better-223602486.html",
-    "time": 1798756562,
-    "tickers": [
-     "SHOP",
-     "MELI",
-     "AMZN",
-     "PYPL",
-     "AAPL",
-     "GOOGN"
-    ]
-   },
-   {
-    "id": "a3d4dcca-9d05-3d7c-a3af-9767967c23c4",
-    "title": "3 Tech Giants to Buy in January and Hold for 20 Years",
-    "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/3-tech-giants-buy-january-223602196.html",
-    "time": 1798756562,
-    "tickers": [
-     "AMZN",
      "GOOGN",
-     "NVDA"
+     "SPCX",
+     "ANT",
+     "META",
+     "MSFT"
+    ]
+   },
+   {
+    "id": "e5fafd29-03ec-395d-913c-81094f9e8a82",
+    "title": "PFF Charges 0.45% and Yields About 6.4%. Global X’s Preferred Stock ETF Charges 0.23% and Yields About 7.3%",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/pff-charges-0-45-yields-223329450.html",
+    "time": 1798842809,
+    "tickers": [
+     "GOOGN",
+     "ORCL",
+     "PFF",
+     "PFFD",
+     "WFC"
+    ]
+   },
+   {
+    "id": "7b57144b-950b-3ad9-af99-574158fae266",
+    "title": "The Dow Kicked Out Exxon in 2020 and Verizon in 2026. Both Beat Their Replacements",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/dow-kicked-exxon-2020-verizon-203213926.html",
+    "time": 1798835533,
+    "tickers": [
+     "VZ",
+     "GOOGN",
+     "XOM",
+     "CRM",
+     "^DJI"
+    ]
+   },
+   {
+    "id": "81e07fbd-81a2-341e-b28e-018f222b428c",
+    "title": "Gemini Predicts Where Solana Could Be by the End of January",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/crypto/articles/gemini-predicts-where-solana-could-194616044.html",
+    "time": 1798832776,
+    "tickers": [
+     "SOL-USD",
+     "GOOGN",
+     "BTC-USD"
+    ]
+   },
+   {
+    "id": "a0e7673d-cccb-35b4-96bf-b5afc15f47f0",
+    "title": "Oracle vs. Alphabet: Which Is the Better AI Cloud Stock to Own for the Next 3 Years?",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/technology/ai/articles/oracle-vs-alphabet-better-ai-192003376.html",
+    "time": 1798831203,
+    "tickers": [
+     "GOOGN",
+     "ORCL"
+    ]
+   },
+   {
+    "id": "c9610477-77c8-3dde-99b3-d885a5800571",
+    "title": "The Worst-Performing \"Magnificent Seven\" Stock of 2026 Could Be the List's Best in  2027",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/worst-performing-magnificent-seven-stock-191501465.html",
+    "time": 1798830901,
+    "tickers": [
+     "NVDA",
+     "GOOGN",
+     "AAPL",
+     "MSFT",
+     "AMZN",
+     "META",
+     "TSLA"
     ]
    }
   ],
   "AMZN": [
    {
-    "id": "02e43979-99aa-3ca6-81a0-ad7f164b0661",
-    "title": "Amazon.com (AMZN) Starts Delivery Robot Trials In Austin",
-    "publisher": "Simply Wall St.",
-    "link": "https://finance.yahoo.com/technology/ai/articles/amazon-com-amzn-starts-delivery-001018241.html",
-    "time": 1798762218,
+    "id": "442e6592-846f-38a2-93a6-8f0050431f1b",
+    "title": "1 Reason to Buy Amazon Stock for the New Year",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/1-reason-buy-amazon-stock-205001563.html",
+    "time": 1798836601,
     "tickers": [
      "AMZN"
     ]
    },
    {
-    "id": "566b28c6-0bdf-3f3b-9f24-0f31ba39f6dc",
-    "title": "Is Corning (GLW) Undervalued As AI Data Center Deals Lift Its Growth Story?",
-    "publisher": "Simply Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/corning-glw-undervalued-ai-data-231331540.html",
-    "time": 1798758811,
-    "tickers": [
-     "GLW",
-     "META",
-     "AMZN"
-    ]
-   },
-   {
-    "id": "59e87ee6-7fac-3971-a663-af949a69446e",
-    "title": "MercadoLibre vs. Shopify: Which Stock Is a Better Buy for 2027?",
+    "id": "c9610477-77c8-3dde-99b3-d885a5800571",
+    "title": "The Worst-Performing \"Magnificent Seven\" Stock of 2026 Could Be the List's Best in  2027",
     "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/mercadolibre-vs-shopify-stock-better-223602486.html",
-    "time": 1798756562,
+    "link": "https://finance.yahoo.com/markets/stocks/articles/worst-performing-magnificent-seven-stock-191501465.html",
+    "time": 1798830901,
     "tickers": [
-     "SHOP",
-     "MELI",
-     "AMZN",
-     "PYPL",
-     "AAPL",
-     "GOOGN"
-    ]
-   },
-   {
-    "id": "a3d4dcca-9d05-3d7c-a3af-9767967c23c4",
-    "title": "3 Tech Giants to Buy in January and Hold for 20 Years",
-    "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/3-tech-giants-buy-january-223602196.html",
-    "time": 1798756562,
-    "tickers": [
-     "AMZN",
+     "NVDA",
      "GOOGN",
-     "NVDA"
+     "AAPL",
+     "MSFT",
+     "AMZN",
+     "META",
+     "TSLA"
     ]
    },
    {
-    "id": "4c102f1e-482b-3ea6-b26b-94c22e8357fb",
-    "title": "Billionaire Chase Coleman’s Fund Cut Its Stake in One Amazon Rival by 43% and Increased Another by Nearly 60%",
-    "publisher": "24/7 Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/billionaire-chase-coleman-fund-cut-212429899.html",
-    "time": 1798752269,
+    "id": "80727cb7-fac4-371b-bb61-95d6c7ed0dc4",
+    "title": "Here Comes 2027: Analysts Choose 3 Top Picks for the New Year",
+    "publisher": "TipRanks",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/comes-2027-analysts-choose-3-190000724.html",
+    "time": 1798830000,
     "tickers": [
-     "MELI",
      "AMZN",
-     "SE"
+     "VIAV",
+     "WWW"
+    ]
+   },
+   {
+    "id": "b105172e-c240-3ef1-84a8-0814f9d7fdfd",
+    "title": "How Much Risk is AI Market Concentration Posing?",
+    "publisher": "Kiplinger",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/much-risk-ai-market-concentration-180000925.html",
+    "time": 1798826400,
+    "tickers": [
+     "NVDA",
+     "^GSPC",
+     "AAPL",
+     "MSFT",
+     "AMZN"
+    ]
+   },
+   {
+    "id": "d5629871-5b61-3b29-84ad-742bbf09f75e",
+    "title": "Delaware Decided His Amazon Stock Was Abandoned and Took Over the Account. By 2015 the Shares Would Have Been Worth About $100,000. What Was Left for Him to Claim Was About $8,000",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/delaware-decided-amazon-stock-abandoned-171112174.html",
+    "time": 1798823472,
+    "tickers": [
+     "AMZN"
+    ]
+   },
+   {
+    "id": "5dee2cdd-6e23-38e9-bf80-845ea56d0853",
+    "title": "I'm Picking the Best Stock in Every Sector for 2027. Here's My Top Communications Services Stock.",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/im-picking-best-stock-every-163502395.html",
+    "time": 1798821302,
+    "tickers": [
+     "NVDA",
+     "AMZN",
+     "^GSPC",
+     "^IXIC",
+     "^DJI",
+     "TSLA"
     ]
    }
   ],
   "META": [
    {
-    "id": "566b28c6-0bdf-3f3b-9f24-0f31ba39f6dc",
-    "title": "Is Corning (GLW) Undervalued As AI Data Center Deals Lift Its Growth Story?",
+    "id": "76325202-d12d-30e4-8a42-d6888b8fa5f4",
+    "title": "Hochul gives OpenAI, Google and Musk’s SpaceX 72 hours to report AI disasters—but most of the law’s triggers require the damage to be done first",
+    "publisher": "Fortune",
+    "link": "https://finance.yahoo.com/technology/ai/articles/hochul-gives-openai-google-musk-223700172.html",
+    "time": 1798843020,
+    "tickers": [
+     "OPAI.PVT",
+     "GOOGN",
+     "SPCX",
+     "ANT",
+     "META",
+     "MSFT"
+    ]
+   },
+   {
+    "id": "0f9ea1ba-aaa6-375c-939d-c8f58baddc79",
+    "title": "Meta (META) Stock Looks Like A Bargain On Earnings",
     "publisher": "Simply Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/corning-glw-undervalued-ai-data-231331540.html",
-    "time": 1798758811,
+    "link": "https://finance.yahoo.com/markets/stocks/articles/meta-meta-stock-looks-bargain-210755065.html",
+    "time": 1798837675,
     "tickers": [
-     "GLW",
-     "META",
-     "AMZN"
-    ]
-   },
-   {
-    "id": "582a98fb-fd6f-324b-b734-2ac7ba375b6a",
-    "title": "Bad Timing for Meta: Its AI Chief Says AI Will Beat Humans “at Building Businesses” Before Zuckerberg Testifies",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/technology/ai/articles/bad-timing-meta-ai-chief-212027146.html",
-    "time": 1798752027,
-    "tickers": [
-     "META",
-     "ANET",
-     "AMD"
-    ]
-   },
-   {
-    "id": "3a13f462-f01b-3116-aefa-84da94e0485a",
-    "title": "Netflix Stock At Half Off Was Never The Bottom",
-    "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/netflix-stock-half-off-never-191002290.html",
-    "time": 1798744202,
-    "tickers": [
-     "NFLX",
-     "AMZN",
      "META"
     ]
    },
    {
-    "id": "52239cbf-3c00-3d3b-8021-f04f3f206f04",
-    "title": "Big Tech’s $1.2 Trillion Spending Bill for 2027 Beats the Rest of the S&P 500 Put Together",
-    "publisher": "24/7 Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/big-tech-1-2-trillion-190205684.html",
-    "time": 1798743725,
+    "id": "a67a146f-4664-3306-a515-1ffd3690de74",
+    "title": "Opinion: “Meta Could Benefit From an AI Bust,” per Dan Niles. Here Are His Other 2027 Picks",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/technology/ai/articles/opinion-meta-could-benefit-ai-210501612.html",
+    "time": 1798837501,
     "tickers": [
+     "META"
+    ]
+   },
+   {
+    "id": "fa0c404c-807e-3654-a6d9-273f8bd40b97",
+    "title": "What Could Meta Platforms (META) Discovery In California Scam Ad Lawsuit Reveal?",
+    "publisher": "Simply Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/could-meta-platforms-meta-discovery-200701647.html",
+    "time": 1798834021,
+    "tickers": [
+     "META"
+    ]
+   },
+   {
+    "id": "c9610477-77c8-3dde-99b3-d885a5800571",
+    "title": "The Worst-Performing \"Magnificent Seven\" Stock of 2026 Could Be the List's Best in  2027",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/worst-performing-magnificent-seven-stock-191501465.html",
+    "time": 1798830901,
+    "tickers": [
+     "NVDA",
      "GOOGN",
-     "^GSPC",
-     "AMZN",
+     "AAPL",
      "MSFT",
-     "ORCL",
+     "AMZN",
+     "META",
+     "TSLA"
+    ]
+   },
+   {
+    "id": "6b0b33c6-e437-38bc-b3da-f163315b213f",
+    "title": "AppLovin vs. Reddit: A Look at Which Growth Stock Is a Better Buy for 2027",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/applovin-vs-reddit-look-growth-184033007.html",
+    "time": 1798828833,
+    "tickers": [
+     "APP",
+     "RDDT",
+     "U",
+     "GOOGN",
      "META"
     ]
    }
   ],
   "NVDA": [
    {
-    "id": "d33be53b-84d1-3345-ad65-9b0289f8cb4c",
-    "title": "Why JetBlue Stock Dived by Almost 14% Today",
+    "id": "ad047d39-031a-38ad-9544-b8b28ba3d947",
+    "title": "Microsoft, Costco, and Micron Have Gone Decades Without a Stock Split. Here's the One I Think Goes First.",
     "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/why-jetblue-stock-dived-almost-013035484.html",
-    "time": 1798767035,
+    "link": "https://finance.yahoo.com/markets/stocks/articles/microsoft-costco-micron-gone-decades-014101031.html",
+    "time": 1798854061,
     "tickers": [
-     "JBLU",
-     "NVDA",
-     "CL=F"
-    ]
-   },
-   {
-    "id": "42e16097-bad5-387c-8fd9-294c79796c71",
-    "title": "This Is the Biggest Lesson for Investors After a Month of Stock Market Volatility",
-    "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/biggest-lesson-investors-month-stock-005002417.html",
-    "time": 1798764602,
-    "tickers": [
-     "NVDA",
-     "^VIX",
-     "OPAI.PVT"
-    ]
-   },
-   {
-    "id": "71d52080-b111-3251-88d4-279c438cc593",
-    "title": "Why Savara Stock Flatlined on Thursday",
-    "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/why-savara-stock-flatlined-thursday-002421555.html",
-    "time": 1798763061,
-    "tickers": [
-     "SVRA",
+     "MSFT",
+     "COST",
+     "MU",
      "NVDA"
     ]
    },
    {
-    "id": "2a3ef44a-7f8d-3e19-878f-cbbbbabdb675",
-    "title": "SpaceX Is Reportedly Nvidia's Biggest Customer. Is That Good News or Bad News for SpaceX Stock?",
+    "id": "fd0dace4-74f6-3d0e-86a2-c2254630b69e",
+    "title": "Inflation Is Running Hot. 3 Ways Retirees Can Protect Their Income in 2027.",
     "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/technology/ai/articles/spacex-reportedly-nvidias-biggest-customer-000501629.html",
-    "time": 1798761901,
-    "tickers": [
-     "SPCX",
-     "NVDA",
-     "ANT",
-     "OPAI.PVT",
-     "GOOGN"
-    ]
-   },
-   {
-    "id": "456d5e00-71a4-3f76-9f88-3fa74d5b9f72",
-    "title": "Prediction: Nvidia Stock Will Trade at This Price by the End of 2027",
-    "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/prediction-nvidia-stock-trade-price-225301026.html",
-    "time": 1798757581,
+    "link": "https://finance.yahoo.com/economy/articles/inflation-running-hot-3-ways-002802998.html",
+    "time": 1798849682,
     "tickers": [
      "NVDA"
     ]
    },
    {
-    "id": "240813e9-8bc6-3ebc-9713-b408722736a6",
-    "title": "Stock Market Today, Dec. 31: Nvidia Ends 2026 Down Amid AI Chip Probe Fallout",
-    "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-31-223921054.html",
-    "time": 1798756761,
+    "id": "aba5c0e3-fcbf-35cc-bcea-9c92380fb0ce",
+    "title": "NVIDIA Stock And California Tech Shares After The Tax Fight ముగ",
+    "publisher": "Simply Wall St.",
+    "link": "https://finance.yahoo.com/technology/articles/nvidia-stock-california-tech-shares-001231102.html",
+    "time": 1798848751,
     "tickers": [
      "NVDA",
-     "^GSPC",
+     "ADBE",
+     "SNPS"
+    ]
+   },
+   {
+    "id": "5b854a5a-1582-3754-9e60-05ba9aa4781d",
+    "title": "AMD Was an $11 Stock 10 Years Ago. Here’s What a $1,000 Investment Became",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-11-stock-10-years-230749405.html",
+    "time": 1798844869,
+    "tickers": [
      "AMD",
-     "INTC",
-     "^IXIC"
+     "^GSPC",
+     "NVDA",
+     "INTC"
+    ]
+   },
+   {
+    "id": "8609b640-871a-3510-8f50-7f2c0d2148c5",
+    "title": "Prediction: Nvidia Will Cut Forward Guidance Within the First Few Months of 2027",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/prediction-nvidia-cut-forward-guidance-225302373.html",
+    "time": 1798843982,
+    "tickers": [
+     "NVDA"
+    ]
+   },
+   {
+    "id": "81af80e0-0173-3ce8-bbc9-c678272413a0",
+    "title": "Warning for Nvidia Investors: “Not a Single Analyst” Has Cut Its 2028 Revenue Forecast, per Cameron Dawson",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/warning-nvidia-investors-not-single-225016184.html",
+    "time": 1798843816,
+    "tickers": [
+     "NVDA"
     ]
    }
   ],
   "AVGO": [
    {
-    "id": "18271714-23bd-36ba-9f29-53e7b18babd7",
-    "title": "Broadcom Reportedly Agrees to Lend Oracle Up to $15.7 Billion for OpenAI’s Chips as Nvidia Pushes Back. That’s More OpenAI Risk for Broadcom",
+    "id": "d2953b77-bba4-35e0-87b8-3dc7fe2aa6bb",
+    "title": "Opinion: Broadcom, Micron and Nvidia “Should Do Very Well Next Year,” per Bryn Talkington. The Market’s Earnings Growth Lives There",
     "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-reportedly-agrees-lend-oracle-212025271.html",
-    "time": 1798752025,
+    "link": "https://finance.yahoo.com/markets/stocks/articles/opinion-broadcom-micron-nvidia-very-183624763.html",
+    "time": 1798828584,
     "tickers": [
+     "MU",
      "AVGO",
-     "ORCL",
      "NVDA",
+     "TSM",
+     "MRVL",
+     "^GSPC"
+    ]
+   },
+   {
+    "id": "5ba5e698-90ec-380b-bc9a-dff3a98d2b83",
+    "title": "Oracle and Broadcom line up $15.7 billion bet on OpenAI",
+    "publisher": "TheStreet",
+    "link": "https://finance.yahoo.com/technology/ai/articles/oracle-broadcom-line-15-7-183237547.html",
+    "time": 1798828357,
+    "tickers": [
+     "ORCL",
+     "AVGO",
      "OPAI.PVT"
     ]
    },
    {
-    "id": "7a0b12be-5049-3db1-87e4-5d0022630186",
-    "title": "Why Credo Technology Group Holding (CRDO) Is Getting Attention Today",
-    "publisher": "Simply Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/why-credo-technology-group-holding-210835166.html",
-    "time": 1798751315,
+    "id": "1391c5d9-7354-3bdd-a463-52eb131455f0",
+    "title": "AI Compute Is “Really a Race of Two,” Nvidia and Broadcom, per Gil Luria. So Where Does That Leave AMD?",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/technology/ai/articles/ai-compute-really-race-two-170715816.html",
+    "time": 1798823235,
     "tickers": [
-     "CRDO",
      "AVGO",
-     "INTC",
-     "LSCC",
-     "AMBA",
-     "KLIC"
+     "AMD",
+     "NVDA",
+     "OPAI.PVT",
+     "ORCL",
+     "META"
     ]
    },
    {
-    "id": "00111f4f-4aa6-351f-9aa7-9992d5c19fc2",
-    "title": "Broadcom (AVGO) Customers Face Up To Two Year Waits For AI Chips",
-    "publisher": "Simply Wall St.",
-    "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-avgo-customers-face-two-210756010.html",
-    "time": 1798751276,
+    "id": "d926ae8c-cf62-3146-b6f0-0a827c7e235f",
+    "title": "‘NVIDIA Is Rigorous About Consistent Pricing,’ Says Elon Musk. NVDA Sank 27% in 2026. Here’s What It Means for a 64-Year-Old With $200,000 in NVIDIA",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-rigorous-consistent-pricing-says-170545935.html",
+    "time": 1798823145,
     "tickers": [
+     "NVDA",
+     "AMD",
      "AVGO",
-     "MRVL",
+     "SPCX",
      "TSM"
     ]
    },
    {
-    "id": "abfcb30e-92c8-33a3-86be-2f042b30f518",
-    "title": "OpenAI’s Own Chips Just Got $15.7 Billion of Broadcom Financing. AMD Has a Big Problem",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/technology/ai/articles/openai-own-chips-just-got-203715016.html",
-    "time": 1798749435,
+    "id": "f8d8f6bb-811d-38e8-8ddb-16c2215237eb",
+    "title": "The Chip Crash Spared Just 4 of 21 Stocks, Led by Broadcom and NXP",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/chip-crash-spared-just-4-162738099.html",
+    "time": 1798820858,
     "tickers": [
-     "AMD",
-     "OPAI.PVT",
-     "AVGO"
-    ]
-   },
-   {
-    "id": "c3671033-da67-3c6b-a5cd-3084dee79cbb",
-    "title": "Roth Conversions: Your Tax Bracket Is Only A Start",
-    "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/options/articles/roth-conversions-tax-bracket-only-201506739.html",
-    "time": 1798748106,
-    "tickers": [
-     "SPY",
      "AVGO",
-     "BRK-B"
+     "NXPI",
+     "AMD",
+     "ASML",
+     "SMH",
+     "SOXX"
     ]
    },
    {
-    "id": "54188ecc-79cd-37f0-a3b0-ebbf4aff72b9",
-    "title": "Arista Is Up 74% in 2026 at Record Highs: Take Profits, or Buy More?",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/arista-74-2026-record-highs-183636433.html",
-    "time": 1798742196,
+    "id": "20b25e0d-ed0e-33b0-86cf-2bdd06ea1d22",
+    "title": "Nvidia Is at 9.3 Times Forward Earnings, and Wall Street Is Losing Interest",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-9-3-times-forward-143714218.html",
+    "time": 1798814234,
     "tickers": [
-     "ANET",
-     "CSCO",
-     "AVGO"
+     "NVDA",
+     "AVGO",
+     "^GSPC",
+     "AMD",
+     "SPY"
     ]
    }
   ],
   "TSM": [
    {
-    "id": "00111f4f-4aa6-351f-9aa7-9992d5c19fc2",
-    "title": "Broadcom (AVGO) Customers Face Up To Two Year Waits For AI Chips",
-    "publisher": "Simply Wall St.",
-    "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-avgo-customers-face-two-210756010.html",
-    "time": 1798751276,
-    "tickers": [
-     "AVGO",
-     "MRVL",
-     "TSM"
-    ]
-   },
-   {
-    "id": "e92142be-bfb3-3ac2-8078-02bc2f6ed5e1",
-    "title": "Montaka Exited Taiwan Semiconductor Manufacturing Company Limited (TSM) Following Strong Gain",
-    "publisher": "Insider Monkey",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/montaka-exited-taiwan-semiconductor-manufacturing-162231937.html",
-    "time": 1798734151,
-    "tickers": [
-     "TSM",
-     "MSFT",
-     "CRM",
-     "NOW",
-     "MC.PA",
-     "TSM"
-    ]
-   },
-   {
-    "id": "6b23bc79-157d-3961-b7b8-83bee0aa0d8c",
-    "title": "Broadcom, Marvell Can’t Keep Up With Demand for Key AI Chips, Leaving Some Buyers Waiting Up to 2 Years",
-    "publisher": "Benzinga Prediction Markets",
-    "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-marvell-t-keep-demand-154506116.html",
-    "time": 1798731906,
-    "tickers": [
-     "TSM",
-     "AVGO",
-     "MRVL",
-     "AAOI"
-    ]
-   },
-   {
-    "id": "3788b962-329f-3698-8d0b-dcbfcb31a933",
-    "title": "Lam Research Is Up 3% in 2026 and ASML 41%: Which Is the Better Buy?",
+    "id": "d2953b77-bba4-35e0-87b8-3dc7fe2aa6bb",
+    "title": "Opinion: Broadcom, Micron and Nvidia “Should Do Very Well Next Year,” per Bryn Talkington. The Market’s Earnings Growth Lives There",
     "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/lam-research-3-2026-asml-140952499.html",
-    "time": 1798726192,
+    "link": "https://finance.yahoo.com/markets/stocks/articles/opinion-broadcom-micron-nvidia-very-183624763.html",
+    "time": 1798828584,
+    "tickers": [
+     "MU",
+     "AVGO",
+     "NVDA",
+     "TSM",
+     "MRVL",
+     "^GSPC"
+    ]
+   },
+   {
+    "id": "d926ae8c-cf62-3146-b6f0-0a827c7e235f",
+    "title": "‘NVIDIA Is Rigorous About Consistent Pricing,’ Says Elon Musk. NVDA Sank 27% in 2026. Here’s What It Means for a 64-Year-Old With $200,000 in NVIDIA",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-rigorous-consistent-pricing-says-170545935.html",
+    "time": 1798823145,
+    "tickers": [
+     "NVDA",
+     "AMD",
+     "AVGO",
+     "SPCX",
+     "TSM"
+    ]
+   },
+   {
+    "id": "186ef711-8bc9-37f3-994a-78c481c48a1b",
+    "title": "Taiwan Semiconductor’s CEO Dismissed Rival Fabs With “There Are No Shortcuts”—Why I Can’t Stop Buying",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/taiwan-semiconductor-ceo-dismissed-rival-154517339.html",
+    "time": 1798818317,
+    "tickers": [
+     "TSM",
+     "INTC",
+     "GFS",
+     "005930.KS",
+     "TSM"
+    ]
+   },
+   {
+    "id": "e9db0ecf-4f62-3ba6-be25-5ed14fb4f7ac",
+    "title": "TSMC’s Taiwan Shares Beat Its U.S. Shares 39% to 12% in 2026",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/tsmc-taiwan-shares-beat-u-153847868.html",
+    "time": 1798817927,
+    "tickers": [
+     "TSM",
+     "TWD=X",
+     "AMD",
+     "TSM"
+    ]
+   },
+   {
+    "id": "dd4e09a3-1938-389a-a3a5-ec6dbde047b2",
+    "title": "Intel’s CEO Admitted Cutting-Edge Chips Are “Increasingly Expensive” Which is Why I Can’t Stop Buying ASML",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/intel-ceo-admitted-cutting-edge-153554242.html",
+    "time": 1798817754,
     "tickers": [
      "ASML",
-     "LRCX",
+     "INTC",
+     "NVDA",
      "TSM",
-     "AMAT"
+     "ASML",
+     "TSM"
     ]
    },
    {
-    "id": "200bafe8-f394-3c76-9d09-4d801075eafa",
-    "title": "Astera Labs and Intel Are Down 55%+ From Their Highs: Which Is the Better Buy?",
+    "id": "f10f6f63-e3ea-3d0f-90b7-b5ef4e7bbd26",
+    "title": "Astera Labs Is Down 12% in a Month. What Will It Take to Get ALAB Stock Back to $210?",
     "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/astera-labs-intel-down-55-123708162.html",
-    "time": 1798720628,
+    "link": "https://finance.yahoo.com/markets/stocks/articles/astera-labs-down-12-month-152046118.html",
+    "time": 1798816846,
     "tickers": [
      "ALAB",
-     "INTC",
+     "CRDO",
+     "NVDA",
      "TSM",
-     "AMD"
-    ]
-   },
-   {
-    "id": "2720df46-2d6c-31b2-9023-87ae9034bdca",
-    "title": "Advanced Micro Devices vs. Taiwan Semiconductor Manufacturing: Which Stock Is a Better Buy for 2027?",
-    "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/advanced-micro-devices-vs-taiwan-123402474.html",
-    "time": 1798720442,
-    "tickers": [
-     "AMD",
-     "TSM",
-     "MSFT"
+     "^NDX",
+     "MRVL"
     ]
    }
   ],
   "AMD": [
    {
-    "id": "7581148e-0368-3f95-899a-689cb6cc4a00",
-    "title": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price.",
-    "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/intel-stock-50-2026-amds-005602648.html",
-    "time": 1798764962,
+    "id": "5b854a5a-1582-3754-9e60-05ba9aa4781d",
+    "title": "AMD Was an $11 Stock 10 Years Ago. Here’s What a $1,000 Investment Became",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-11-stock-10-years-230749405.html",
+    "time": 1798844869,
     "tickers": [
      "AMD",
+     "^GSPC",
+     "NVDA",
      "INTC"
     ]
    },
    {
-    "id": "240813e9-8bc6-3ebc-9713-b408722736a6",
-    "title": "Stock Market Today, Dec. 31: Nvidia Ends 2026 Down Amid AI Chip Probe Fallout",
-    "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-31-223921054.html",
-    "time": 1798756761,
+    "id": "1b7215e5-375b-328a-a3d9-9698e204da1c",
+    "title": "EXCLUSIVE: ‘It’s Been All Nvidia’ — but AI Customers Are Starting to Ask for Alternatives, Cloud CEO Says",
+    "publisher": "Benzinga",
+    "link": "https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-ai-customers-starting-190008788.html",
+    "time": 1798830008,
     "tickers": [
      "NVDA",
-     "^GSPC",
      "AMD",
-     "INTC",
-     "^IXIC"
+     "AGPU"
     ]
    },
    {
-    "id": "582a98fb-fd6f-324b-b734-2ac7ba375b6a",
-    "title": "Bad Timing for Meta: Its AI Chief Says AI Will Beat Humans “at Building Businesses” Before Zuckerberg Testifies",
+    "id": "1391c5d9-7354-3bdd-a463-52eb131455f0",
+    "title": "AI Compute Is “Really a Race of Two,” Nvidia and Broadcom, per Gil Luria. So Where Does That Leave AMD?",
     "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/technology/ai/articles/bad-timing-meta-ai-chief-212027146.html",
-    "time": 1798752027,
+    "link": "https://finance.yahoo.com/technology/ai/articles/ai-compute-really-race-two-170715816.html",
+    "time": 1798823235,
     "tickers": [
-     "META",
-     "ANET",
-     "AMD"
-    ]
-   },
-   {
-    "id": "a478919a-01d2-3110-b0a2-e65f1af36fb2",
-    "title": "Is Advanced Micro Devices (AMD) Undervalued After AI Demand Surged?",
-    "publisher": "Simply Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/advanced-micro-devices-amd-undervalued-210747090.html",
-    "time": 1798751267,
-    "tickers": [
-     "AMD"
-    ]
-   },
-   {
-    "id": "849ce05e-e1f1-3c09-8b00-c3116b93fae9",
-    "title": "AMD vs. Intel: Here’s the 1 I’d Buy Heading Into 2027",
-    "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/amd-vs-intel-1-d-204402089.html",
-    "time": 1798749842,
-    "tickers": [
+     "AVGO",
      "AMD",
-     "INTC"
-    ]
-   },
-   {
-    "id": "abfcb30e-92c8-33a3-86be-2f042b30f518",
-    "title": "OpenAI’s Own Chips Just Got $15.7 Billion of Broadcom Financing. AMD Has a Big Problem",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/technology/ai/articles/openai-own-chips-just-got-203715016.html",
-    "time": 1798749435,
-    "tickers": [
-     "AMD",
+     "NVDA",
      "OPAI.PVT",
-     "AVGO"
+     "ORCL",
+     "META"
+    ]
+   },
+   {
+    "id": "d926ae8c-cf62-3146-b6f0-0a827c7e235f",
+    "title": "‘NVIDIA Is Rigorous About Consistent Pricing,’ Says Elon Musk. NVDA Sank 27% in 2026. Here’s What It Means for a 64-Year-Old With $200,000 in NVIDIA",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/nvidia-rigorous-consistent-pricing-says-170545935.html",
+    "time": 1798823145,
+    "tickers": [
+     "NVDA",
+     "AMD",
+     "AVGO",
+     "SPCX",
+     "TSM"
+    ]
+   },
+   {
+    "id": "f8d8f6bb-811d-38e8-8ddb-16c2215237eb",
+    "title": "The Chip Crash Spared Just 4 of 21 Stocks, Led by Broadcom and NXP",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/chip-crash-spared-just-4-162738099.html",
+    "time": 1798820858,
+    "tickers": [
+     "AVGO",
+     "NXPI",
+     "AMD",
+     "ASML",
+     "SMH",
+     "SOXX"
+    ]
+   },
+   {
+    "id": "e9db0ecf-4f62-3ba6-be25-5ed14fb4f7ac",
+    "title": "TSMC’s Taiwan Shares Beat Its U.S. Shares 39% to 12% in 2026",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/tsmc-taiwan-shares-beat-u-153847868.html",
+    "time": 1798817927,
+    "tickers": [
+     "TSM",
+     "TWD=X",
+     "AMD",
+     "TSM"
     ]
    }
   ],
   "ASML": [
    {
-    "id": "ad7a22c9-5051-3a0c-8e1e-e2b72dfde616",
-    "title": "Unless US Buyers Replace China, Memory Could “End Up in a Down Cycle,” per Matt Bryson. Micron Isn’t Immune",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/unless-us-buyers-replace-china-223628302.html",
-    "time": 1798756588,
+    "id": "e0623844-1f2c-3981-86ae-6b69d9c5d2cc",
+    "title": "3 Rare Earth Stocks as US Supply Chains Shift Away From China",
+    "publisher": "Simply Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/3-rare-earth-stocks-us-170858900.html",
+    "time": 1798823338,
     "tickers": [
-     "MU",
-     "SNDK",
+     "MP",
+     "NVDA",
+     "ASML",
+     "LYC.AX",
+     "USAR"
+    ]
+   },
+   {
+    "id": "f8d8f6bb-811d-38e8-8ddb-16c2215237eb",
+    "title": "The Chip Crash Spared Just 4 of 21 Stocks, Led by Broadcom and NXP",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/chip-crash-spared-just-4-162738099.html",
+    "time": 1798820858,
+    "tickers": [
+     "AVGO",
+     "NXPI",
+     "AMD",
+     "ASML",
+     "SMH",
+     "SOXX"
+    ]
+   },
+   {
+    "id": "dd4e09a3-1938-389a-a3a5-ec6dbde047b2",
+    "title": "Intel’s CEO Admitted Cutting-Edge Chips Are “Increasingly Expensive” Which is Why I Can’t Stop Buying ASML",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/intel-ceo-admitted-cutting-edge-153554242.html",
+    "time": 1798817754,
+    "tickers": [
+     "ASML",
+     "INTC",
+     "NVDA",
+     "TSM",
+     "ASML",
+     "TSM"
+    ]
+   },
+   {
+    "id": "ec372f5a-c742-3f45-8547-47b78433281a",
+    "title": "ASML gets $7 billion cushion as Congress targets China sales",
+    "publisher": "TheStreet",
+    "link": "https://finance.yahoo.com/technology/articles/asml-gets-7-billion-cushion-150700762.html",
+    "time": 1798816020,
+    "tickers": [
+     "SKHY",
      "ASML"
     ]
    },
    {
-    "id": "10414a8f-9df6-327f-bf69-7e8bc6810251",
-    "title": "SK hynix Just Agreed to Buy $7 Billion of ASML Equipment to Boost AI Chip Output. Why I See This as a Major Sign of Confidence.",
-    "publisher": "Barchart",
-    "link": "https://finance.yahoo.com/technology/ai/articles/sk-hynix-just-agreed-buy-194144889.html",
-    "time": 1798746104,
+    "id": "622e4d93-b717-3077-9f50-fd2cf2f46a7c",
+    "title": "Micron Dropped “On Track” for Its Second Idaho Fab, per SemiAnalysis. That’s Good News for Micron’s Margins",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/micron-dropped-track-second-idaho-145037468.html",
+    "time": 1798815037,
     "tickers": [
-     "SKHY",
+     "MU",
      "ASML",
-     "005930.KS"
-    ]
-   },
-   {
-    "id": "e3017dd4-7825-30a1-886a-bb88232c152a",
-    "title": "SK Hynix Just Ordered Another $6.9 Billion of ASML Machines",
-    "publisher": "24/7 Wall St.",
-    "link": "https://finance.yahoo.com/technology/articles/sk-hynix-just-ordered-another-171310658.html",
-    "time": 1798737190,
-    "tickers": [
-     "SKHY",
-     "ASML",
-     "ASML",
+     "AMAT",
      "SKHY"
     ]
    },
    {
-    "id": "3788b962-329f-3698-8d0b-dcbfcb31a933",
-    "title": "Lam Research Is Up 3% in 2026 and ASML 41%: Which Is the Better Buy?",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/lam-research-3-2026-asml-140952499.html",
-    "time": 1798726192,
-    "tickers": [
-     "ASML",
-     "LRCX",
-     "TSM",
-     "AMAT"
-    ]
-   },
-   {
-    "id": "07c2bbac-eba1-38e4-9faf-5983e14bde00",
-    "title": "Applied Materials vs. ASML: Which Chip Hardware Stock Is a Better Buy for 2027?",
+    "id": "d46aa129-7903-388f-bb33-78b49b22f4cc",
+    "title": "Prediction: Here's What ASML Stock Will Be Worth in 5 Years, Now That Its 2030 Sales Forecast Is Within Reach",
     "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/applied-materials-vs-asml-chip-134948456.html",
-    "time": 1798724988,
+    "link": "https://finance.yahoo.com/markets/stocks/articles/prediction-heres-asml-stock-worth-111102268.html",
+    "time": 1798801862,
     "tickers": [
-     "AMAT",
-     "ASML"
-    ]
-   },
-   {
-    "id": "764e4c8d-3b50-3a5f-a3e2-67710ad6f7b3",
-    "title": "ASML Holding N.V. (ASML) Is a Trending Stock: Facts to Know Before Betting on It",
-    "publisher": "Zacks",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/asml-holding-n-v-asml-130005795.html",
-    "time": 1798722005,
-    "tickers": [
-     "ASML",
-     "^GSPC",
      "ASML"
     ]
    }
@@ -878,6 +967,34 @@
   ],
   "AMAT": [
    {
+    "id": "28db8f3b-e968-33ef-935e-f2a613a109df",
+    "title": "Memory Makers’ Gains “Exceed the Total Market Cap Creation of Anthropic,” per Chamath Palihapitiya. Micron’s Profits Back Him Up",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/memory-makers-gains-exceed-total-180624359.html",
+    "time": 1798826784,
+    "tickers": [
+     "MU",
+     "ANT",
+     "AMAT",
+     "SKHY",
+     "DELL",
+     "005930.KS"
+    ]
+   },
+   {
+    "id": "622e4d93-b717-3077-9f50-fd2cf2f46a7c",
+    "title": "Micron Dropped “On Track” for Its Second Idaho Fab, per SemiAnalysis. That’s Good News for Micron’s Margins",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/micron-dropped-track-second-idaho-145037468.html",
+    "time": 1798815037,
+    "tickers": [
+     "MU",
+     "ASML",
+     "AMAT",
+     "SKHY"
+    ]
+   },
+   {
     "id": "e392805f-a36d-3166-877e-e258072405d7",
     "title": "My 2027 Semiconductor Equipment Forecast: The $59 Billion Surge Before the Memory Slowdown",
     "publisher": "24/7 Wall St.",
@@ -923,118 +1040,85 @@
      "AMAT",
      "ASML"
     ]
-   },
-   {
-    "id": "33b278dd-4eed-3e3f-9cfd-16489222adeb",
-    "title": "China’s Yttrium Could “Grind Much of the Semiconductor Supply Chain Down to a Halt.” Lam Research and TSMC Are Exposed",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/technology/articles/china-yttrium-could-grind-much-080337331.html",
-    "time": 1798704217,
-    "tickers": [
-     "LRCX",
-     "TSM",
-     "AMAT"
-    ]
-   },
-   {
-    "id": "551412a8-2103-3bd9-9a5c-88d4f11c07bd",
-    "title": "The Zacks Analyst Blog Highlights Sanmina, Taiwan, Adobe and Applied Materials",
-    "publisher": "Zacks",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-sanmina-064500557.html",
-    "time": 1798699500,
-    "tickers": [
-     "SANM",
-     "ADBE",
-     "AMAT",
-     "TSM",
-     "TSM"
-    ]
    }
   ],
   "MU": [
    {
-    "id": "ad7a22c9-5051-3a0c-8e1e-e2b72dfde616",
-    "title": "Unless US Buyers Replace China, Memory Could “End Up in a Down Cycle,” per Matt Bryson. Micron Isn’t Immune",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/unless-us-buyers-replace-china-223628302.html",
-    "time": 1798756588,
-    "tickers": [
-     "MU",
-     "SNDK",
-     "ASML"
-    ]
-   },
-   {
-    "id": "e8a176c2-6129-3f6b-b8b2-c53e8efb1354",
-    "title": "These Were the Hottest S&P 500 Stocks of 2026",
-    "publisher": "Kiplinger",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/were-hottest-p-500-stocks-215736940.html",
-    "time": 1798754256,
-    "tickers": [
-     "^GSPC",
-     "MRNA",
-     "OKTA",
-     "DELL",
-     "PANW",
-     "MU",
-     "CRWD",
-     "STX",
-     "CSCO",
-     "PSX",
-     "WDC"
-    ]
-   },
-   {
-    "id": "3ce8efaf-1ce7-3156-9492-bc08169112af",
-    "title": "Dow Slides 441 Points in Final Session of 2026: Stock Market Today",
-    "publisher": "Kiplinger",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/dow-slides-441-points-final-210915575.html",
-    "time": 1798751355,
-    "tickers": [
-     "CL=F",
-     "^DJI",
-     "NVDA",
-     "IBM",
-     "CCL",
-     "MU",
-     "NCLH",
-     "UAL",
-     "DAL",
-     "FCX"
-    ]
-   },
-   {
-    "id": "0c4e88c9-8c99-3fb3-a4a0-ec2f71e89ba7",
-    "title": "SK Hynix Orders Another $7 Billion of ASML Machines, $15 Billion This Year. Micron’s Tight-Supply Story Just Got Harder",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-orders-another-7-185123111.html",
-    "time": 1798743083,
-    "tickers": [
-     "MU",
-     "SKHY",
-     "AMD"
-    ]
-   },
-   {
-    "id": "cd050da2-a122-3333-9724-51ec239f44e8",
-    "title": "Micron's Next Growth Opportunity May Have Nothing to Do With Data Centers",
+    "id": "ad047d39-031a-38ad-9544-b8b28ba3d947",
+    "title": "Microsoft, Costco, and Micron Have Gone Decades Without a Stock Split. Here's the One I Think Goes First.",
     "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/technology/articles/microns-next-growth-opportunity-may-183201200.html",
-    "time": 1798741921,
+    "link": "https://finance.yahoo.com/markets/stocks/articles/microsoft-costco-micron-gone-decades-014101031.html",
+    "time": 1798854061,
     "tickers": [
+     "MSFT",
+     "COST",
+     "MU",
+     "NVDA"
+    ]
+   },
+   {
+    "id": "68589f9d-2e0a-36fa-b0b3-a849030b12e1",
+    "title": "Micron’s $250 Billion US Build “Will Create 90,000 Plus Jobs,” Says Its CEO. Washington Has Reason to Protect Its Margins",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/micron-250-billion-us-build-185020081.html",
+    "time": 1798829420,
+    "tickers": [
+     "MU",
+     "DELL",
+     "688825.SS"
+    ]
+   },
+   {
+    "id": "06054877-29cb-30cc-aeff-ad25c077f803",
+    "title": "The Best Growth Stocks to Buy in 2027 With $1,000",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/best-growth-stocks-buy-2027-185002259.html",
+    "time": 1798829402,
+    "tickers": [
+     "NVDA",
+     "ANT",
      "MU"
     ]
    },
    {
-    "id": "7c327aa0-347d-333b-8af8-95c0dbf52411",
-    "title": "SK hynix’s $15 Billion of ASML Orders This Year Says Korea Isn’t Planning for a Memory Peak",
+    "id": "d2953b77-bba4-35e0-87b8-3dc7fe2aa6bb",
+    "title": "Opinion: Broadcom, Micron and Nvidia “Should Do Very Well Next Year,” per Bryn Talkington. The Market’s Earnings Growth Lives There",
     "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-15-billion-asml-165853857.html",
-    "time": 1798736333,
+    "link": "https://finance.yahoo.com/markets/stocks/articles/opinion-broadcom-micron-nvidia-very-183624763.html",
+    "time": 1798828584,
     "tickers": [
+     "MU",
+     "AVGO",
+     "NVDA",
+     "TSM",
+     "MRVL",
+     "^GSPC"
+    ]
+   },
+   {
+    "id": "28db8f3b-e968-33ef-935e-f2a613a109df",
+    "title": "Memory Makers’ Gains “Exceed the Total Market Cap Creation of Anthropic,” per Chamath Palihapitiya. Micron’s Profits Back Him Up",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/memory-makers-gains-exceed-total-180624359.html",
+    "time": 1798826784,
+    "tickers": [
+     "MU",
+     "ANT",
+     "AMAT",
      "SKHY",
-     "LRCX",
-     "MU"
+     "DELL",
+     "005930.KS"
+    ]
+   },
+   {
+    "id": "a870ae18-646f-34f1-bc35-2336a8d154e5",
+    "title": "Robots Will Have “10 Times the Memory” of Today’s Self-Driving Cars, Says Micron’s CEO. That’s Micron’s Next Wave",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/technology/articles/robots-10-times-memory-today-175632077.html",
+    "time": 1798826192,
+    "tickers": [
+     "MU",
+     "TSLA"
     ]
    }
   ],
@@ -1187,6 +1271,20 @@
   ],
   "VRT": [
    {
+    "id": "59d564ed-cd26-3b7d-970f-e7ea152cbdd4",
+    "title": "This 1 Power Stock Has Beaten Nvidia Since 2021 and Just Had Its 8th Straight Up Year",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/1-power-stock-beaten-nvidia-155751588.html",
+    "time": 1798819071,
+    "tickers": [
+     "NVDA",
+     "PWR",
+     "FIX",
+     "BE",
+     "VRT"
+    ]
+   },
+   {
     "id": "dd900c03-0c59-3d23-9890-05aeb1b8978f",
     "title": "Billionaire Daniel Sundheim’s Firm Increased Its Stake in This Little-Known AI Cooling Stock by 1,909%",
     "publisher": "24/7 Wall St.",
@@ -1247,177 +1345,182 @@
      "VRT",
      "SMCI"
     ]
-   },
-   {
-    "id": "e8d72345-c0ef-3d74-a038-6c7673672a29",
-    "title": "Musk: Sun-Powered AI Could Be “Quadrillions More Than Human.” SpaceX’s Valuation Rides on Putting It in Orbit",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/technology/ai/articles/musk-sun-powered-ai-could-232039817.html",
-    "time": 1798672839,
-    "tickers": [
-     "SPCX",
-     "NVDA",
-     "TSLA",
-     "VRT"
-    ]
    }
   ],
   "ORCL": [
    {
-    "id": "18271714-23bd-36ba-9f29-53e7b18babd7",
-    "title": "Broadcom Reportedly Agrees to Lend Oracle Up to $15.7 Billion for OpenAI’s Chips as Nvidia Pushes Back. That’s More OpenAI Risk for Broadcom",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/technology/ai/articles/broadcom-reportedly-agrees-lend-oracle-212025271.html",
-    "time": 1798752025,
+    "id": "e5fafd29-03ec-395d-913c-81094f9e8a82",
+    "title": "PFF Charges 0.45% and Yields About 6.4%. Global X’s Preferred Stock ETF Charges 0.23% and Yields About 7.3%",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/pff-charges-0-45-yields-223329450.html",
+    "time": 1798842809,
     "tickers": [
-     "AVGO",
+     "GOOGN",
      "ORCL",
-     "NVDA",
+     "PFF",
+     "PFFD",
+     "WFC"
+    ]
+   },
+   {
+    "id": "a0e7673d-cccb-35b4-96bf-b5afc15f47f0",
+    "title": "Oracle vs. Alphabet: Which Is the Better AI Cloud Stock to Own for the Next 3 Years?",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/technology/ai/articles/oracle-vs-alphabet-better-ai-192003376.html",
+    "time": 1798831203,
+    "tickers": [
+     "GOOGN",
+     "ORCL"
+    ]
+   },
+   {
+    "id": "5ba5e698-90ec-380b-bc9a-dff3a98d2b83",
+    "title": "Oracle and Broadcom line up $15.7 billion bet on OpenAI",
+    "publisher": "TheStreet",
+    "link": "https://finance.yahoo.com/technology/ai/articles/oracle-broadcom-line-15-7-183237547.html",
+    "time": 1798828357,
+    "tickers": [
+     "ORCL",
+     "AVGO",
      "OPAI.PVT"
     ]
    },
    {
-    "id": "52239cbf-3c00-3d3b-8021-f04f3f206f04",
-    "title": "Big Tech’s $1.2 Trillion Spending Bill for 2027 Beats the Rest of the S&P 500 Put Together",
-    "publisher": "24/7 Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/big-tech-1-2-trillion-190205684.html",
-    "time": 1798743725,
+    "id": "1391c5d9-7354-3bdd-a463-52eb131455f0",
+    "title": "AI Compute Is “Really a Race of Two,” Nvidia and Broadcom, per Gil Luria. So Where Does That Leave AMD?",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/technology/ai/articles/ai-compute-really-race-two-170715816.html",
+    "time": 1798823235,
     "tickers": [
-     "GOOGN",
-     "^GSPC",
-     "AMZN",
-     "MSFT",
+     "AVGO",
+     "AMD",
+     "NVDA",
+     "OPAI.PVT",
      "ORCL",
      "META"
     ]
    },
    {
-    "id": "09c9b865-5ff0-3e7f-b8fa-ca17514c99ff",
-    "title": "In 2028, Anthropic “Will Be Broadcom’s Largest Customer,” per Gil Luria. Broadcom’s Growth Now Rides on Two AI Labs",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/technology/ai/articles/2028-anthropic-broadcom-largest-customer-182659743.html",
-    "time": 1798741619,
-    "tickers": [
-     "AVGO",
-     "ANT",
-     "ORCL",
-     "OPAI.PVT"
-    ]
-   },
-   {
-    "id": "e7be1761-c1c3-36ea-b71f-4fda240db814",
-    "title": "Broadcom’s Reported $15.7B Oracle Deal Locks Out Nvidia—Buy the Custom Silicon Breakout",
+    "id": "b586a9d2-719c-3f08-9b1f-ccdac975b314",
+    "title": "Amazon Was the Only Hyperscaler Stock to Beat the Nasdaq-100 in 2026",
     "publisher": "24/7 Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/broadcom-reported-15-7b-oracle-175508436.html",
-    "time": 1798739708,
+    "link": "https://finance.yahoo.com/markets/stocks/articles/amazon-only-hyperscaler-stock-beat-141237164.html",
+    "time": 1798812757,
     "tickers": [
-     "AVGO",
-     "NVDA",
+     "AMZN",
+     "GOOG",
+     "META",
+     "MSFT",
      "ORCL"
     ]
    },
    {
-    "id": "07aa8195-5b57-31e9-a71f-ee7739a2c716",
-    "title": "Amazon Is the Only Hyperscaler Beating the Nasdaq-100 in 2026. Here’s Why.",
-    "publisher": "Barchart",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/amazon-only-hyperscaler-beating-nasdaq-171648190.html",
-    "time": 1798737408,
+    "id": "7a0204f5-62d1-3fbd-9858-ffd8432f142e",
+    "title": "“Single Best Long Idea” for 2027: Bloom Energy Ripped 137% in 2026. Is It Too Late to Buy?",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/single-best-long-idea-2027-133720038.html",
+    "time": 1798810640,
     "tickers": [
-     "AMZN",
-     "^GSPC",
-     "ORCL",
-     "MSFT",
-     "GOOGN"
-    ]
-   },
-   {
-    "id": "3fb2528e-2001-3883-870a-d2a5cbba0333",
-    "title": "What Are IBM Stock Bears Missing?",
-    "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/ibm-stock-bears-missing-161004123.html",
-    "time": 1798733404,
-    "tickers": [
-     "IBM",
-     "^GSPC",
-     "ORCL",
-     "GOOG"
+     "BE",
+     "GEV",
+     "SPCX",
+     "ORCL"
     ]
    }
   ],
   "CRM": [
    {
-    "id": "ae6c22c2-d8d8-3a57-aec2-afeb09db0d0f",
-    "title": "Salesforce (CRM) Stock Gets Fair Value Trim As Analysts Question FY28 Growth Story",
-    "publisher": "Simply Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/salesforce-crm-stock-gets-fair-171043551.html",
-    "time": 1798737043,
-    "tickers": [
-     "CRM",
-     "TFC"
-    ]
-   },
-   {
-    "id": "88703d7d-6431-3d9d-a61b-0e35582c6707",
-    "title": "Why Amazon.com (AMZN) Remains a Top Conviction Bet in Cloud Computing",
-    "publisher": "Insider Monkey",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/why-amazon-com-amzn-remains-162453063.html",
-    "time": 1798734293,
-    "tickers": [
-     "AMZN",
-     "MSFT",
-     "CRM",
-     "NOW",
-     "MC.PA"
-    ]
-   },
-   {
-    "id": "e92142be-bfb3-3ac2-8078-02bc2f6ed5e1",
-    "title": "Montaka Exited Taiwan Semiconductor Manufacturing Company Limited (TSM) Following Strong Gain",
-    "publisher": "Insider Monkey",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/montaka-exited-taiwan-semiconductor-manufacturing-162231937.html",
-    "time": 1798734151,
-    "tickers": [
-     "TSM",
-     "MSFT",
-     "CRM",
-     "NOW",
-     "MC.PA",
-     "TSM"
-    ]
-   },
-   {
-    "id": "d1b4d470-3833-45b5-8dd1-f87f6dc34daf",
-    "title": "AI was supposed to kill cybersecurity stocks. Now they're 2026's top AI trade.",
-    "publisher": "Yahoo Finance",
-    "link": "https://finance.yahoo.com/markets/article/ai-was-supposed-to-kill-cybersecurity-stocks-now-theyre-2026s-top-ai-trade-155536391.html",
-    "time": 1798732536,
-    "tickers": [
-     "AAPL",
-     "GOOGN",
-     "CRWD",
-     "MU",
-     "AMD",
-     "SNDK",
-     "CRM",
-     "PANW",
-     "NVDA",
-     "ANT"
-    ]
-   },
-   {
-    "id": "696e13f1-6132-397f-ba8c-d6e43f51e978",
-    "title": "ServiceNow Dropped Half Its Value While Locking In 20% More Contracted Cash. I’m Still Buying",
+    "id": "7b57144b-950b-3ad9-af99-574158fae266",
+    "title": "The Dow Kicked Out Exxon in 2020 and Verizon in 2026. Both Beat Their Replacements",
     "publisher": "24/7 Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/servicenow-dropped-half-value-while-154502736.html",
-    "time": 1798731902,
+    "link": "https://finance.yahoo.com/markets/stocks/articles/dow-kicked-exxon-2020-verizon-203213926.html",
+    "time": 1798835533,
+    "tickers": [
+     "VZ",
+     "GOOGN",
+     "XOM",
+     "CRM",
+     "^DJI"
+    ]
+   },
+   {
+    "id": "9276d7a8-a7e8-3b5f-8932-f66de5040bc4",
+    "title": "Why Is Salesforce (CRM) Down 16.6% Since Last Earnings Report?",
+    "publisher": "Zacks",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/why-salesforce-crm-down-16-153003892.html",
+    "time": 1798817403,
     "tickers": [
      "CRM",
-     "NOW",
-     "WDAY"
+     "RBRK"
+    ]
+   },
+   {
+    "id": "d8e8921c-f934-31bb-943c-fbba6866384a",
+    "title": "Salesforce Is Down 42% From Its September High. What Will It Take to Get Back to $260?",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/salesforce-down-42-september-high-142040090.html",
+    "time": 1798813240,
+    "tickers": [
+     "CRM",
+     "NOW"
+    ]
+   },
+   {
+    "id": "a159d52b-d5c6-3c2e-b8f0-7e5993d6f801",
+    "title": "Salesforce's Sales Sped Up While Its Stock Sank",
+    "publisher": "Trefis",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/salesforces-sales-sped-while-stock-125532737.html",
+    "time": 1798808132,
+    "tickers": [
+     "CRM",
+     "^GSPC",
+     "MSFT",
+     "ORCL",
+     "ADBE",
+     "PLTR"
+    ]
+   },
+   {
+    "id": "13a99f26-2877-3397-ad7e-97bf997e40a6",
+    "title": "Anthropic Is Up 74% Since Its IPO While Amazon Has Barely Moved. Is Amazon’s “15% of Anthropic” Being Ignored?",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/anthropic-74-since-ipo-while-115033606.html",
+    "time": 1798804233,
+    "tickers": [
+     "ANT",
+     "AMZN",
+     "CRM"
     ]
    }
   ],
   "ADBE": [
+   {
+    "id": "aba5c0e3-fcbf-35cc-bcea-9c92380fb0ce",
+    "title": "NVIDIA Stock And California Tech Shares After The Tax Fight ముగ",
+    "publisher": "Simply Wall St.",
+    "link": "https://finance.yahoo.com/technology/articles/nvidia-stock-california-tech-shares-001231102.html",
+    "time": 1798848751,
+    "tickers": [
+     "NVDA",
+     "ADBE",
+     "SNPS"
+    ]
+   },
+   {
+    "id": "a159d52b-d5c6-3c2e-b8f0-7e5993d6f801",
+    "title": "Salesforce's Sales Sped Up While Its Stock Sank",
+    "publisher": "Trefis",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/salesforces-sales-sped-while-stock-125532737.html",
+    "time": 1798808132,
+    "tickers": [
+     "CRM",
+     "^GSPC",
+     "MSFT",
+     "ORCL",
+     "ADBE",
+     "PLTR"
+    ]
+   },
    {
     "id": "57c1c80d-3b72-3fe6-96ea-243e12fdf016",
     "title": "Accenture vs. Adobe: Which Tech Stock Is a Better Buy for 2027?",
@@ -1454,39 +1557,34 @@
      "TSM",
      "TSM"
     ]
-   },
-   {
-    "id": "eab0a6f2-fd95-4848-a707-358169a10e50",
-    "title": "CrowdStrike and Datadog surge as SaaSpocalypse 2.0 leaves Salesforce and ServiceNow in the dust: Chart of the Day",
-    "publisher": "Yahoo Finance",
-    "link": "https://finance.yahoo.com/markets/article/crowdstrike-and-datadog-surge-as-saaspocalypse-20-leaves-salesforce-and-servicenow-in-the-dust-chart-of-the-day-160133356.html",
-    "time": 1798658920,
-    "tickers": [
-     "CRWD",
-     "NOW",
-     "CRM",
-     "DDOG",
-     "GOOGN",
-     "ANT",
-     "PANW",
-     "ADBE",
-     "INTU"
-    ]
-   },
-   {
-    "id": "db89e62a-1973-3340-9fa6-f97d8116f305",
-    "title": "How Far Could Microsoft Stock Fall Next Year?",
-    "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/far-could-microsoft-stock-fall-160004461.html",
-    "time": 1798646404,
-    "tickers": [
-     "MSFT",
-     "ADBE",
-     "DELL"
-    ]
    }
   ],
   "NOW": [
+   {
+    "id": "19759706-2b61-36c3-a93d-44626370295e",
+    "title": "Wall Street Sees 84% Upside in ServiceNow, One of 2026’s Worst Stocks",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-sees-84-upside-165718230.html",
+    "time": 1798822638,
+    "tickers": [
+     "NOW",
+     "^GSPC",
+     "COIN",
+     "FSLR",
+     "APTV"
+    ]
+   },
+   {
+    "id": "d8e8921c-f934-31bb-943c-fbba6866384a",
+    "title": "Salesforce Is Down 42% From Its September High. What Will It Take to Get Back to $260?",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/salesforce-down-42-september-high-142040090.html",
+    "time": 1798813240,
+    "tickers": [
+     "CRM",
+     "NOW"
+    ]
+   },
    {
     "id": "e5f2a262-1664-3d54-9598-c2fe582371ce",
     "title": "What Moved BlackBerry Stock On Wednesday?",
@@ -1541,31 +1639,47 @@
      "MC.PA",
      "TSM"
     ]
-   },
-   {
-    "id": "696e13f1-6132-397f-ba8c-d6e43f51e978",
-    "title": "ServiceNow Dropped Half Its Value While Locking In 20% More Contracted Cash. I’m Still Buying",
-    "publisher": "24/7 Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/servicenow-dropped-half-value-while-154502736.html",
-    "time": 1798731902,
-    "tickers": [
-     "CRM",
-     "NOW",
-     "WDAY"
-    ]
-   },
-   {
-    "id": "f8709260-5319-3520-b905-9b9b8ab1b589",
-    "title": "Did EY AI Rollout Just Shift ServiceNow (NOW) Stock Narrative?",
-    "publisher": "Simply Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/did-ey-ai-rollout-just-150909593.html",
-    "time": 1798729749,
-    "tickers": [
-     "NOW"
-    ]
    }
   ],
   "INTU": [
+   {
+    "id": "54303dad-57cf-3bb4-92cb-16aa40c5ae11",
+    "title": "3 Software Stocks for Investors Seeking Lower AI Regulation Risk",
+    "publisher": "Simply Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/3-software-stocks-investors-seeking-200754537.html",
+    "time": 1798834074,
+    "tickers": [
+     "ACN",
+     "CTSH",
+     "INTU"
+    ]
+   },
+   {
+    "id": "f03c2704-08ee-355b-b3f5-96c97a5ad827",
+    "title": "Intuit Inc. (INTU) is Attracting Investor Attention: Here is What You Should Know",
+    "publisher": "Zacks",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/intuit-inc-intu-attracting-investor-130003335.html",
+    "time": 1798808403,
+    "tickers": [
+     "INTU",
+     "^GSPC"
+    ]
+   },
+   {
+    "id": "7222729f-05f6-3d7b-9787-7a0a3978e625",
+    "title": "4 Tech Stocks That Are Down—But Far From Out",
+    "publisher": "MarketBeat",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/4-tech-stocks-down-far-123500053.html",
+    "time": 1798720500,
+    "tickers": [
+     "AMAT",
+     "IONQ",
+     "INTU",
+     "RGTI",
+     "chart",
+     "earnings"
+    ]
+   },
    {
     "id": "eab0a6f2-fd95-4848-a707-358169a10e50",
     "title": "CrowdStrike and Datadog surge as SaaSpocalypse 2.0 leaves Salesforce and ServiceNow in the dust: Chart of the Day",
@@ -1606,46 +1720,72 @@
      "ANT",
      "OPAI.PVT"
     ]
-   },
-   {
-    "id": "af924ee6-e469-3b18-8e5b-178938d09279",
-    "title": "Intuit Boosts Buybacks to $1.5B: Will Returns Improve?",
-    "publisher": "Zacks",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/intuit-boosts-buybacks-1-5b-133600529.html",
-    "time": 1798637760,
-    "tickers": [
-     "INTU",
-     "BSP",
-     "PAYX",
-     "ADP"
-    ]
-   },
-   {
-    "id": "fdec211f-92dc-392b-b2ee-125b9c37bfd7",
-    "title": "Buying Intuit Cheap Only Works If QuickBooks Keeps Growing",
-    "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/options/articles/buying-intuit-cheap-only-works-123027311.html",
-    "time": 1798633827,
-    "tickers": [
-     "INTU",
-     "ADP",
-     "BILL"
-    ]
-   },
-   {
-    "id": "b7848ad3-89e6-3a9d-b290-dd5a4b3f07e8",
-    "title": "Upstart Is Down 66% From Its January High. What Will It Take to Get Back to $50?",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/upstart-down-66-january-high-114630616.html",
-    "time": 1798631190,
-    "tickers": [
-     "UPST",
-     "SOFI",
-     "INTU"
-    ]
    }
   ],
   "PLTR": [
+   {
+    "id": "e43580f3-8609-39a2-9fc9-8bd9e281b9fb",
+    "title": "Axon Made About $1 Billion Before Stock Pay in 2024-2025 and “Pretty Much Nothing” After. Holders Pay in Dilution",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/axon-made-1-billion-stock-162141011.html",
+    "time": 1798820501,
+    "tickers": [
+     "AXON",
+     "MSI",
+     "PLTR"
+    ]
+   },
+   {
+    "id": "44433a5c-dbe7-3761-a2f7-355d9986ddc0",
+    "title": "The Nasdaq-100 Just Dumped CoreWeave And Smart Money Quietly Rotated Into Profitable AI Software Instead",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-just-dumped-coreweave-133702352.html",
+    "time": 1798810622,
+    "tickers": [
+     "CRWV",
+     "PLTR",
+     "CRWD",
+     "ZS"
+    ]
+   },
+   {
+    "id": "a159d52b-d5c6-3c2e-b8f0-7e5993d6f801",
+    "title": "Salesforce's Sales Sped Up While Its Stock Sank",
+    "publisher": "Trefis",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/salesforces-sales-sped-while-stock-125532737.html",
+    "time": 1798808132,
+    "tickers": [
+     "CRM",
+     "^GSPC",
+     "MSFT",
+     "ORCL",
+     "ADBE",
+     "PLTR"
+    ]
+   },
+   {
+    "id": "52fb2885-7367-3587-9628-d96ae13614e6",
+    "title": "Palantir Guided to 91% Revenue Growth, but Its Stock Is Up Just 18% in a Year. Time to Buy?",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/palantir-guided-91-revenue-growth-120747574.html",
+    "time": 1798805267,
+    "tickers": [
+     "PLTR",
+     "SNOW"
+    ]
+   },
+   {
+    "id": "d3375de5-42de-3a90-af88-f1c99c3b72ab",
+    "title": "Palantir Crosses a $500 Billion Valuation as Its Biggest Pentagon Contract Surges. So What’s the Catch?",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/palantir-crosses-500-billion-valuation-114724291.html",
+    "time": 1798804044,
+    "tickers": [
+     "PLTR",
+     "BAH",
+     "LDOS"
+    ]
+   },
    {
     "id": "d334d0cd-2425-3915-ac82-6a4dee12689b",
     "title": "Palantir Stock at a Record High: Strong Business, Steep Price",
@@ -1655,61 +1795,42 @@
     "tickers": [
      "PLTR"
     ]
-   },
-   {
-    "id": "26c3dc8c-3d13-38da-bf41-edae9ea46851",
-    "title": "Palantir Stock Just Hit a Record High. Here's the Big Software Stock I Think Has an Easier 2027 Ahead.",
-    "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/palantir-stock-just-hit-record-190701761.html",
-    "time": 1798744021,
-    "tickers": [
-     "PLTR",
-     "MSFT",
-     "NVDA"
-    ]
-   },
-   {
-    "id": "bfac48e2-130a-3b58-99ed-ec1b2f0f3566",
-    "title": "Figma vs. Palantir Technologies: Which Tech Stock Is a Better Buy for 2027?",
-    "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/figma-vs-palantir-technologies-tech-163502382.html",
-    "time": 1798734902,
-    "tickers": [
-     "FIG",
-     "PLTR"
-    ]
-   },
-   {
-    "id": "7c240350-66a6-383c-b162-08b28720ea8c",
-    "title": "Palantir Stock Has Nearly Doubled From Its June Low. Time to Take Profits?",
-    "publisher": "24/7 Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/palantir-stock-nearly-doubled-june-144257884.html",
-    "time": 1798728177,
-    "tickers": [
-     "PLTR",
-     "^GSPC",
-     "NVDA",
-     "DELL",
-     "AVGO",
-     "MU"
-    ]
-   },
-   {
-    "id": "e7653b49-d892-33ba-873b-a2add555bccf",
-    "title": "Dan Ives Sees Up to 51% Upside in Microsoft From Here",
-    "publisher": "24/7 Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/dan-ives-sees-51-upside-135227975.html",
-    "time": 1798725147,
-    "tickers": [
-     "MSFT",
-     "PLTR",
-     "AMZN",
-     "AAPL",
-     "CRWD"
-    ]
    }
   ],
   "SNOW": [
+   {
+    "id": "25b44f79-73a0-3781-ba47-2864ed888a27",
+    "title": "Snowflake (SNOW) Up 10.3% Since Last Earnings Report: Can It Continue?",
+    "publisher": "Zacks",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/snowflake-snow-10-3-since-153004623.html",
+    "time": 1798817404,
+    "tickers": [
+     "SNOW",
+     "BLSH"
+    ]
+   },
+   {
+    "id": "539c4a93-50e9-3a8e-a880-7cab928a275d",
+    "title": "Snowflake vs. Microsoft: 45% Data Growth vs. a $457B CapEx Hangover—The “Safe” Giant Might Crack First",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/snowflake-vs-microsoft-45-data-134534325.html",
+    "time": 1798811134,
+    "tickers": [
+     "MSFT",
+     "SNOW"
+    ]
+   },
+   {
+    "id": "52fb2885-7367-3587-9628-d96ae13614e6",
+    "title": "Palantir Guided to 91% Revenue Growth, but Its Stock Is Up Just 18% in a Year. Time to Buy?",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/palantir-guided-91-revenue-growth-120747574.html",
+    "time": 1798805267,
+    "tickers": [
+     "PLTR",
+     "SNOW"
+    ]
+   },
    {
     "id": "7064f071-7ee0-36ff-a556-3aac33d912de",
     "title": "Snowflake Inc. (SNOW) Gains As Market Dips: What You Should Know",
@@ -1745,44 +1866,19 @@
      "PLTR",
      "SNOW"
     ]
-   },
-   {
-    "id": "a0a32cc6-f34a-3490-b2e1-8e7c3a14cc47",
-    "title": "Palantir vs. Snowflake: Which Is the Better AI Software Stock to Own for 2027?",
-    "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/technology/ai/articles/palantir-vs-snowflake-better-ai-100502215.html",
-    "time": 1798711502,
-    "tickers": [
-     "PLTR",
-     "SNOW"
-    ]
-   },
-   {
-    "id": "d8ee096e-ebb0-3d9c-b34a-a8128f1e16ce",
-    "title": "The Zacks Analyst Blog Highlights Snowflake, Howmet, United Parcel, BranchOut Food and Zeo",
-    "publisher": "Zacks",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-snowflake-064100646.html",
-    "time": 1798699260,
-    "tickers": [
-     "UPS",
-     "SNOW",
-     "HWM",
-     "BOF",
-     "ZEO"
-    ]
-   },
-   {
-    "id": "0cde6a4b-2ac7-3d58-9066-da54aa613df5",
-    "title": "Missed Snowflake (SNOW)'s Run? What Holders Had To Believe",
-    "publisher": "Simply Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/missed-snowflake-snow-run-holders-031242461.html",
-    "time": 1798686762,
-    "tickers": [
-     "SNOW"
-    ]
    }
   ],
   "DDOG": [
+   {
+    "id": "d2cac13e-4e5b-346c-8c59-364630e68c56",
+    "title": "What Makes Datadog (DDOG) a New Buy Stock",
+    "publisher": "Zacks",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/makes-datadog-ddog-buy-stock-160003998.html",
+    "time": 1798819203,
+    "tickers": [
+     "DDOG"
+    ]
+   },
    {
     "id": "8be44955-290a-3bc9-8ed1-f0a8d15dc24a",
     "title": "Sector Update: Tech Stocks Fall Late Afternoon",
@@ -1846,20 +1942,77 @@
      "DDOG",
      "SNPS"
     ]
-   },
-   {
-    "id": "830f442d-8887-3f28-8e61-f661c3e07024",
-    "title": "Datadog Is Up 51% in 2026: Take Profits, or Buy More?",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/datadog-51-2026-profits-buy-082123012.html",
-    "time": 1798705283,
-    "tickers": [
-     "DDOG",
-     "DT"
-    ]
    }
   ],
   "CRWD": [
+   {
+    "id": "15b16794-a96b-3d55-ae4c-6d29a6ff1adb",
+    "title": "Billionaire Bill Ackman Warns of a ‘Massive’ Cybersecurity Threat and These 2 Stocks Could Benefit",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/billionaire-bill-ackman-warns-massive-170713427.html",
+    "time": 1798823233,
+    "tickers": [
+     "PANW",
+     "GOOGN",
+     "CRWD",
+     "SAIL",
+     "ZS"
+    ]
+   },
+   {
+    "id": "d93cb3fe-3dce-368e-95be-f69ff7d32d37",
+    "title": "Rubrik Stock Nearly Quadrupled From Its Low. Time to Take Profits?",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/rubrik-stock-nearly-quadrupled-low-145244775.html",
+    "time": 1798815164,
+    "tickers": [
+     "RBRK",
+     "PANW",
+     "FTNT",
+     "CRWD",
+     "HACK"
+    ]
+   },
+   {
+    "id": "44433a5c-dbe7-3761-a2f7-355d9986ddc0",
+    "title": "The Nasdaq-100 Just Dumped CoreWeave And Smart Money Quietly Rotated Into Profitable AI Software Instead",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-just-dumped-coreweave-133702352.html",
+    "time": 1798810622,
+    "tickers": [
+     "CRWV",
+     "PLTR",
+     "CRWD",
+     "ZS"
+    ]
+   },
+   {
+    "id": "1564c2c6-21e0-32e1-91b8-a6371a2a9f6c",
+    "title": "CrowdStrike Holdings (CRWD) Steps Into Focus As AI Cyberattacks Trigger Emergency Action",
+    "publisher": "Simply Wall St.",
+    "link": "https://finance.yahoo.com/technology/ai/articles/crowdstrike-holdings-crwd-steps-focus-100638460.html",
+    "time": 1798797998,
+    "tickers": [
+     "CRWD"
+    ]
+   },
+   {
+    "id": "a8837cce-c9e2-3ec6-a4e6-e7742a70abfa",
+    "title": "I'm Picking the Best Stock in Every Sector for 2027. Here's My Top Technology Stock.",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/im-picking-best-stock-every-083501802.html",
+    "time": 1798792501,
+    "tickers": [
+     "GOOGN",
+     "^GSPC",
+     "NVDA",
+     "AAPL",
+     "AVGO",
+     "CRWD",
+     "ASML",
+     "MSFT"
+    ]
+   },
    {
     "id": "34671c91-2ad2-36fe-94ff-f15e95579856",
     "title": "Anthropic Sinks 6% as Musk Ships Grok 5 Beta and Amodei Makes Security “Its Top Priority”",
@@ -1870,90 +2023,51 @@
      "CRWD",
      "ANT"
     ]
-   },
+   }
+  ],
+  "PANW": [
    {
-    "id": "e8a176c2-6129-3f6b-b8b2-c53e8efb1354",
-    "title": "These Were the Hottest S&P 500 Stocks of 2026",
-    "publisher": "Kiplinger",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/were-hottest-p-500-stocks-215736940.html",
-    "time": 1798754256,
-    "tickers": [
-     "^GSPC",
-     "MRNA",
-     "OKTA",
-     "DELL",
-     "PANW",
-     "MU",
-     "CRWD",
-     "STX",
-     "CSCO",
-     "PSX",
-     "WDC"
-    ]
-   },
-   {
-    "id": "4b38e6b9-e304-3f8f-9f6e-0b1c64b64dac",
-    "title": "Cyber Budgets Are “Going to Double” Over the Next 2 or 3 Years, per Dan Ives. That’s Great News for Palo Alto",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/technology/articles/cyber-budgets-going-double-over-182214612.html",
-    "time": 1798741334,
+    "id": "15b16794-a96b-3d55-ae4c-6d29a6ff1adb",
+    "title": "Billionaire Bill Ackman Warns of a ‘Massive’ Cybersecurity Threat and These 2 Stocks Could Benefit",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/billionaire-bill-ackman-warns-massive-170713427.html",
+    "time": 1798823233,
     "tickers": [
      "PANW",
-     "CRWD",
      "GOOGN",
-     "FTNT"
+     "CRWD",
+     "SAIL",
+     "ZS"
     ]
    },
    {
-    "id": "d4170206-2730-3696-8b43-68df69db73bd",
-    "title": "Rubrik Stock Is Cheaper Than Palo Alto On Sales",
-    "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/rubrik-stock-cheaper-palo-alto-162005445.html",
-    "time": 1798734005,
+    "id": "d93cb3fe-3dce-368e-95be-f69ff7d32d37",
+    "title": "Rubrik Stock Nearly Quadrupled From Its Low. Time to Take Profits?",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/rubrik-stock-nearly-quadrupled-low-145244775.html",
+    "time": 1798815164,
     "tickers": [
      "RBRK",
      "PANW",
      "FTNT",
-     "CRWD"
-    ]
-   },
-   {
-    "id": "d1b4d470-3833-45b5-8dd1-f87f6dc34daf",
-    "title": "AI was supposed to kill cybersecurity stocks. Now they're 2026's top AI trade.",
-    "publisher": "Yahoo Finance",
-    "link": "https://finance.yahoo.com/markets/article/ai-was-supposed-to-kill-cybersecurity-stocks-now-theyre-2026s-top-ai-trade-155536391.html",
-    "time": 1798732536,
-    "tickers": [
-     "AAPL",
-     "GOOGN",
      "CRWD",
-     "MU",
-     "AMD",
-     "SNDK",
-     "CRM",
-     "PANW",
-     "NVDA",
-     "ANT"
+     "HACK"
     ]
    },
    {
-    "id": "070ee392-5b85-3256-ab52-c31941b3ad73",
-    "title": "Why SentinelOne's Losses Matter More Than Its Jump",
+    "id": "f8e21145-9ff4-39f0-80bf-ba269ac70d22",
+    "title": "$100,000 In Micron Became $811,000. Hold A Third Year?",
     "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/why-sentinelones-losses-matter-more-154523299.html",
-    "time": 1798731923,
+    "link": "https://finance.yahoo.com/markets/stocks/articles/100-000-micron-became-811-133145338.html",
+    "time": 1798810305,
     "tickers": [
-     "S",
+     "MU",
+     "NVDA",
      "^GSPC",
      "PANW",
-     "FTNT",
-     "ZS",
-     "MSFT",
-     "CRWD"
+     "AAPL"
     ]
-   }
-  ],
-  "PANW": [
+   },
    {
     "id": "bdc3c3af-bfd1-33ae-a80c-310598b2beda",
     "title": "Bill Ackman Warns of “a Massive Global Cyber Security Problem.” That’s Great News for Palo Alto",
@@ -1995,52 +2109,49 @@
      "PANW",
      "GOOGN"
     ]
-   },
-   {
-    "id": "1e9e307f-b086-38a9-8b58-0415238fb1bf",
-    "title": "Top Analyst Reports for Chevron, Palo Alto Networks & Intel",
-    "publisher": "Zacks",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/top-analyst-reports-chevron-palo-191500271.html",
-    "time": 1798744500,
-    "tickers": [
-     "CVX",
-     "PANW",
-     "INTC",
-     "OVBC",
-     "GSIT",
-     "FSLR",
-     "JCI",
-     "WPC"
-    ]
-   },
-   {
-    "id": "4b38e6b9-e304-3f8f-9f6e-0b1c64b64dac",
-    "title": "Cyber Budgets Are “Going to Double” Over the Next 2 or 3 Years, per Dan Ives. That’s Great News for Palo Alto",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/technology/articles/cyber-budgets-going-double-over-182214612.html",
-    "time": 1798741334,
-    "tickers": [
-     "PANW",
-     "CRWD",
-     "GOOGN",
-     "FTNT"
-    ]
-   },
-   {
-    "id": "d4170206-2730-3696-8b43-68df69db73bd",
-    "title": "Rubrik Stock Is Cheaper Than Palo Alto On Sales",
-    "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/rubrik-stock-cheaper-palo-alto-162005445.html",
-    "time": 1798734005,
-    "tickers": [
-     "RBRK",
-     "PANW",
-     "FTNT",
-     "CRWD"
-    ]
    }
   ],
   "ZS": [
+   {
+    "id": "15b16794-a96b-3d55-ae4c-6d29a6ff1adb",
+    "title": "Billionaire Bill Ackman Warns of a ‘Massive’ Cybersecurity Threat and These 2 Stocks Could Benefit",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/billionaire-bill-ackman-warns-massive-170713427.html",
+    "time": 1798823233,
+    "tickers": [
+     "PANW",
+     "GOOGN",
+     "CRWD",
+     "SAIL",
+     "ZS"
+    ]
+   },
+   {
+    "id": "44433a5c-dbe7-3761-a2f7-355d9986ddc0",
+    "title": "The Nasdaq-100 Just Dumped CoreWeave And Smart Money Quietly Rotated Into Profitable AI Software Instead",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-just-dumped-coreweave-133702352.html",
+    "time": 1798810622,
+    "tickers": [
+     "CRWV",
+     "PLTR",
+     "CRWD",
+     "ZS"
+    ]
+   },
+   {
+    "id": "c74db910-3b01-3e82-9743-8b30043ec768",
+    "title": "Is CrowdStrike the Overlooked Way to Play the Next Phase of the AI Boom?",
+    "publisher": "MarketBeat",
+    "link": "https://finance.yahoo.com/technology/ai/articles/crowdstrike-overlooked-way-play-next-191000568.html",
+    "time": 1798744200,
+    "tickers": [
+     "CRWD",
+     "ZS",
+     "chart",
+     "forecast"
+    ]
+   },
    {
     "id": "070ee392-5b85-3256-ab52-c31941b3ad73",
     "title": "Why SentinelOne's Losses Matter More Than Its Jump",
@@ -2079,39 +2190,6 @@
      "PLTR",
      "CRWD",
      "ZS"
-    ]
-   },
-   {
-    "id": "470bf890-603f-313e-8086-708a927154bc",
-    "title": "Zscaler (ZS) Agrees CrowdStrike Deal, Is The Stock Now Too Expensive?",
-    "publisher": "Simply Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/zscaler-zs-agrees-crowdstrike-deal-130759332.html",
-    "time": 1798722479,
-    "tickers": [
-     "ZS",
-     "CRWD"
-    ]
-   },
-   {
-    "id": "2a5c604e-bdf7-3fdc-b3f8-ac32e83cda28",
-    "title": "Is Zscaler (ZS) Reasonably Priced Or Getting Stretched On Cash Flow?",
-    "publisher": "Simply Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/zscaler-zs-reasonably-priced-getting-110708816.html",
-    "time": 1798715228,
-    "tickers": [
-     "ZS",
-     "CRWD"
-    ]
-   },
-   {
-    "id": "4fa09011-72a7-3718-8cf5-2c68b5e7f6d4",
-    "title": "Zscaler CEO Says ‘AI Attacks’ Were The ‘Catalyst’ For CrowdStrike Deal — ‘Hackers Have No Inertia’",
-    "publisher": "Stocktwits",
-    "link": "https://finance.yahoo.com/technology/ai/articles/zscaler-ceo-says-ai-attacks-015515508.html",
-    "time": 1798682115,
-    "tickers": [
-     "ZS",
-     "CRWD"
     ]
    }
   ],
@@ -2230,6 +2308,28 @@
     ]
    },
    {
+    "id": "05fa14df-9b43-3142-8cdb-2b2ca83eca49",
+    "title": "Citi's 6 Top Internet Stocks for 2027 Have One Big Catalyst in Common",
+    "publisher": "MarketBeat",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/citis-6-top-internet-stocks-134500761.html",
+    "time": 1798724700,
+    "tickers": [
+     "XMTR",
+     "ABNB",
+     "META",
+     "AMZN",
+     "GOOGN",
+     "CVNA",
+     "SHOP",
+     "PYPL",
+     "forecast",
+     "chart",
+     "insider-trades",
+     "institutional-ownership",
+     "financials"
+    ]
+   },
+   {
     "id": "533db92b-3442-3931-8daf-5ca006b38a32",
     "title": "Wall Street Wrap: Analysts Back SPCX, SHOP and ANT– GEV, PANW, PEP Draw Downgrades",
     "publisher": "Stocktwits",
@@ -2268,20 +2368,19 @@
      "GOOGN",
      "SHOP"
     ]
-   },
-   {
-    "id": "66df1e75-cb77-338a-90e8-0f9f83f58919",
-    "title": "Shopify (SHOP) Stock Could Be Fully Priced After Shell Launch",
-    "publisher": "Simply Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/shopify-shop-stock-could-fully-130858161.html",
-    "time": 1798636138,
-    "tickers": [
-     "SHOP",
-     "SHEL"
-    ]
    }
   ],
   "CDNS": [
+   {
+    "id": "67492998-34ac-3fcf-adb2-fd085a399ed5",
+    "title": "9 Big Funds Bought Cadence Design Last Quarter, While 5 Sold. Who’s Right?",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/9-big-funds-bought-cadence-212100653.html",
+    "time": 1798838460,
+    "tickers": [
+     "CDNS"
+    ]
+   },
    {
     "id": "528e2a0f-680a-3c23-86a8-c055be623201",
     "title": "Can Cadence's Strong Hardware Demand and Pipeline Extend Into 2027?",
@@ -2341,21 +2440,21 @@
      "CDNS",
      "AMZN"
     ]
-   },
-   {
-    "id": "2e24ea1b-eac7-35f2-a37f-7b6a1b1831d3",
-    "title": "Can AI Infrastructure Demand Drive More Upside for Rambus Stock in 2027?",
-    "publisher": "Zacks",
-    "link": "https://finance.yahoo.com/technology/ai/articles/ai-infrastructure-demand-drive-more-131900011.html",
-    "time": 1798463940,
-    "tickers": [
-     "RMBS",
-     "MPWR",
-     "CDNS"
-    ]
    }
   ],
   "SNPS": [
+   {
+    "id": "aba5c0e3-fcbf-35cc-bcea-9c92380fb0ce",
+    "title": "NVIDIA Stock And California Tech Shares After The Tax Fight ముగ",
+    "publisher": "Simply Wall St.",
+    "link": "https://finance.yahoo.com/technology/articles/nvidia-stock-california-tech-shares-001231102.html",
+    "time": 1798848751,
+    "tickers": [
+     "NVDA",
+     "ADBE",
+     "SNPS"
+    ]
+   },
    {
     "id": "bcf34fa0-00d3-3d22-a7f1-5a720be501b9",
     "title": "Synopsys (SNPS) Sees a More Significant Dip Than Broader Market: Some Facts to Know",
@@ -2415,21 +2514,30 @@
      "ANT",
      "OPAI.PVT"
     ]
-   },
-   {
-    "id": "27c6a917-736f-3191-8700-765275ca24d1",
-    "title": "3 Stocks With the Biggest Upside to Wall Street’s Price Targets",
-    "publisher": "24/7 Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/3-stocks-biggest-upside-wall-130452473.html",
-    "time": 1798635892,
-    "tickers": [
-     "SNPS",
-     "MU",
-     "AVGO"
-    ]
    }
   ],
   "V": [
+   {
+    "id": "1af61da8-98e4-3826-b7df-41641e943c4d",
+    "title": "Visa Stock Has Soared 27% This Year. Is There More Room to Run in 2027?",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/visa-stock-soared-27-more-115602389.html",
+    "time": 1798804562,
+    "tickers": [
+     "V"
+    ]
+   },
+   {
+    "id": "37daa63d-fc41-37fd-a137-97eadf52c79c",
+    "title": "Visa (V) Renews Exclusive Card Partnership Across Nine Countries",
+    "publisher": "Simply Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/visa-v-renews-exclusive-card-020908876.html",
+    "time": 1798769348,
+    "tickers": [
+     "V",
+     "PSMT"
+    ]
+   },
    {
     "id": "2e2f856e-938b-3db6-bf05-c2879e22a74d",
     "title": "Visa (V) Declines More Than Market: Some Information for Investors",
@@ -2473,33 +2581,19 @@
      "MA",
      "V"
     ]
-   },
-   {
-    "id": "17a1861b-a48c-3173-8835-6a007618fb79",
-    "title": "‘You may qualify’: Who can claim part of Visa and Mastercard’s $167.5 million ATM fee settlement",
-    "publisher": "Fortune",
-    "link": "https://finance.yahoo.com/markets/currencies/articles/may-qualify-claim-part-visa-145523737.html",
-    "time": 1798728923,
-    "tickers": [
-     "V",
-     "MA"
-    ]
-   },
-   {
-    "id": "de13d30c-3c8a-3e23-8c6a-817f8d3344ff",
-    "title": "Visa Or JPMorgan Stock: Which Should You Buy?",
-    "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/visa-jpmorgan-stock-buy-140030191.html",
-    "time": 1798725630,
-    "tickers": [
-     "V",
-     "JPM",
-     "MA",
-     "AXP"
-    ]
    }
   ],
   "MA": [
+   {
+    "id": "fa973d64-61ca-3b68-ba7b-894429c7bfc6",
+    "title": "Stellar Fundamentals Drive Mastercard’s 27% Rise Over Last Six Months",
+    "publisher": "FX Empire",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/stellar-fundamentals-drive-mastercard-27-162509022.html",
+    "time": 1798820709,
+    "tickers": [
+     "MA"
+    ]
+   },
    {
     "id": "6a12027a-3238-32c0-877f-7601a0176ef5",
     "title": "MasterCard (MA) Suffers a Larger Drop Than the General Market: Key Insights",
@@ -2560,17 +2654,6 @@
      "MA",
      "AXP"
     ]
-   },
-   {
-    "id": "be009e04-2ae6-351b-83fa-fdf7b21094a4",
-    "title": "These 2 Payment Giants Yield Less Than 1% but Have More Than Doubled Their Quarterly Dividends in 5 Years",
-    "publisher": "24/7 Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/2-payment-giants-yield-less-131738796.html",
-    "time": 1798723058,
-    "tickers": [
-     "V",
-     "MA"
-    ]
    }
   ],
   "SPGI": [
@@ -2622,24 +2705,6 @@
     ]
    },
    {
-    "id": "f3c71743-5339-32f3-8fb0-802ca024816b",
-    "title": "Trinzic and Caris Life Sciences Set to Join S&P SmallCap 600",
-    "publisher": "PR Newswire",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/trinzic-caris-life-sciences-set-225700763.html",
-    "time": 1798671420,
-    "tickers": [
-     "^SP600",
-     "PZZA",
-     "KBR",
-     "CAI",
-     "^SP400",
-     "BCO",
-     "SPGI",
-     "TZIC",
-     "NATL"
-    ]
-   },
-   {
     "id": "2dde2617-a030-3844-adb8-edf86e7d9929",
     "title": "FactSet's ASV Rises 7% Y/Y: Can It Drive  FY27 Top Line Growth?",
     "publisher": "Zacks",
@@ -2650,9 +2715,32 @@
      "MSCI",
      "SPGI"
     ]
+   },
+   {
+    "id": "2a1d183f-a1e6-3dbe-8517-a00a1f75fa22",
+    "title": "DATAWATCH: Russia's services PMI falls to 48.9 in December",
+    "publisher": "IntelliNews",
+    "link": "https://finance.yahoo.com/economy/articles/datawatch-russias-services-pmi-falls-105111658.html",
+    "time": 1798627871,
+    "tickers": [
+     "SPGI"
+    ]
    }
   ],
   "MCO": [
+   {
+    "id": "eff2fdbb-ad20-3bb1-b401-74162f6ceadc",
+    "title": "Nike Tops the 2027 Dogs of the Dow. Can It Afford the Dividend?",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/nike-tops-2027-dogs-dow-123723020.html",
+    "time": 1798807043,
+    "tickers": [
+     "NKE",
+     "MCO",
+     "^DJI",
+     "CVX"
+    ]
+   },
    {
     "id": "e2258c73-8c05-3078-9056-0c4bcf60e7d4",
     "title": "3 Stocks Benefiting From Higher Treasury Yields Through Market Infrastructure",
@@ -2709,16 +2797,6 @@
     "tickers": [
      "MCO",
      "FRHC"
-    ]
-   },
-   {
-    "id": "67e82877-5987-3e50-b53d-420e46d6f6c6",
-    "title": "Moody’s lifts PS Logistics outlook to positive on flatbed rate strength",
-    "publisher": "FreightWaves",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/moody-lifts-ps-logistics-outlook-184601190.html",
-    "time": 1797619561,
-    "tickers": [
-     "MCO"
     ]
    }
   ],
@@ -2810,6 +2888,16 @@
   ],
   "ISRG": [
    {
+    "id": "747223b6-56e5-3764-a125-5e1c52c5960b",
+    "title": "Intuitive Surgical (ISRG) Stock Looks Reasonable After Its 33% Three Year Run",
+    "publisher": "Simply Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/intuitive-surgical-isrg-stock-looks-042042387.html",
+    "time": 1798777242,
+    "tickers": [
+     "ISRG"
+    ]
+   },
+   {
     "id": "20cd7bdd-a5b2-3ee7-b503-8be36e30aa00",
     "title": "Tesla’s (TSLA) Global EV and Charging Infrastructure Supports Its Competitive Position",
     "publisher": "Insider Monkey",
@@ -2883,78 +2971,112 @@
      "NVDA",
      "ISRG"
     ]
-   },
-   {
-    "id": "74ec7d66-f258-3bb5-8375-7fe90d44e785",
-    "title": "$10,000 In Intuitive Surgical Could Lose $3,100",
-    "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/options/articles/10-000-intuitive-surgical-could-130515757.html",
-    "time": 1798722315,
-    "tickers": [
-     "ISRG",
-     "GMED",
-     "SYK"
-    ]
    }
   ],
   "LLY": [
    {
-    "id": "6d09b344-b4f3-34ec-bf74-2e29b22ce4b0",
-    "title": "Sector Update: Healthcare Stocks Softer Late Thursday",
-    "publisher": "MT Newswires",
-    "link": "https://finance.yahoo.com/healthcare/articles/sector-healthcare-stocks-softer-thursday-194819056.html",
-    "time": 1798746499,
+    "id": "3a974dff-d721-3aee-89cb-b1633fb5f452",
+    "title": "Moderna Is “Going to Be the Most Valuable Drug Company in the World,” per Steve Weiss. Eli Lilly Stands in the Way",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/healthcare/articles/moderna-going-most-valuable-drug-213534866.html",
+    "time": 1798839334,
     "tickers": [
+     "MRNA",
      "LLY",
-     "IBB",
-     "XLV",
-     "INBS",
-     "VANI"
+     "^GSPC"
     ]
    },
    {
-    "id": "29486c29-884c-342a-b101-45351e087f9d",
-    "title": "These 2 Healthcare Giants Declared Dividend Raises in Time for 2027",
-    "publisher": "Motley Fool",
-    "link": "https://finance.yahoo.com/healthcare/articles/2-healthcare-giants-declared-dividend-192002085.html",
-    "time": 1798744802,
+    "id": "9868f18d-b5c8-3042-bba9-983ff3c45bd7",
+    "title": "Zepbound offering $100 discounts on GLP-1s for patients paying out-of-pocket in first 3 months of 2027",
+    "publisher": "NY Post",
+    "link": "https://finance.yahoo.com/healthcare/articles/zepbound-offering-100-discounts-glp-182336719.html",
+    "time": 1798827816,
     "tickers": [
-     "LLY",
-     "ABT"
+     "LLY"
     ]
    },
    {
-    "id": "dab5800b-bf79-3912-b04f-c1adb798e54f",
-    "title": "Sector Update: Healthcare Stocks Softer Thursday Afternoon",
-    "publisher": "MT Newswires",
-    "link": "https://finance.yahoo.com/healthcare/articles/sector-healthcare-stocks-softer-thursday-182448679.html",
-    "time": 1798741488,
-    "tickers": [
-     "LLY",
-     "IBB",
-     "XLV",
-     "ALLO",
-     "INBS"
-    ]
-   },
-   {
-    "id": "0bad207d-ac33-3367-a105-e2a140a40deb",
-    "title": "Sector Update: Healthcare",
-    "publisher": "MT Newswires",
-    "link": "https://finance.yahoo.com/healthcare/articles/sector-healthcare-175748307.html",
-    "time": 1798739868,
-    "tickers": [
-     "LLY",
-     "IBB",
-     "XLV"
-    ]
-   },
-   {
-    "id": "94c0b559-437f-3814-b7cf-211a3c2918c4",
-    "title": "Hold Hims & Hers Near $12: 30% Sales Growth Sounds Cheap After a 69% Crash, Until You See the One Margin Trap Wrecking the Stock",
+    "id": "41f3c8fe-be12-32fc-b10e-2e642be8c49a",
+    "title": "Ten Winning Years in a Row Have Turned $1,000 in Eli Lilly Into More Than $18,000",
     "publisher": "24/7 Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/hold-hims-hers-near-12-173946540.html",
-    "time": 1798738786,
+    "link": "https://finance.yahoo.com/markets/stocks/articles/ten-winning-years-row-turned-170102274.html",
+    "time": 1798822862,
+    "tickers": [
+     "LLY",
+     "^GSPC",
+     "NVO",
+     "SPY"
+    ]
+   },
+   {
+    "id": "4c89f344-55db-3775-af47-5f0786dd151c",
+    "title": "How Much Skyrizi Concentration Risk Is Priced Into ABBV Stock?",
+    "publisher": "Trefis",
+    "link": "https://finance.yahoo.com/healthcare/articles/much-skyrizi-concentration-risk-priced-133145292.html",
+    "time": 1798810305,
+    "tickers": [
+     "ABBV",
+     "MRK",
+     "LLY"
+    ]
+   },
+   {
+    "id": "63526150-4bbc-3f36-b514-615c1add1850",
+    "title": "Death Cross: Should You Sell Your Stocks?",
+    "publisher": "Trefis",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/death-cross-sell-stocks-132033064.html",
+    "time": 1798809633,
+    "tickers": [
+     "^GSPC",
+     "SPY",
+     "AAPL",
+     "LLY"
+    ]
+   },
+   {
+    "id": "ec8fcac9-a5d7-3cba-b708-67ea28b07abb",
+    "title": "Hims & Hers Is Down 69% From Its July High. What Will It Take to Get Back to $39?",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/hims-hers-down-69-july-130821971.html",
+    "time": 1798808901,
+    "tickers": [
+     "HIMS",
+     "LLY",
+     "NVO"
+    ]
+   }
+  ],
+  "NVO": [
+   {
+    "id": "5e86f814-7f8b-30e7-b711-378887a7a58b",
+    "title": "Novo Nordisk Could Make a Major Comeback in 2027. Here's What Needs to Go Right",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/healthcare/articles/novo-nordisk-could-major-comeback-220101403.html",
+    "time": 1798840861,
+    "tickers": [
+     "NVO"
+    ]
+   },
+   {
+    "id": "41f3c8fe-be12-32fc-b10e-2e642be8c49a",
+    "title": "Ten Winning Years in a Row Have Turned $1,000 in Eli Lilly Into More Than $18,000",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/ten-winning-years-row-turned-170102274.html",
+    "time": 1798822862,
+    "tickers": [
+     "LLY",
+     "^GSPC",
+     "NVO",
+     "SPY"
+    ]
+   },
+   {
+    "id": "ec8fcac9-a5d7-3cba-b708-67ea28b07abb",
+    "title": "Hims & Hers Is Down 69% From Its July High. What Will It Take to Get Back to $39?",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/hims-hers-down-69-july-130821971.html",
+    "time": 1798808901,
     "tickers": [
      "HIMS",
      "LLY",
@@ -2962,19 +3084,28 @@
     ]
    },
    {
-    "id": "40fb673d-51ed-3097-bbea-e9388765ca7d",
-    "title": "Jim Cramer: J&J Has a “AAA Balance Sheet, Maybe the Only One.” That Makes a $5.5 Billion Talc Bill Affordable",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-j-j-aaa-163644829.html",
-    "time": 1798735004,
+    "id": "79939032-04ca-3544-9b3f-8713d1c326fd",
+    "title": "Eli Lilly Dropped by 5% Over a Month: This Analyst Says 33% Gains Are Coming Despite Broader Patient and Payer Access",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/eli-lilly-dropped-5-over-120515901.html",
+    "time": 1798805115,
     "tickers": [
-     "JNJ",
-     "ABBV",
-     "LLY"
+     "LLY",
+     "NVO",
+     "MRK",
+     "NVO"
     ]
-   }
-  ],
-  "NVO": [
+   },
+   {
+    "id": "ab8a5752-247a-3cf4-beb8-d92b79db997f",
+    "title": "Could Glemway Make Novo Nordisk the Comeback Stock of 2027?",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/healthcare/articles/could-glemway-novo-nordisk-comeback-035001719.html",
+    "time": 1798775401,
+    "tickers": [
+     "NVO"
+    ]
+   },
    {
     "id": "4602fe47-9c81-3178-9041-44c780841510",
     "title": "What Is Novo Nordisk (NVO) Signaling With Its Higher 2026 Guidance?",
@@ -2985,69 +3116,52 @@
      "NVO",
      "NVO"
     ]
-   },
-   {
-    "id": "94c0b559-437f-3814-b7cf-211a3c2918c4",
-    "title": "Hold Hims & Hers Near $12: 30% Sales Growth Sounds Cheap After a 69% Crash, Until You See the One Margin Trap Wrecking the Stock",
-    "publisher": "24/7 Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/hold-hims-hers-near-12-173946540.html",
-    "time": 1798738786,
-    "tickers": [
-     "HIMS",
-     "LLY",
-     "NVO"
-    ]
-   },
-   {
-    "id": "a84eaa0e-2b48-379a-83ec-2ef5d10a43e7",
-    "title": "Here’s Why GreensKeeper Asset Management Exited Novo Nordisk A/S (NVO)",
-    "publisher": "Insider Monkey",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/why-greenskeeper-asset-management-exited-165307439.html",
-    "time": 1798735987,
-    "tickers": [
-     "NVO"
-    ]
-   },
-   {
-    "id": "de90ed1f-c7dd-380b-acde-8dcf1f637365",
-    "title": "Hims Sales Tripled. The Stock Is Back Below $15",
-    "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/hims-sales-tripled-stock-back-113528309.html",
-    "time": 1798716928,
-    "tickers": [
-     "HIMS",
-     "NVO",
-     "ZTS"
-    ]
-   },
-   {
-    "id": "9bc865fa-977a-35cd-a5f0-325fc5d8bb7c",
-    "title": "Eli Lilly Is at “About 5% of the Total Addressable Market” in Obesity and Diabetes, per Tengler. Time to Buy?",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/healthcare/articles/eli-lilly-5-total-addressable-082321316.html",
-    "time": 1798705401,
-    "tickers": [
-     "LLY",
-     "NVO",
-     "CVS"
-    ]
-   },
-   {
-    "id": "42c67697-7e15-3cf4-8b7e-04a0ad54726f",
-    "title": "Why Novo Nordisk (NVO) Dipped More Than Broader Market Today",
-    "publisher": "Zacks",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/why-novo-nordisk-nvo-dipped-214504375.html",
-    "time": 1798667104,
-    "tickers": [
-     "NVO",
-     "^GSPC",
-     "^DJI",
-     "^IXIC",
-     "NVO"
-    ]
    }
   ],
   "UNH": [
+   {
+    "id": "b1fb6db6-245e-339b-bf43-7a7d72995840",
+    "title": "UnitedHealth Stock’s First Up Year Since 2022 Ends in a Florida Breakup",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/healthcare/articles/unitedhealth-stock-first-since-2022-190220104.html",
+    "time": 1798830140,
+    "tickers": [
+     "UNH"
+    ]
+   },
+   {
+    "id": "f3c8a917-cbab-3bd5-bf64-6528a07cf24c",
+    "title": "Will UnitedHealth (UNH) Beat Estimates Again in Its Next Earnings Report?",
+    "publisher": "Zacks",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/unitedhealth-unh-beat-estimates-again-161002980.html",
+    "time": 1798819802,
+    "tickers": [
+     "UNH"
+    ]
+   },
+   {
+    "id": "8df49ce4-51d2-3e81-9f6d-53e81122c69c",
+    "title": "UnitedHealth Group Incorporated (UNH) Is a Trending Stock: Facts to Know Before Betting on It",
+    "publisher": "Zacks",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/unitedhealth-group-incorporated-unh-trending-130003004.html",
+    "time": 1798808403,
+    "tickers": [
+     "UNH",
+     "^GSPC"
+    ]
+   },
+   {
+    "id": "ceeb367e-4e40-3174-bdf5-ff90025b9a01",
+    "title": "These 3 Health Insurance Giants Keep Raising Their Dividends and One Has Increased Its Payout by 56% Since 2021",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/healthcare/articles/3-health-insurance-giants-keep-120716369.html",
+    "time": 1798805236,
+    "tickers": [
+     "UNH",
+     "ELV",
+     "CI"
+    ]
+   },
    {
     "id": "55174443-7bbd-3d94-9f33-ae7e8cc6e10f",
     "title": "What Are the Dogs of the Dow for 2027?",
@@ -3076,57 +3190,6 @@
     "time": 1798700844,
     "tickers": [
      "UNH"
-    ]
-   },
-   {
-    "id": "bdfb2fbe-b7f0-3c97-a93c-0217896947a4",
-    "title": "‘They Would Run Away From This Deal in a Second,’ Mark Cuban Just Wrote of UnitedHealth’s Latest Takeover Bid. Here’s the Math for a 71-Year-Old Retiree on One of Its Medicare Plans Who Needs Both Cataracts Removed",
-    "publisher": "24/7 Wall St.",
-    "link": "https://finance.yahoo.com/healthcare/articles/run-away-deal-second-mark-011700932.html",
-    "time": 1798679820,
-    "tickers": [
-     "UNH",
-     "SGRY"
-    ]
-   },
-   {
-    "id": "5bd9fd77-4538-3356-91bc-dedb7612efc7",
-    "title": "UnitedHealth Group (UNH) Dips More Than Broader Market: What You Should Know",
-    "publisher": "Zacks",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/unitedhealth-group-unh-dips-more-215005135.html",
-    "time": 1798667405,
-    "tickers": [
-     "UNH",
-     "^GSPC",
-     "^DJI",
-     "^IXIC"
-    ]
-   },
-   {
-    "id": "3dd87ef5-6c68-342c-9110-6718ceddecc7",
-    "title": "Berkshire Sold These 5 Stocks After Warren Buffett Stepped Down as CEO. Each Beat Its 22.73% Return",
-    "publisher": "Insider Monkey",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/berkshire-sold-5-stocks-warren-190521671.html",
-    "time": 1798657521,
-    "tickers": [
-     "BRK-B",
-     "FWONA",
-     "UNH",
-     "AMZN",
-     "MA",
-     "V"
-    ]
-   },
-   {
-    "id": "475eefec-4b1d-3c99-adf3-ff1662a99ffc",
-    "title": "Why UnitedHealth's Calmer Year Could Still Set New Lows",
-    "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/why-unitedhealths-calmer-could-still-132514788.html",
-    "time": 1798637114,
-    "tickers": [
-     "UNH",
-     "CVS",
-     "CI"
     ]
    }
   ],
@@ -3207,67 +3270,81 @@
   ],
   "COST": [
    {
-    "id": "81ab6691-e6af-3a13-b4c7-c782bc343bfe",
-    "title": "Ken Fisher and 8 Other Big Funds Bought Target Last Quarter, While 6 Sold. Who’s Right?",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/ken-fisher-8-other-big-141032590.html",
-    "time": 1798726232,
+    "id": "ad047d39-031a-38ad-9544-b8b28ba3d947",
+    "title": "Microsoft, Costco, and Micron Have Gone Decades Without a Stock Split. Here's the One I Think Goes First.",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/microsoft-costco-micron-gone-decades-014101031.html",
+    "time": 1798854061,
     "tickers": [
-     "TGT",
-     "WMT",
+     "MSFT",
+     "COST",
+     "MU",
+     "NVDA"
+    ]
+   },
+   {
+    "id": "ea100d17-1efa-3501-bca6-122f3dc7fab7",
+    "title": "Is Costco a Buy Below $1,100?",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/costco-buy-below-1-100-234002207.html",
+    "time": 1798846802,
+    "tickers": [
      "COST"
     ]
    },
    {
-    "id": "c45771d6-1a3d-3a63-a428-b70c6c799995",
-    "title": "Costco to Pay $15M in Class Action Labor Settlement",
-    "publisher": "Sourcing Journal",
-    "link": "https://finance.yahoo.com/small-business/articles/costco-pay-15m-class-action-130000309.html",
-    "time": 1798722000,
-    "tickers": [
-     "COST"
-    ]
-   },
-   {
-    "id": "d8a1fb4c-4880-384c-9ac1-907525e54104",
-    "title": "Why Has Target Stock Gone Up So Much?",
-    "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/why-target-stock-gone-much-122022284.html",
-    "time": 1798719622,
-    "tickers": [
-     "TGT",
-     "^GSPC",
-     "WMT",
-     "AMZN",
-     "COST"
-    ]
-   },
-   {
-    "id": "8d02ea95-13dc-3beb-8bb5-f5b5a12f0dfd",
-    "title": "Costco Got A $489 Million Refund. Who Keeps It?",
-    "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/costco-got-489-million-refund-120523909.html",
-    "time": 1798718723,
+    "id": "4dba7492-6929-3707-bdad-79a519896879",
+    "title": "Costco adds a new offer that's actually bad for members",
+    "publisher": "TheStreet",
+    "link": "https://finance.yahoo.com/small-business/articles/costco-sams-club-add-risky-174700513.html",
+    "time": 1798837363,
     "tickers": [
      "COST",
      "WMT",
-     "TGT"
+     "AFRM"
     ]
    },
    {
-    "id": "d824c16c-ed5c-3a9c-969f-9bd22af04dbc",
-    "title": "Best Buy Strengthens Digital Commerce With AI Shopping Initiatives",
-    "publisher": "Zacks",
-    "link": "https://finance.yahoo.com/technology/ai/articles/best-buy-strengthens-digital-commerce-112000932.html",
-    "time": 1798716000,
+    "id": "65942125-22a0-31cd-8f1a-9c2ec5bcf0d5",
+    "title": "AmEx Stock Is 22% Off Its Record at 15 Times Forward Earnings. Buy the Dip?",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/amex-stock-22-off-record-164241341.html",
+    "time": 1798821761,
     "tickers": [
-     "BBY",
+     "AXP",
+     "^GSPC",
+     "COF",
+     "C",
+     "COST",
+     "JPM"
+    ]
+   },
+   {
+    "id": "913ee5b4-3fdd-3835-8a3a-1c7ba74648d3",
+    "title": "The Worst Consumer Mood on Record Came With a 61% Year for Target",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/worst-consumer-mood-record-came-120224251.html",
+    "time": 1798804944,
+    "tickers": [
      "TGT",
-     "COST"
+     "COST",
+     "WMT",
+     "NKE"
     ]
    }
   ],
   "MELI": [
+   {
+    "id": "71b97865-cb83-3d65-99f7-fb9652976587",
+    "title": "The Next Amazon Is Already Here in 2027. And It’s Trading for a Massive Discount",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/next-amazon-already-2027-trading-103601855.html",
+    "time": 1798799761,
+    "tickers": [
+     "AMZN",
+     "MELI"
+    ]
+   },
    {
     "id": "59e87ee6-7fac-3971-a663-af949a69446e",
     "title": "MercadoLibre vs. Shopify: Which Stock Is a Better Buy for 2027?",
@@ -3327,21 +3404,33 @@
      "MELI",
      "NU"
     ]
-   },
-   {
-    "id": "3eae6953-054e-3ce7-9d27-7a5526274e5b",
-    "title": "eBay Owners Should Watch Profit, Not Sales",
-    "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/ebay-owners-watch-profit-not-131506587.html",
-    "time": 1798636506,
-    "tickers": [
-     "EBAY",
-     "MELI",
-     "ETSY"
-    ]
    }
   ],
   "NFLX": [
+   {
+    "id": "e4a8b57e-4783-3506-af2f-21b83d001185",
+    "title": "GTN or NFLX: Which Is the Better Value Stock Right Now?",
+    "publisher": "Zacks",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/gtn-nflx-better-value-stock-154002669.html",
+    "time": 1798818002,
+    "tickers": [
+     "GTN",
+     "NFLX"
+    ]
+   },
+   {
+    "id": "4d69fe44-b32b-3a7b-800e-818ec79df576",
+    "title": "Jim Cramer Warns That Passive Investing Can Punish Great Companies for Problems They Don’t Have",
+    "publisher": "24/7 Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-warns-passive-investing-111733174.html",
+    "time": 1798802253,
+    "tickers": [
+     "META",
+     "NFLX",
+     "WBD",
+     "XLC"
+    ]
+   },
    {
     "id": "da13a0f0-3bed-3c3c-84d9-363afc7d4b42",
     "title": "Own Netflix Stock? Watch Its Slowing Sales Growth",
@@ -3386,30 +3475,46 @@
      "NFLX",
      "CMCSA"
     ]
-   },
-   {
-    "id": "ea62ed9a-8b89-3fd2-8e51-d645981bbf9f",
-    "title": "Michael Burry Warns Netflix Despite Record 36 Million NFL Viewers",
-    "publisher": "GuruFocus.com",
-    "link": "https://finance.yahoo.com/media-advertising/articles/michael-burry-warns-netflix-despite-111809727.html",
-    "time": 1798715889,
-    "tickers": [
-     "NFLX",
-     "CMCSA"
-    ]
-   },
-   {
-    "id": "cbdafd04-76eb-3c48-9269-da3482eb3162",
-    "title": "Netflix (NFLX) Could Chase A Risky Acquisition As Growth Slows",
-    "publisher": "Simply Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/netflix-nflx-could-chase-risky-001018106.html",
-    "time": 1798675818,
-    "tickers": [
-     "NFLX"
-    ]
    }
   ],
   "UBER": [
+   {
+    "id": "0aa35190-7014-3c9d-8311-519063c7eb1b",
+    "title": "Uber Technologies (UBER) Sets Up $2.3 Billion Deal To Expand Business Food Delivery",
+    "publisher": "Simply Wall St.",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/uber-technologies-uber-sets-2-170836835.html",
+    "time": 1798823316,
+    "tickers": [
+     "UBER"
+    ]
+   },
+   {
+    "id": "70890b84-3747-3d36-8c42-ad4fb1ce2185",
+    "title": "Rivian Lost 35% in 2026. Now Its Q4 Deliveries Have to Beat a Record by 31%",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/rivian-lost-35-2026-now-164249685.html",
+    "time": 1798821769,
+    "tickers": [
+     "RIVN",
+     "TSLA",
+     "LCID",
+     "UBER"
+    ]
+   },
+   {
+    "id": "f0b5f913-9233-361a-a6ed-36e1fb239938",
+    "title": "Uber Is Down 11% in a Month. What Will It Take to Get UBER Stock Back to $65?",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/uber-down-11-month-uber-042818288.html",
+    "time": 1798777698,
+    "tickers": [
+     "UBER",
+     "TSLA",
+     "^GSPC",
+     "LYFT",
+     "RIVN"
+    ]
+   },
    {
     "id": "e19eb5ab-1d78-3037-a4f6-7f291461f0a4",
     "title": "Coupang vs. Uber Technologies: Which Stock Is a Better Buy for 2027?",
@@ -3447,47 +3552,21 @@
      "TSLA",
      "UBER"
     ]
-   },
-   {
-    "id": "01df643c-8297-3880-9a97-6f447b11ddc2",
-    "title": "Starbucks and 2 Other Restaurant Stocks That Pay Investors While They Wait for Growth",
-    "publisher": "24/7 Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/starbucks-2-other-restaurant-stocks-161724338.html",
-    "time": 1798733844,
-    "tickers": [
-     "SBUX",
-     "UBER",
-     "DRI",
-     "YUM"
-    ]
-   },
-   {
-    "id": "faae9536-8a67-34c7-817c-fa4fde5e5a3f",
-    "title": "Uber Stock: The Driverless Story Has Changed",
-    "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/uber-stock-driverless-story-changed-160510775.html",
-    "time": 1798733110,
-    "tickers": [
-     "UBER",
-     "LCID",
-     "EXPD"
-    ]
-   },
-   {
-    "id": "5fb92290-9adb-3863-a4bc-0b19fb5a180e",
-    "title": "Investors Are “Way Too Optimistic About Per Mile Economics” on Tesla’s Robotaxi, Warns Jim Chanos",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/investors-way-too-optimistic-per-154215918.html",
-    "time": 1798731735,
-    "tickers": [
-     "TSLA",
-     "UBER",
-     "LYFT",
-     "GOOGN"
-    ]
    }
   ],
   "BKNG": [
+   {
+    "id": "c38fd86c-d874-38ed-af0f-cf732cc4dce7",
+    "title": "Why Booking's 8% Cash Yield Comes With A Catch",
+    "publisher": "Trefis",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/why-bookings-8-cash-yield-125017695.html",
+    "time": 1798807817,
+    "tickers": [
+     "BKNG",
+     "MAR",
+     "EXPE"
+    ]
+   },
    {
     "id": "5966a577-207f-3e49-b061-e6285d28b08b",
     "title": "Here is What to Know Beyond Why Booking Holdings Inc. (BKNG) is a Trending Stock",
@@ -3544,19 +3623,32 @@
     "tickers": [
      "BKNG"
     ]
-   },
-   {
-    "id": "9f13864a-8f80-3008-b631-bba061739e03",
-    "title": "Rosenblatt Adjusts Price Target on Booking Holdings to $180 From $210",
-    "publisher": "MT Newswires",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/rosenblatt-adjusts-price-target-booking-110302299.html",
-    "time": 1798628582,
-    "tickers": [
-     "BKNG"
-    ]
    }
   ],
   "AXON": [
+   {
+    "id": "e43580f3-8609-39a2-9fc9-8bd9e281b9fb",
+    "title": "Axon Made About $1 Billion Before Stock Pay in 2024-2025 and “Pretty Much Nothing” After. Holders Pay in Dilution",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/axon-made-1-billion-stock-162141011.html",
+    "time": 1798820501,
+    "tickers": [
+     "AXON",
+     "MSI",
+     "PLTR"
+    ]
+   },
+   {
+    "id": "f8409403-4482-3289-a6d5-b194f3eb2e79",
+    "title": "Opinion: Even at a 30x Exit Multiple, Axon’s Fair Price Is “Only About $260 per Share.” Time to Sell?",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/opinion-even-30x-exit-multiple-115256857.html",
+    "time": 1798804376,
+    "tickers": [
+     "AXON",
+     "MSI"
+    ]
+   },
    {
     "id": "7075b9bc-130c-3142-8a73-13d88221ec56",
     "title": "Axon Enterprise (AXON) Dips More Than Broader Market: What You Should Know",
@@ -3603,85 +3695,78 @@
      "AXON",
      "^GSPC"
     ]
-   },
-   {
-    "id": "df79dc10-aa09-3257-a449-8430a5049358",
-    "title": "Taser Maker Axon Bets $1.1 Billion on Drone Maker Skydio",
-    "publisher": "24/7 Wall St.",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/taser-maker-axon-bets-1-122824992.html",
-    "time": 1798633704,
-    "tickers": [
-     "AXON"
-    ]
-   },
-   {
-    "id": "2b12f33f-7de2-3c19-8a9e-c0ca000c93a4",
-    "title": "Axon Stock At 10 Times Sales Is Not Cheap",
-    "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/axon-stock-10-times-sales-121014316.html",
-    "time": 1798632614,
-    "tickers": [
-     "AXON",
-     "TYL",
-     "MSA"
-    ]
    }
   ],
   "TSLA": [
    {
-    "id": "02492892-2991-37e8-bbc9-1190a56216b6",
-    "title": "Tesla’s new Gen 3 Optimus robot can play soccer. Can it work a full shift?",
-    "publisher": "Investing.com",
-    "link": "https://finance.yahoo.com/technology/ai/articles/tesla-gen-3-optimus-robot-214608550.html",
-    "time": 1798753568,
+    "id": "c9610477-77c8-3dde-99b3-d885a5800571",
+    "title": "The Worst-Performing \"Magnificent Seven\" Stock of 2026 Could Be the List's Best in  2027",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/worst-performing-magnificent-seven-stock-191501465.html",
+    "time": 1798830901,
     "tickers": [
+     "NVDA",
+     "GOOGN",
+     "AAPL",
+     "MSFT",
+     "AMZN",
+     "META",
      "TSLA"
     ]
    },
    {
-    "id": "bd5c600a-5408-49a7-a594-f0360331e9c3",
-    "title": "Tesla stock suffers second-worst annual decline of all time",
-    "publisher": "Yahoo Finance",
-    "link": "https://finance.yahoo.com/technology/article/tesla-stock-suffers-second-worst-annual-decline-of-all-time-210422619.html",
-    "time": 1798751062,
+    "id": "5e411ff4-4e2c-3f33-aaae-859906292079",
+    "title": "Tesla Stock Had Its Worst Year Since 2022, Despite Growing Sales. Why?",
+    "publisher": "BeInCrypto",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/tesla-stock-had-worst-since-190851585.html",
+    "time": 1798830531,
     "tickers": [
      "TSLA",
      "SPCX"
     ]
    },
    {
-    "id": "c816f7af-1aa9-390a-ad0b-3350bc09eb97",
-    "title": "Tesla’s Robotaxi Fleet Passes 20 Million Autonomous Miles. So When Do the Miles Show Up in Revenue?",
-    "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/tesla-robotaxi-fleet-passes-20-202608239.html",
-    "time": 1798748768,
+    "id": "32d688b2-1886-3fa9-8578-e71963addc32",
+    "title": "Tesla faces a looming test that could redefine its future",
+    "publisher": "TheStreet",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/tesla-faces-looming-test-could-190300554.html",
+    "time": 1798830180,
     "tickers": [
      "TSLA"
     ]
    },
    {
-    "id": "e34557db-58e3-39ac-8d2c-75574ab8cfb2",
-    "title": "Musk: Grok Is “Exceeding All Publicly Released Frontier Models” on Some Tests. Grok 5’s Beta Must Prove It",
+    "id": "a870ae18-646f-34f1-bc35-2336a8d154e5",
+    "title": "Robots Will Have “10 Times the Memory” of Today’s Self-Driving Cars, Says Micron’s CEO. That’s Micron’s Next Wave",
     "publisher": "TIKR",
-    "link": "https://finance.yahoo.com/technology/ai/articles/musk-grok-exceeding-publicly-released-202056018.html",
-    "time": 1798748456,
+    "link": "https://finance.yahoo.com/technology/articles/robots-10-times-memory-today-175632077.html",
+    "time": 1798826192,
     "tickers": [
-     "SPCX",
+     "MU",
+     "TSLA"
+    ]
+   },
+   {
+    "id": "7743108c-15d4-331d-9a01-28976f3d2789",
+    "title": "Tesla Is About to Do Something It Hasn't Done in 3 Years. Is the Stock a Buy?",
+    "publisher": "Motley Fool",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/tesla-something-hasnt-done-3-175002449.html",
+    "time": 1798825802,
+    "tickers": [
+     "TSLA"
+    ]
+   },
+   {
+    "id": "70890b84-3747-3d36-8c42-ad4fb1ce2185",
+    "title": "Rivian Lost 35% in 2026. Now Its Q4 Deliveries Have to Beat a Record by 31%",
+    "publisher": "TIKR",
+    "link": "https://finance.yahoo.com/markets/stocks/articles/rivian-lost-35-2026-now-164249685.html",
+    "time": 1798821769,
+    "tickers": [
+     "RIVN",
      "TSLA",
-     "GOOGN",
-     "ANT"
-    ]
-   },
-   {
-    "id": "50cae20f-ef63-3fc8-a1e3-98c30bc95b0a",
-    "title": "Growth May Slow. Is Your S&P 500 Fund Safe?",
-    "publisher": "Trefis",
-    "link": "https://finance.yahoo.com/markets/stocks/articles/growth-may-slow-p-500-200512682.html",
-    "time": 1798747512,
-    "tickers": [
-     "SPY",
-     "GOOG",
-     "TSLA"
+     "LCID",
+     "UBER"
     ]
    }
   ],
